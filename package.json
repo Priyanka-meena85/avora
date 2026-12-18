@@ -2,11 +2,15 @@
   "name": "travel",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev -p 4827",
     "build": "next build",
     "start": "next start -p 4827",
     "lint": "eslint",
+    "test": "vitest run",
     "postinstall": "prisma generate"
   },
   "dependencies": {
@@ -20,6 +24,7 @@
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "resend": "^6.49.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -33,6 +38,8 @@
     "eslint-config-next": "16.5.3",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
   }
 }

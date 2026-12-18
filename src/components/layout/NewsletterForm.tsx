@@ -7,13 +7,21 @@ import { ease } from "@/lib/motion";
 
 export default function NewsletterForm({ variant = "inline" }: { variant?: "inline" | "card" }) {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitted">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "submitted" | "error">("idle");
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    // TODO: wire to POST /api/newsletter once the backend subscriber
-    // endpoint exists (Section 13: Newsletter Subscribers admin section).
-    setStatus("submitted");
+    setStatus("submitting");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      setStatus(res.ok ? "submitted" : "error");
+    } catch {
+      setStatus("error");
+    }
   }
 
   if (variant === "card") {
@@ -50,11 +58,15 @@ export default function NewsletterForm({ variant = "inline" }: { variant?: "inli
             </div>
             <button
               type="submit"
-              className="group flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-gold-light px-5 py-3 text-[13px] font-semibold text-forest transition-all duration-200 hover:brightness-105 active:scale-[0.97]"
+              disabled={status === "submitting"}
+              className="group flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-gold-light px-5 py-3 text-[13px] font-semibold text-forest transition-all duration-200 hover:brightness-105 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70"
             >
-              Subscribe
+              {status === "submitting" ? "Subscribing…" : "Subscribe"}
               <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
             </button>
+            {status === "error" && (
+              <p className="text-xs text-red-300">Something went wrong. Please try again.</p>
+            )}
           </motion.form>
         )}
       </AnimatePresence>
@@ -91,9 +103,10 @@ export default function NewsletterForm({ variant = "inline" }: { variant?: "inli
           />
           <button
             type="submit"
-            className="shrink-0 rounded-sm bg-gold px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-charcoal transition-all duration-200 hover:bg-gold-light active:scale-95"
+            disabled={status === "submitting"}
+            className="shrink-0 rounded-sm bg-gold px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-charcoal transition-all duration-200 hover:bg-gold-light active:scale-95 disabled:cursor-not-allowed disabled:opacity-70"
           >
-            Subscribe
+            {status === "submitting" ? "Subscribing…" : "Subscribe"}
           </button>
         </motion.form>
       )}

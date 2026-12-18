@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import Hero from "@/components/hero/Hero";
+import VerifyEmailNotice from "@/components/ui/VerifyEmailNotice";
 import TrendingDestinations from "@/components/sections/TrendingDestinations";
 import CategoryShowcase from "@/components/sections/CategoryShowcase";
 import SeasonalOffer from "@/components/sections/SeasonalOffer";
@@ -20,6 +22,9 @@ export default function Home() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <VerifyEmailNotice />
+      </Suspense>
       <Hero />
       <TrendingDestinations />
       <CategoryShowcase

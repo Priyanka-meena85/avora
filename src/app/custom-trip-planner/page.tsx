@@ -83,6 +83,8 @@ async function PrefilledForm({ searchParams }: { searchParams: SearchParams }) {
 
   return (
     <EnquiryForm
+      source="custom_trip_planner"
+      packageSlug={pkg?.slug}
       initial={{
         destination: pkg ? `${pkg.destinationName}, ${pkg.country}` : undefined,
         travellers:

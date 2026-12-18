@@ -1,10 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Star, ArrowRight } from "lucide-react";
 import { TourPackage } from "@/types";
-import { formatInrFrom } from "@/lib/format";
+import { useCurrency } from "@/lib/currency";
 
 export default function PackageCard({ pkg }: { pkg: TourPackage }) {
+  const { format } = useCurrency();
+
   return (
     <Link
       href={`/packages/${pkg.slug}`}
@@ -46,7 +50,7 @@ export default function PackageCard({ pkg }: { pkg: TourPackage }) {
               Starting from
             </span>
             <span className="font-display text-lg font-semibold text-charcoal">
-              {formatInrFrom(pkg.priceFromInr)}
+              {format(pkg.priceFromInr)}
             </span>
           </div>
           <span className="flex items-center gap-1 text-[13px] font-semibold uppercase tracking-wide text-forest">

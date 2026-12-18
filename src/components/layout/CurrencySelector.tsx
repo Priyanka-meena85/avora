@@ -2,12 +2,13 @@
 
 import { useState, useRef, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { currencies, CurrencyCode } from "@/config/site";
+import { currencies } from "@/config/site";
 import { ease } from "@/lib/motion";
+import { useCurrency } from "@/lib/currency";
 
 export default function CurrencySelector({ dark = false }: { dark?: boolean }) {
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<CurrencyCode>("INR");
+  const { currency: selected, setCurrency } = useCurrency();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export default function CurrencySelector({ dark = false }: { dark?: boolean }) {
                   role="option"
                   aria-selected={selected === c.code}
                   onClick={() => {
-                    setSelected(c.code);
+                    setCurrency(c.code);
                     setOpen(false);
                   }}
                   className={`flex w-full items-center justify-between px-4 py-2 text-sm transition-colors hover:bg-sage/40 ${

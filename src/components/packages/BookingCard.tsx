@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { formatInrFrom } from "@/lib/format";
 import { TourPackage } from "@/types";
 import AnimatedNumber from "@/components/motion/AnimatedNumber";
+import { useCurrency } from "@/lib/currency";
 
 export default function BookingCard({ pkg }: { pkg: TourPackage }) {
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
+  const { convert, format, formatConverted } = useCurrency();
 
   const total = pkg.priceFromInr * adults + Math.round(pkg.priceFromInr * 0.5) * children;
 
@@ -21,7 +22,7 @@ export default function BookingCard({ pkg }: { pkg: TourPackage }) {
         <span className="text-xs uppercase tracking-wide text-charcoal/50">Per Adult</span>
       </div>
       <div className="font-display mt-1 text-3xl font-semibold text-forest">
-        {formatInrFrom(pkg.priceFromInr)}
+        {format(pkg.priceFromInr)}
       </div>
 
       <div className="mt-6 flex flex-col gap-4">
@@ -44,7 +45,7 @@ export default function BookingCard({ pkg }: { pkg: TourPackage }) {
       <div className="mt-6 flex items-center justify-between border-t border-charcoal/10 pt-4 text-sm">
         <span className="text-charcoal/60">Estimated total</span>
         <span className="font-display text-lg font-semibold text-charcoal">
-          <AnimatedNumber value={total} format={formatInrFrom} />
+          <AnimatedNumber value={convert(total)} format={formatConverted} />
         </span>
       </div>
 

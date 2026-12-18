@@ -67,7 +67,7 @@ export default function ContactPage() {
               for a fully tailored itinerary.
             </RevealItem>
           </RevealGroup>
-          <EnquiryForm />
+          <EnquiryForm source="contact" />
         </Container>
       </section>
     </>
