@@ -27,19 +27,27 @@ export async function POST(request: Request) {
   const { name, password } = parsed.data;
   const email = parsed.data.email.toLowerCase();
 
-  const existing = await prisma.user.findUnique({ where: { email } });
-  if (existing) {
+  try {
+    const existing = await prisma.user.findUnique({ where: { email } });
+    if (existing) {
+      return NextResponse.json(
+        { error: "An account with this email already exists." },
+        { status: 409 },
+      );
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+    const user = await prisma.user.create({
+      data: { name, email, passwordHash },
+      select: { id: true, name: true, email: true },
+    });
+
+    return NextResponse.json({ user }, { status: 201 });
+  } catch (error) {
+    console.error("[signup] failed:", error);
     return NextResponse.json(
-      { error: "An account with this email already exists." },
-      { status: 409 },
+      { error: "We couldn't create your account right now. Please try again shortly." },
+      { status: 500 },
     );
   }
-
-  const passwordHash = await bcrypt.hash(password, 10);
-  const user = await prisma.user.create({
-    data: { name, email, passwordHash },
-    select: { id: true, name: true, email: true },
-  });
-
-  return NextResponse.json({ user }, { status: 201 });
 }
