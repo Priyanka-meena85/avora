@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import NewsletterForm from "./NewsletterForm";
@@ -43,7 +44,15 @@ export default function Footer() {
       <Container className="py-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-5">
-            <span className="font-display text-2xl font-semibold">{siteConfig.shortName}</span>
+            <div className="relative h-24 w-56 -ml-2">
+              <Image
+                src="/logo-full.png"
+                alt={`${siteConfig.shortName} — ${siteConfig.tagline}`}
+                fill
+                sizes="224px"
+                className="object-contain object-left"
+              />
+            </div>
             <p className="max-w-xs text-sm text-white/70 leading-relaxed">
               {siteConfig.description}
             </p>

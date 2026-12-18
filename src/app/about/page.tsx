@@ -18,7 +18,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Our Story"
         title="About Us"
-        description={`${siteConfig.name} is a placeholder brand for this build — copy below is illustrative and should be replaced with your real company story before launch.`}
+        description={`The story below is illustrative placeholder copy — replace it with ${siteConfig.name}'s real company history, team and milestones before launch.`}
       />
 
       <section className="bg-ivory py-16">

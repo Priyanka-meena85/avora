@@ -1,10 +1,9 @@
-// PLACEHOLDER BRAND CONFIG — replace with real brand name, domain and logo
-// once assets are provided. Every reference to brand name/domain in the app
-// should import from here, never be hardcoded in a component.
+// Every reference to brand name/domain in the app should import from here,
+// never be hardcoded in a component.
 export const siteConfig = {
-  name: "Brandname Travel",
-  shortName: "Brandname",
-  tagline: "Discover the World, Beautifully.",
+  name: "Avora",
+  shortName: "Avora",
+  tagline: "Travel Beyond Borders",
   domain: "example.com",
   description:
     "Handpicked luxury tours, honeymoon escapes and private journeys across India and the world. Curated itineraries, premium stays, seamless booking.",

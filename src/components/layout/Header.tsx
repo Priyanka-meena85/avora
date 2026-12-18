@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -41,13 +42,15 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 w-full max-w-[1400px] items-center justify-between px-6 md:px-10">
-        <Link
-          href="/"
-          className={`font-display text-2xl font-semibold tracking-wide transition-colors ${
-            transparent ? "text-white" : "text-forest"
-          }`}
-        >
-          {siteConfig.shortName}
+        <Link href="/" className="relative h-9 w-[132px] shrink-0 md:h-10 md:w-[148px]" aria-label={siteConfig.shortName}>
+          <Image
+            src="/logo-wordmark.png"
+            alt={siteConfig.shortName}
+            fill
+            priority
+            sizes="150px"
+            className="object-contain object-left"
+          />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
