@@ -2,10 +2,10 @@
 
 import { useState, FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail } from "lucide-react";
 import { ease } from "@/lib/motion";
 
-export default function NewsletterForm() {
+export default function NewsletterForm({ variant = "inline" }: { variant?: "inline" | "card" }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "submitted">("idle");
 
@@ -14,6 +14,51 @@ export default function NewsletterForm() {
     // TODO: wire to POST /api/newsletter once the backend subscriber
     // endpoint exists (Section 13: Newsletter Subscribers admin section).
     setStatus("submitted");
+  }
+
+  if (variant === "card") {
+    return (
+      <AnimatePresence mode="wait">
+        {status === "submitted" ? (
+          <motion.p
+            key="success"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: ease.out }}
+            className="flex items-center gap-2 text-sm text-sage"
+          >
+            <CheckCircle2 size={16} />
+            Thank you — you&rsquo;re on the list.
+          </motion.p>
+        ) : (
+          <motion.form
+            key="form"
+            exit={{ opacity: 0 }}
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-3"
+          >
+            <div className="relative">
+              <Mail size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/50" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Your email address"
+                className="w-full rounded-sm border border-white/15 bg-black/20 py-3 pl-10 pr-4 text-sm text-white placeholder:text-white/50 transition-colors focus:border-gold focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="group flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-gold-light px-5 py-3 text-[13px] font-semibold text-forest transition-all duration-200 hover:brightness-105 active:scale-[0.97]"
+            >
+              Subscribe
+              <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
+          </motion.form>
+        )}
+      </AnimatePresence>
+    );
   }
 
   return (

@@ -10,9 +10,11 @@ export const siteConfig = {
   supportEmail: "hello@example.com",
   supportPhone: "+91 00000 00000",
   socials: {
-    instagram: "#",
     facebook: "#",
+    instagram: "#",
     youtube: "#",
+    linkedin: "#",
+    twitter: "#",
     pinterest: "#",
   },
 } as const;

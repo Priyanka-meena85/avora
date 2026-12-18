@@ -42,15 +42,31 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 w-full max-w-[1400px] items-center justify-between px-6 md:px-10">
-        <Link href="/" className="relative h-9 w-[132px] shrink-0 md:h-10 md:w-[148px]" aria-label={siteConfig.shortName}>
-          <Image
-            src="/logo-wordmark.png"
-            alt={siteConfig.shortName}
-            fill
-            priority
-            sizes="150px"
-            className="object-contain object-left"
-          />
+        <Link
+          href="/"
+          className="group flex shrink-0 items-center gap-2.5 md:gap-3"
+          aria-label={siteConfig.shortName}
+        >
+          <span className="relative h-10 w-[92px] shrink-0 transition-transform duration-300 group-hover:scale-105 md:h-11 md:w-[101px]">
+            <Image
+              src="/logo-mark.png"
+              alt=""
+              fill
+              priority
+              sizes="100px"
+              className="object-contain object-left"
+            />
+          </span>
+          <span className="relative h-6 w-[118px] shrink-0 md:h-7 md:w-[138px]">
+            <Image
+              src="/logo-wordmark.png"
+              alt={siteConfig.shortName}
+              fill
+              priority
+              sizes="140px"
+              className="object-contain object-left"
+            />
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">

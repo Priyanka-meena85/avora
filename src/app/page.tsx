@@ -6,7 +6,6 @@ import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Testimonials from "@/components/sections/Testimonials";
 import TravelJournal from "@/components/sections/TravelJournal";
-import NewsletterBanner from "@/components/sections/NewsletterBanner";
 import { packages } from "@/lib/demo-data";
 
 export default function Home() {
@@ -71,7 +70,6 @@ export default function Home() {
       <HowItWorks />
       <Testimonials />
       <TravelJournal />
-      <NewsletterBanner />
     </>
   );
 }
