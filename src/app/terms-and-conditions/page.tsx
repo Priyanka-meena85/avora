@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import LegalPageTemplate from "@/components/legal/LegalPageTemplate";
 import { siteConfig } from "@/config/site";
+import { Scale } from "lucide-react";
 
 export const metadata: Metadata = { title: "Terms & Conditions" };
 
 export default function TermsPage() {
   return (
-    <LegalPageTemplate title="Terms & Conditions">
+    <LegalPageTemplate
+      title="Terms & Conditions"
+      description="The terms that govern your use of our site and bookings."
+      icon={Scale}
+    >
       <p>
         These terms govern your use of {siteConfig.name} and any bookings made through it. By
         using this site or booking a journey, you agree to these terms.

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import LegalPageTemplate from "@/components/legal/LegalPageTemplate";
+import { RefreshCcw } from "lucide-react";
 
 export const metadata: Metadata = { title: "Cancellation & Refund Policy" };
 
 export default function CancellationPolicyPage() {
   return (
-    <LegalPageTemplate title="Cancellation & Refund Policy">
+    <LegalPageTemplate
+      title="Cancellation & Refund Policy"
+      description="Refund timelines and cancellation terms for your booking."
+      icon={RefreshCcw}
+    >
       <h2 className="font-display text-xl font-semibold text-forest">Standard Policy</h2>
       <ul className="list-disc pl-5">
         <li>Full refund for cancellations 30+ days before departure</li>

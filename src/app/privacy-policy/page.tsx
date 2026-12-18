@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import LegalPageTemplate from "@/components/legal/LegalPageTemplate";
 import { siteConfig } from "@/config/site";
+import { Lock } from "lucide-react";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPageTemplate title="Privacy Policy">
+    <LegalPageTemplate
+      title="Privacy Policy"
+      description="How we collect, use and protect your personal information."
+      icon={Lock}
+    >
       <p>
         {siteConfig.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects personal information you
         provide when browsing, enquiring or booking a journey, including your name, contact

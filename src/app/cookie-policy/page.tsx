@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import LegalPageTemplate from "@/components/legal/LegalPageTemplate";
+import { Cookie } from "lucide-react";
 
 export const metadata: Metadata = { title: "Cookie Policy" };
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPageTemplate title="Cookie Policy">
+    <LegalPageTemplate
+      title="Cookie Policy"
+      description="What cookies we use and how you can control them."
+      icon={Cookie}
+    >
       <p>
         We use cookies to keep you signed in, remember your currency and preferences, and
         understand how the site is used so we can improve it.
