@@ -2,15 +2,40 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 import { AnimatePresence, motion } from "motion/react";
+import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export default function LoginForm() {
-  const [notice, setNotice] = useState(false);
+  const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setNotice(true);
+    setError(null);
+    setSubmitting(true);
+
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
+
+    const result = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
+
+    if (result?.error) {
+      setError("Incorrect email or password.");
+      setSubmitting(false);
+      return;
+    }
+
+    router.refresh();
+    router.push("/");
   }
 
   return (
@@ -22,22 +47,22 @@ export default function LoginForm() {
           Forgot password?
         </Link>
       </div>
-      <Button type="submit" className="w-full">
-        Sign In
-      </Button>
       <AnimatePresence>
-        {notice && (
+        {error && (
           <motion.p
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden text-center text-xs text-charcoal/55"
+            className="flex items-center gap-2 overflow-hidden text-sm text-red-700"
           >
-            Authentication isn&rsquo;t connected yet in this build — this is a UI-only preview of
-            the sign-in flow.
+            <AlertCircle size={15} className="shrink-0" />
+            {error}
           </motion.p>
         )}
       </AnimatePresence>
+      <Button type="submit" className="w-full" loading={submitting}>
+        Sign In
+      </Button>
     </form>
   );
 }

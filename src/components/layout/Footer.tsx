@@ -17,6 +17,7 @@ const columns = [
       { label: "Honeymoon Packages", href: "/honeymoon-packages" },
       { label: "Family Holidays", href: "/family-holidays" },
       { label: "Adventure Tours", href: "/adventure-tours" },
+      { label: "Group Tours", href: "/group-tours" },
     ],
   },
   {

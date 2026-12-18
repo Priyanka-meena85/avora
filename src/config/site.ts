@@ -34,7 +34,7 @@ export type CurrencyCode = (typeof currencies)[number]["code"];
 
 export const mainNav = [
   { label: "Destinations", href: "/destinations" },
-  { label: "India Tours", href: "/india-tours" },
+  { label: "India Tours", href: "/domestic-tours" },
   { label: "International Tours", href: "/international-tours" },
   { label: "Luxury Holidays", href: "/luxury-holidays" },
   { label: "About Us", href: "/about" },

@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSession, signOut } from "next-auth/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { mainNav, siteConfig } from "@/config/site";
 import CurrencySelector from "./CurrencySelector";
+import AccountMenu from "@/components/auth/AccountMenu";
 import { Menu, X } from "lucide-react";
 import { ease } from "@/lib/motion";
 
@@ -67,9 +69,7 @@ export default function Header() {
 
         <div className="hidden items-center gap-6 lg:flex">
           <CurrencySelector dark={transparent} />
-          <NavLink href="/login" transparent={transparent}>
-            Account
-          </NavLink>
+          <AccountMenu transparent={transparent} />
           <Link
             href="/explore-tours"
             className={`group relative overflow-hidden rounded-sm border px-6 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] transition-colors active:scale-[0.97] ${
@@ -144,9 +144,7 @@ export default function Header() {
                     </Link>
                   </motion.div>
                 ))}
-                <Link href="/login" className="text-base font-medium text-charcoal hover:text-forest">
-                  Account
-                </Link>
+                <MobileAccountLink />
               </nav>
               <div className="mt-6 flex items-center justify-between">
                 <CurrencySelector />
@@ -162,6 +160,28 @@ export default function Header() {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+function MobileAccountLink() {
+  const { data: session } = useSession();
+
+  if (session?.user) {
+    return (
+      <button
+        type="button"
+        onClick={() => signOut({ callbackUrl: "/" })}
+        className="text-left text-base font-medium text-charcoal hover:text-forest"
+      >
+        Log out ({session.user.name?.split(" ")[0]})
+      </button>
+    );
+  }
+
+  return (
+    <Link href="/login" className="text-base font-medium text-charcoal hover:text-forest">
+      Account
+    </Link>
   );
 }
 
