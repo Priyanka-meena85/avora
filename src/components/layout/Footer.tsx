@@ -59,9 +59,9 @@ export default function Footer() {
       <Container className="relative py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-3">
-            <div className="relative -ml-2 h-24 w-56">
+            <div className="relative -ml-2 h-16 w-60">
               <Image
-                src="/logo-full.png"
+                src="/logo-full-gold.png"
                 alt={`${siteConfig.shortName} — ${siteConfig.tagline}`}
                 fill
                 sizes="224px"
