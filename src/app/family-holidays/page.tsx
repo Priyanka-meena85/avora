@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CategoryPageTemplate from "@/components/packages/CategoryPageTemplate";
+import { images } from "@/lib/demo-data";
 
 export const metadata: Metadata = {
   title: "Family Holidays",
@@ -13,6 +14,7 @@ export default function FamilyHolidaysPage() {
       eyebrow="Family"
       title="Family Holidays"
       description="Itineraries paced for every generation, from toddlers to grandparents."
+      image={images.goa}
     />
   );
 }

@@ -19,6 +19,7 @@ export default function AboutPage() {
         eyebrow="Our Story"
         title="About Us"
         description={`The story below is illustrative placeholder copy — replace it with ${siteConfig.name}'s real company history, team and milestones before launch.`}
+        image={images.forestRoad}
       />
 
       <section className="bg-ivory py-16">

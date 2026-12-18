@@ -3,6 +3,7 @@ import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import AnimatedAccordion from "@/components/ui/AnimatedAccordion";
 import { faqs } from "@/lib/faq-data";
+import { images } from "@/lib/demo-data";
 
 export const metadata: Metadata = {
   title: "FAQs",
@@ -12,7 +13,12 @@ export const metadata: Metadata = {
 export default function FaqsPage() {
   return (
     <>
-      <PageHero eyebrow="Help" title="Frequently Asked Questions" />
+      <PageHero
+        eyebrow="Help"
+        title="Frequently Asked Questions"
+        description="Quick answers about booking, payments and planning your trip."
+        image={images.planningFlatlay}
+      />
       <section className="bg-ivory py-16">
         <Container className="max-w-3xl">
           <AnimatedAccordion items={faqs} />

@@ -9,17 +9,19 @@ export default function CategoryPageTemplate({
   eyebrow,
   title,
   description,
+  image,
 }: {
   category: TourCategory;
   eyebrow: string;
   title: string;
   description: string;
+  image: string;
 }) {
   const pkgs = getPackagesByCategory(category);
 
   return (
     <>
-      <PageHero eyebrow={eyebrow} title={title} description={description} />
+      <PageHero eyebrow={eyebrow} title={title} description={description} image={image} />
       <section className="bg-ivory py-16">
         <Container>
           <PackageGrid pkgs={pkgs} />

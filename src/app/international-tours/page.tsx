@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CategoryPageTemplate from "@/components/packages/CategoryPageTemplate";
+import { images } from "@/lib/demo-data";
 
 export const metadata: Metadata = {
   title: "International Tours",
@@ -13,6 +14,7 @@ export default function InternationalToursPage() {
       eyebrow="Worldwide"
       title="International Tours"
       description="From Kyoto's temples to the cliffs of Santorini — the world, curated with care."
+      image={images.paris}
     />
   );
 }

@@ -5,7 +5,9 @@ import SeasonalOffer from "@/components/sections/SeasonalOffer";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Testimonials from "@/components/sections/Testimonials";
+import FaqTeaser from "@/components/sections/FaqTeaser";
 import TravelJournal from "@/components/sections/TravelJournal";
+import BookCta from "@/components/sections/BookCta";
 import { packages } from "@/lib/demo-data";
 
 export default function Home() {
@@ -69,7 +71,9 @@ export default function Home() {
       <WhyChooseUs />
       <HowItWorks />
       <Testimonials />
+      <FaqTeaser />
       <TravelJournal />
+      <BookCta />
     </>
   );
 }

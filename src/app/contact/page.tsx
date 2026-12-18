@@ -5,6 +5,7 @@ import Container from "@/components/ui/Container";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { siteConfig } from "@/config/site";
+import { images } from "@/lib/demo-data";
 import { Mail, Phone, Clock, MessageCircle } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ export default function ContactPage() {
         eyebrow="Get in Touch"
         title="Contact Us"
         description="Questions about a journey, an existing booking, or anything else — we're here to help."
+        image={images.manali}
       />
       <section className="bg-ivory py-16">
         <Container className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.4fr]">

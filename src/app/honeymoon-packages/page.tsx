@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CategoryPageTemplate from "@/components/packages/CategoryPageTemplate";
+import { images } from "@/lib/demo-data";
 
 export const metadata: Metadata = {
   title: "Honeymoon Packages",
@@ -13,6 +14,7 @@ export default function HoneymoonPackagesPage() {
       eyebrow="Honeymoon"
       title="Honeymoon Packages"
       description="Romantic escapes designed for two — private, unhurried, unforgettable."
+      image={images.maldives}
     />
   );
 }

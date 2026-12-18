@@ -3,7 +3,7 @@ import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import DestinationCard from "@/components/destinations/DestinationCard";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { destinations } from "@/lib/demo-data";
+import { destinations, images } from "@/lib/demo-data";
 
 export const metadata: Metadata = {
   title: "Destinations",
@@ -17,6 +17,7 @@ export default function DestinationsPage() {
         eyebrow="Explore"
         title="Destinations"
         description="From Himalayan peaks to island lagoons — every place we design journeys for."
+        image={images.heroBaliSunset}
       />
       <section className="bg-ivory py-16">
         <Container>

@@ -3,6 +3,7 @@ import Container from "@/components/ui/Container";
 import Reveal from "@/components/motion/Reveal";
 import { ShieldCheck, type LucideIcon } from "lucide-react";
 import { ReactNode } from "react";
+import { images } from "@/lib/demo-data";
 
 export default function LegalPageTemplate({
   title,
@@ -19,7 +20,7 @@ export default function LegalPageTemplate({
 }) {
   return (
     <>
-      <PageHero eyebrow="Legal" title={title} description={description} />
+      <PageHero eyebrow="Legal" title={title} description={description} image={images.planeWing} />
       <section className="bg-ivory py-16 md:py-24">
         <Container className="max-w-3xl">
           <Reveal>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CategoryPageTemplate from "@/components/packages/CategoryPageTemplate";
+import { images } from "@/lib/demo-data";
 
 export const metadata: Metadata = {
   title: "Group Tours",
@@ -13,6 +14,7 @@ export default function GroupToursPage() {
       eyebrow="Group Tours"
       title="Group Tours"
       description="Small-group departures, shared experiences, and the ease of travelling with good company."
+      image={images.halongBay}
     />
   );
 }

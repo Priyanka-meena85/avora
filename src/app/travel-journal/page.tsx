@@ -4,7 +4,7 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { journalPosts } from "@/lib/demo-data";
+import { journalPosts, images } from "@/lib/demo-data";
 
 export const metadata: Metadata = {
   title: "Travel Journal",
@@ -18,6 +18,7 @@ export default function TravelJournalPage() {
         eyebrow="Travel Journal"
         title="Stories & Guides"
         description="Field notes from the destinations we design journeys for."
+        image={images.kyoto}
       />
       <section className="bg-ivory py-16">
         <Container>

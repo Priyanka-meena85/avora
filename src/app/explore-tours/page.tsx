@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import PackageGrid from "@/components/packages/PackageGrid";
-import { packages } from "@/lib/demo-data";
+import { packages, images } from "@/lib/demo-data";
 import { TourPackage } from "@/types";
 
 export const metadata: Metadata = {
@@ -24,6 +24,7 @@ export default function ExploreToursPage({ searchParams }: { searchParams: Searc
         eyebrow="Explore"
         title="All Tours"
         description="Browse every curated journey, or refine using the search bar on the homepage."
+        image={images.switzerland}
       />
       <section className="bg-ivory py-16">
         <Container>

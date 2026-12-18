@@ -4,7 +4,7 @@ import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getPackageBySlug, images } from "@/lib/demo-data";
 import { NotebookPen, Search, CalendarCheck } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -43,6 +43,7 @@ export default function CustomTripPlannerPage({
         eyebrow="Custom Trip Planner"
         title="Design Your Own Journey"
         description="Share your preferences and our travel designers will shortlist itineraries, stays and experiences matched to you."
+        image={images.newZealand}
       />
       <section className="bg-ivory pt-16">
         <Container className="max-w-3xl">
