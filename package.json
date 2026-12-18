@@ -6,7 +6,8 @@
     "dev": "next dev -p 4827",
     "build": "next build",
     "start": "next start -p 4827",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",
