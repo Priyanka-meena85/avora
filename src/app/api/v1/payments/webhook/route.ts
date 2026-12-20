@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { afterPaymentVerified } from "@/lib/payments";
 import { prisma } from "@/lib/prisma";
 import { verifyWebhookSignature } from "@/lib/razorpay";
 
@@ -31,7 +32,8 @@ export async function POST(request: Request) {
   if (body.event === "payment.captured") {
     // The amount must match what we asked the gateway to collect.
     if (entity.amount === pay.amountInr * 100) {
-      await prisma.payment.updateMany({ where: { id: pay.id, status: "pending" }, data: { status: "verified", razorpayPaymentId: entity.id } });
+      const res = await prisma.payment.updateMany({ where: { id: pay.id, status: "pending" }, data: { status: "verified", razorpayPaymentId: entity.id } });
+      if (res.count > 0) await afterPaymentVerified(pay.id);
     }
   } else if (body.event === "payment.failed") {
     await prisma.payment.updateMany({ where: { id: pay.id, status: "pending" }, data: { status: "failed" } });

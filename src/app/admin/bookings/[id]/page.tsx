@@ -50,6 +50,12 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
     <div className="flex flex-col gap-6">
       <PageHeader title={booking.number} description={pkg?.title ?? booking.packageSlug} actions={<Badge value={booking.status} />} />
 
+      {booking.cancelRequestedAt && active && (
+        <div className="rounded-sm border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          <strong>Customer requested cancellation</strong> on {fmtDate(booking.cancelRequestedAt)}: {booking.cancelRequestReason}. Review the refund policy below, then cancel the booking and process any refund.
+        </div>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-3">
         <Card title="Summary" className="lg:col-span-2">
           <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">

@@ -56,6 +56,14 @@ export default function AccountMenu({ transparent }: { transparent: boolean }) {
             <p className="truncate border-b border-charcoal/10 px-4 pb-2 text-xs text-charcoal/50">
               {session.user.email}
             </p>
+            <Link
+              href="/account"
+              onClick={() => setOpen(false)}
+              className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-charcoal hover:bg-ivory hover:text-forest"
+            >
+              <User size={14} />
+              My account
+            </Link>
             {session.user.isAdmin && (
               <Link
                 href="/admin"

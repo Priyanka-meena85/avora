@@ -15,6 +15,7 @@ const ITEMS: (NavItem & { module: AdminModule })[] = [
   { href: "/admin", label: "Dashboard", icon: "dashboard", module: "dashboard" },
   { href: "/admin/leads", label: "Leads", icon: "leads", module: "leads" },
   { href: "/admin/customers", label: "Customers", icon: "customers", module: "customers" },
+  { href: "/admin/reviews", label: "Reviews", icon: "reviews", module: "customers" },
   { href: "/admin/quotations", label: "Quotations", icon: "quotations", module: "quotations" },
   { href: "/admin/bookings", label: "Bookings", icon: "bookings", module: "bookings" },
   { href: "/admin/payments", label: "Payments & refunds", icon: "payments", module: "payments" },

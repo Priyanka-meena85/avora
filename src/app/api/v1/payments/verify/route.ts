@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { afterPaymentVerified } from "@/lib/payments";
 import { prisma } from "@/lib/prisma";
 import { verifyPaymentSignature } from "@/lib/razorpay";
 
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
   if (pay.status === "verified") return NextResponse.json({ success: true, message: "Already verified." });
 
   // Only a still-pending payment can become verified (idempotent, race-safe).
-  await prisma.payment.updateMany({ where: { id: pay.id, status: "pending" }, data: { status: "verified", razorpayPaymentId: paymentId } });
+  const res = await prisma.payment.updateMany({ where: { id: pay.id, status: "pending" }, data: { status: "verified", razorpayPaymentId: paymentId } });
+  if (res.count > 0) await afterPaymentVerified(pay.id);
   return NextResponse.json({ success: true, message: "Payment verified." });
 }

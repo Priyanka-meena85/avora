@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Star, Check, X as XIcon } from "lucide-react";
 import Container from "@/components/ui/Container";
 import BookingCard from "@/components/packages/BookingCard";
+import SaveButton from "@/components/account/SaveButton";
 import Reveal, { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { packages, getPackageBySlug } from "@/lib/demo-data";
 import { getUpcomingDepartures } from "@/lib/departures";
@@ -186,6 +187,7 @@ export default async function PackageDetailPage({
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Reveal variants={{ hidden: { opacity: 0, x: 20 }, show: { opacity: 1, x: 0, transition: { duration: 0.6 } } }}>
                 <BookingCard pkg={pkg} departures={departures} />
+                <div className="mt-3 flex justify-center"><SaveButton slug={pkg.slug} /></div>
               </Reveal>
             </div>
           </div>

@@ -4,13 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BarChart3, Briefcase, CalendarDays, CheckSquare, CreditCard, FileText, History, Inbox, LayoutDashboard,
-  Map, Receipt, ShoppingBag, Truck, UserRound, Users, Wallet,
+  Map, Receipt, Star, ShoppingBag, Truck, UserRound, Users, Wallet,
 } from "lucide-react";
 
 const ICONS = {
   dashboard: LayoutDashboard, leads: Inbox, customers: UserRound, quotations: FileText, bookings: ShoppingBag,
   payments: CreditCard, invoices: Receipt, expenses: Wallet, vendors: Truck, trips: Map, tasks: CheckSquare,
-  reports: BarChart3, departures: CalendarDays, team: Users, audit: History, work: Briefcase,
+  reports: BarChart3, reviews: Star, departures: CalendarDays, team: Users, audit: History, work: Briefcase,
 };
 
 export interface NavItem {

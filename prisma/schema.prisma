@@ -201,6 +201,7 @@ model Counter {
 
 model Customer {
   id          String    @id @default(cuid())
+  userId      String?   @unique
   name        String
   email       String?
   phone       String?
@@ -214,6 +215,8 @@ model Customer {
 
   quotations Quotation[]
   bookings   Booking[]
+  reviews    Review[]
+  saved      SavedPackage[]
 
   @@index([email])
   @@index([phone])
@@ -262,6 +265,8 @@ model Booking {
   status       BookingStatus @default(pending)
   cancelReason String?
   cancelledAt  DateTime?
+  cancelRequestedAt   DateTime?
+  cancelRequestReason String?
   createdById  String
   deletedAt    DateTime?
   createdAt    DateTime      @default(now())
@@ -272,6 +277,7 @@ model Booking {
   refunds    Refund[]
   invoices   Invoice[]
   trip       Trip?
+  review     Review?
 
   @@index([customerId])
   @@index([status])
@@ -427,4 +433,28 @@ model Task {
   createdAt    DateTime   @default(now())
 
   @@index([assignedToId, status])
+}
+
+// A customer's rating of a completed booking (one per booking).
+model Review {
+  id         String   @id @default(cuid())
+  bookingId  String   @unique
+  booking    Booking  @relation(fields: [bookingId], references: [id])
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  @@index([customerId])
+}
+
+model SavedPackage {
+  id          String   @id @default(cuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  packageSlug String
+  createdAt   DateTime @default(now())
+
+  @@unique([customerId, packageSlug])
 }
