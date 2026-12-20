@@ -36,10 +36,10 @@ export default async function EmployeesPage() {
         <ActionForm action={generatePayroll} submitLabel="Generate salary slips" confirm="Generate slips for every active employee for this month? Existing slips are kept." className="flex flex-wrap items-end gap-3">
           <label className={labelCls}>Month<input name="month" type="month" defaultValue={prevMonth} max={prevMonth} required className={inputCls} /></label>
         </ActionForm>
-        <p className="mt-2 text-xs text-charcoal/50">Net pay = salary minus one working day&apos;s pay (Mon–Sat) for each day marked absent. Leave days are paid.</p>
+        <p className="mt-2 text-xs text-charcoal/70">Net pay = salary minus one working day&apos;s pay (Mon–Sat) for each day marked absent. Leave days are paid.</p>
         {slips.length > 0 && (
           <table className="mt-4 w-full text-left text-sm">
-            <thead><tr className="text-xs uppercase tracking-wide text-charcoal/50"><th className="py-2">Month</th><th>Employee</th><th>Gross</th><th>Absent</th><th>Deduction</th><th>PF</th><th>Bonus</th><th>Net</th><th /></tr></thead>
+            <thead><tr className="text-xs uppercase tracking-wide text-charcoal/70"><th className="py-2">Month</th><th>Employee</th><th>Gross</th><th>Absent</th><th>Deduction</th><th>PF</th><th>Bonus</th><th>Net</th><th /></tr></thead>
             <tbody>{slips.map((sl) => {
               const emp = employees.find((e) => e.id === sl.employeeId);
               const u = users.find((x) => x.id === emp?.userId);
@@ -51,7 +51,7 @@ export default async function EmployeesPage() {
       {employees.length === 0 ? <Empty>No employees yet.</Empty> : (
         <Card className="overflow-x-auto p-0">
           <table className="w-full min-w-[820px] text-left text-sm">
-            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/50"><th className="px-4 py-3">Employee</th><th className="px-4 py-3">Department</th><th className="px-4 py-3">Salary</th><th className="px-4 py-3">This month</th><th className="px-4 py-3">Today</th><th /></tr></thead>
+            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/70"><th className="px-4 py-3">Employee</th><th className="px-4 py-3">Department</th><th className="px-4 py-3">Salary</th><th className="px-4 py-3">This month</th><th className="px-4 py-3">Today</th><th /></tr></thead>
             <tbody>{employees.map((e) => {
               const u = users.find((x) => x.id === e.userId);
               const todayRow = e.attendance.find((a) => a.date.getTime() === today.getTime());
@@ -59,7 +59,7 @@ export default async function EmployeesPage() {
               const leave = e.attendance.filter((a) => a.status === "leave").length;
               return (
                 <tr key={e.id} className="border-b border-charcoal/5 align-top">
-                  <td className="px-4 py-3"><strong>{u?.name ?? "Unknown"}</strong><div className="text-xs text-charcoal/50">{u?.email} · {u ? ROLE_LABELS[u.role as Role] : ""} · since {fmtDate(e.joiningDate)}</div></td>
+                  <td className="px-4 py-3"><strong>{u?.name ?? "Unknown"}</strong><div className="text-xs text-charcoal/70">{u?.email} · {u ? ROLE_LABELS[u.role as Role] : ""} · since {fmtDate(e.joiningDate)}</div></td>
                   <td className="px-4 py-3">{e.department}</td><td className="px-4 py-3">{inr(e.salaryInr)}</td>
                   <td className="px-4 py-3 text-charcoal/70">{present} present · {leave} leave</td>
                   <td className="px-4 py-3">
@@ -70,9 +70,9 @@ export default async function EmployeesPage() {
                           <ActionForm key={s} action={markAttendance} submitLabel={s} buttonClassName="rounded-sm border border-charcoal/15 px-2 py-1 text-xs capitalize hover:bg-ivory"><input type="hidden" name="employeeId" value={e.id} /><input type="hidden" name="date" value={todayStr} /><input type="hidden" name="status" value={s} /></ActionForm>
                         ))}
                       </div>
-                    ) : <span className="text-charcoal/50">Inactive</span>}
+                    ) : <span className="text-charcoal/70">Inactive</span>}
                   </td>
-                  <td className="flex flex-col gap-1 px-4 py-3"><ActionForm action={togglePf} submitLabel={e.pfApplicable ? "PF: on" : "PF: off"} buttonClassName="text-xs font-medium text-charcoal/60 hover:underline"><input type="hidden" name="id" value={e.id} /></ActionForm><ActionForm action={toggleEmployee} submitLabel={e.active ? "Deactivate" : "Activate"} buttonClassName="text-xs font-medium text-forest hover:underline"><input type="hidden" name="id" value={e.id} /></ActionForm></td>
+                  <td className="flex flex-col gap-1 px-4 py-3"><ActionForm action={togglePf} submitLabel={e.pfApplicable ? "PF: on" : "PF: off"} buttonClassName="text-xs font-medium text-charcoal/70 hover:underline"><input type="hidden" name="id" value={e.id} /></ActionForm><ActionForm action={toggleEmployee} submitLabel={e.active ? "Deactivate" : "Activate"} buttonClassName="text-xs font-medium text-forest hover:underline"><input type="hidden" name="id" value={e.id} /></ActionForm></td>
                 </tr>
               );
             })}</tbody>

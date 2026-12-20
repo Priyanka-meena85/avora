@@ -43,12 +43,12 @@ export default async function VisaPage({ searchParams }: { searchParams: Promise
       {rows.length === 0 ? <Empty>No applications.</Empty> : (
         <Card className="overflow-x-auto p-0">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/50"><th className="px-4 py-3">Customer</th><th className="px-4 py-3">Country</th><th className="px-4 py-3">Documents</th><th className="px-4 py-3">Expiry</th><th className="px-4 py-3">Status</th></tr></thead>
+            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/70"><th className="px-4 py-3">Customer</th><th className="px-4 py-3">Country</th><th className="px-4 py-3">Documents</th><th className="px-4 py-3">Expiry</th><th className="px-4 py-3">Status</th></tr></thead>
             <tbody>{rows.map((v) => (
               <tr key={v.id} className="border-b border-charcoal/5">
                 <td className="px-4 py-3"><Link href={`/admin/visa/${v.id}`} className="font-medium text-forest hover:underline">{v.customer.name}</Link></td>
                 <td className="px-4 py-3">{v.country}</td><td className="px-4 py-3">{v._count.documents}</td>
-                <td className="px-4 py-3 text-charcoal/60">{v.expiryDate ? fmtDate(v.expiryDate) : "—"}</td>
+                <td className="px-4 py-3 text-charcoal/70">{v.expiryDate ? fmtDate(v.expiryDate) : "—"}</td>
                 <td className="px-4 py-3"><Badge value={v.status === "documents_pending" ? "pending" : v.status} /></td>
               </tr>))}</tbody>
           </table>

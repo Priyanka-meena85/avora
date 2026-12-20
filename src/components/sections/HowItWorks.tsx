@@ -19,11 +19,11 @@ export default function HowItWorks() {
           <PathConnector />
           {howItWorksSteps.map((step, i) => (
             <RevealItem key={step.title} className="relative flex flex-col items-center gap-4 text-center">
-              <span className="font-display bg-ivory px-3 text-5xl font-medium text-gold">
+              <span className="font-display bg-ivory px-3 text-5xl font-medium text-gold-deep">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="font-display text-xl font-semibold text-forest">{step.title}</h3>
-              <p className="text-sm text-charcoal/65 leading-relaxed">{step.description}</p>
+              <p className="text-sm text-charcoal/70 leading-relaxed">{step.description}</p>
             </RevealItem>
           ))}
         </RevealGroup>

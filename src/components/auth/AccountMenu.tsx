@@ -15,7 +15,7 @@ export default function AccountMenu({ transparent }: { transparent: boolean }) {
   }`;
 
   if (status === "loading") {
-    return <span className={`text-sm ${transparent ? "text-white/50" : "text-charcoal/40"}`}>&nbsp;</span>;
+    return <span className={`text-sm ${transparent ? "text-white/50" : "text-charcoal/70"}`}>&nbsp;</span>;
   }
 
   if (!session?.user) {
@@ -53,7 +53,7 @@ export default function AccountMenu({ transparent }: { transparent: boolean }) {
             transition={{ duration: 0.15 }}
             className="absolute right-0 top-full mt-3 w-48 origin-top-right rounded-sm border border-charcoal/10 bg-white py-2 shadow-xl"
           >
-            <p className="truncate border-b border-charcoal/10 px-4 pb-2 text-xs text-charcoal/50">
+            <p className="truncate border-b border-charcoal/10 px-4 pb-2 text-xs text-charcoal/70">
               {session.user.email}
             </p>
             <Link

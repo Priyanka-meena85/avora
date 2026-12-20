@@ -59,7 +59,7 @@ export default function CurrencySelector({ dark = false }: { dark?: boolean }) {
                   }`}
                 >
                   <span>{c.code} &middot; {c.label}</span>
-                  <span className="text-charcoal/50">{c.symbol}</span>
+                  <span className="text-charcoal/70">{c.symbol}</span>
                 </button>
               </li>
             ))}

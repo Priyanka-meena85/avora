@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import SuccessMessage from "@/components/ui/SuccessMessage";
+import AntiSpamFields, { spamFields } from "@/components/forms/AntiSpamFields";
+import { trackEvent } from "@/lib/analytics";
 
 export interface EnquiryFormFields {
   name: string;
@@ -47,6 +49,7 @@ export default function EnquiryForm({
       travellers: (data.get("travellers") as string) || undefined,
       budget: (data.get("budget") as string) || undefined,
       message: (data.get("message") as string) || undefined,
+      ...spamFields(e.currentTarget),
     };
 
     try {
@@ -61,6 +64,7 @@ export default function EnquiryForm({
         setSubmitting(false);
         return;
       }
+      trackEvent("generate_lead", { source });
       setSubmitted(true);
     } catch {
       setError("Something went wrong. Please try again.");
@@ -84,6 +88,7 @@ export default function EnquiryForm({
       exit={{ opacity: 0 }}
       onSubmit={handleSubmit}
       className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <AntiSpamFields />
       <TextField label="Full Name" name="name" required defaultValue={initial?.name} />
       <TextField label="Email" name="email" type="email" required defaultValue={initial?.email} />
       <TextField label="Phone" name="phone" type="tel" defaultValue={initial?.phone} />
@@ -101,7 +106,7 @@ export default function EnquiryForm({
         className="sm:col-span-2"
       />
       <label className="flex flex-col gap-1.5 sm:col-span-2">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
           Special Requests
         </span>
         <textarea
@@ -154,7 +159,7 @@ function TextField({
 }) {
   return (
     <label className={`flex flex-col gap-1.5 ${className}`}>
-      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
         {label}
         {required && " *"}
       </span>

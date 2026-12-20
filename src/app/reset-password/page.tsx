@@ -4,7 +4,7 @@ import Link from "next/link";
 import AuthCard from "@/components/auth/AuthCard";
 import ResetPasswordForm from "@/components/auth/ResetPasswordForm";
 
-export const metadata: Metadata = { title: "Reset Password" };
+export const metadata: Metadata = { title: "Reset Password", description: "Choose a new password for your Avora account.", robots: { index: false, follow: true } };
 
 export default async function ResetPasswordPage({
   searchParams,

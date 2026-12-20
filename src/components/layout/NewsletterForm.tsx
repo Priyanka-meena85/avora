@@ -4,6 +4,8 @@ import { useState, FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, CheckCircle2, Mail } from "lucide-react";
 import { ease } from "@/lib/motion";
+import AntiSpamFields, { spamFields } from "@/components/forms/AntiSpamFields";
+import { trackEvent } from "@/lib/analytics";
 
 export default function NewsletterForm({ variant = "inline" }: { variant?: "inline" | "card" }) {
   const [email, setEmail] = useState("");
@@ -16,8 +18,9 @@ export default function NewsletterForm({ variant = "inline" }: { variant?: "inli
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, ...spamFields(e.currentTarget) }),
       });
+      if (res.ok) trackEvent("newsletter_signup");
       setStatus(res.ok ? "submitted" : "error");
     } catch {
       setStatus("error");
@@ -45,6 +48,7 @@ export default function NewsletterForm({ variant = "inline" }: { variant?: "inli
             onSubmit={handleSubmit}
             className="flex flex-col gap-3"
           >
+          <AntiSpamFields />
             <div className="relative">
               <Mail size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/50" />
               <input
@@ -93,6 +97,7 @@ export default function NewsletterForm({ variant = "inline" }: { variant?: "inli
           onSubmit={handleSubmit}
           className="flex w-full max-w-md gap-3"
         >
+          <AntiSpamFields />
           <input
             type="email"
             required

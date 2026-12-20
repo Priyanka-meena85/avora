@@ -3,7 +3,7 @@ import Link from "next/link";
 import AuthCard from "@/components/auth/AuthCard";
 import LoginForm from "@/components/auth/LoginForm";
 
-export const metadata: Metadata = { title: "Login" };
+export const metadata: Metadata = { title: "Login", description: "Sign in to Avora to view your bookings, pay online, track quotations and manage your traveller details.", robots: { index: false, follow: true } };
 
 export default function LoginPage() {
   return (

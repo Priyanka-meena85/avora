@@ -83,7 +83,7 @@ function Input({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
         {label}
       </span>
       <input

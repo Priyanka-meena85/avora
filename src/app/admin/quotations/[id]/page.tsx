@@ -29,7 +29,7 @@ export default async function QuotationPage({ params }: { params: Promise<{ id: 
           For <Link href={`/admin/customers/${q.customer.id}`} className="font-medium text-forest hover:underline">{q.customer.name}</Link> · valid until {fmtDate(q.validUntil)}
         </p>
         <table className="mt-4 w-full text-left text-sm">
-          <thead><tr className="border-b border-charcoal/10 text-xs uppercase text-charcoal/50"><th className="py-2">Item</th><th>Qty</th><th>Unit</th><th className="text-right">Amount</th></tr></thead>
+          <thead><tr className="border-b border-charcoal/10 text-xs uppercase text-charcoal/70"><th className="py-2">Item</th><th>Qty</th><th>Unit</th><th className="text-right">Amount</th></tr></thead>
           <tbody>{items.map((i, n) => (
             <tr key={n} className="border-b border-charcoal/5"><td className="py-2">{i.description}</td><td>{i.qty}</td><td>{inr(i.unitPriceInr)}</td><td className="text-right">{inr(i.qty * i.unitPriceInr)}</td></tr>
           ))}</tbody>
@@ -40,7 +40,7 @@ export default async function QuotationPage({ params }: { params: Promise<{ id: 
           <dt>Tax ({q.taxPercent}%)</dt><dd className="text-right">{inr(totals.tax)}</dd>
           <dt className="font-semibold">Total</dt><dd className="text-right font-semibold">{inr(q.totalInr)}</dd>
         </dl>
-        {q.notes && <p className="mt-4 text-sm text-charcoal/60">{q.notes}</p>}
+        {q.notes && <p className="mt-4 text-sm text-charcoal/70">{q.notes}</p>}
       </Card>
       {canManage && (
         <div className="flex flex-wrap items-start gap-3">

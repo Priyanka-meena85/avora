@@ -37,7 +37,7 @@ export default async function DestinationsAdmin({ searchParams }: { searchParams
         <ul className="divide-y divide-charcoal/5 text-sm">
           {all.map((d) => (
             <li key={d.slug} className="flex items-center justify-between px-4 py-3">
-              <span><Link href={`/admin/destinations?edit=${d.slug}`} className="font-medium text-forest hover:underline">{d.name}</Link> <span className="text-charcoal/50">· {d.country} · {d.region}</span></span>
+              <span><Link href={`/admin/destinations?edit=${d.slug}`} className="font-medium text-forest hover:underline">{d.name}</Link> <span className="text-charcoal/70">· {d.country} · {d.region}</span></span>
               {hiddenSet.has(d.slug) && <Badge value="cancelled" />}
             </li>
           ))}

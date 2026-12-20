@@ -35,11 +35,11 @@ export default async function PostsPage({ searchParams }: { searchParams: Promis
         <ul className="divide-y divide-charcoal/5 text-sm">
           {posts.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-              <span><Link href={`/admin/posts?edit=${p.id}`} className="font-medium text-forest hover:underline">{p.title}</Link> <span className="text-charcoal/50">· /{p.slug} · {fmtDate(p.createdAt)}</span></span>
+              <span><Link href={`/admin/posts?edit=${p.id}`} className="font-medium text-forest hover:underline">{p.title}</Link> <span className="text-charcoal/70">· /{p.slug} · {fmtDate(p.createdAt)}</span></span>
               <span className="flex items-center gap-3"><Badge value={p.published ? "confirmed" : "pending"} /><ActionForm action={deletePost} submitLabel="Delete" confirm="Delete this post?" buttonClassName="text-xs font-medium text-red-600 hover:underline"><input type="hidden" name="id" value={p.id} /></ActionForm></span>
             </li>
           ))}
-          {posts.length === 0 && <li className="px-4 py-3 text-charcoal/50">No posts yet.</li>}
+          {posts.length === 0 && <li className="px-4 py-3 text-charcoal/70">No posts yet.</li>}
         </ul>
       </Card>
     </div>

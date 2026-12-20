@@ -41,14 +41,14 @@ export default async function DeparturesAdminPage({
           <h1 className="font-display text-3xl font-medium text-forest md:text-4xl">
             Departure dates
           </h1>
-          <p className="mt-2 text-sm text-charcoal/60">
+          <p className="mt-2 text-sm text-charcoal/70">
             Choose the exact days travellers can book. Packages with dates here show a date picker
             on their page; packages without any fall back to a free date field.
           </p>
         </div>
 
         <form className="flex max-w-xl flex-col gap-1" method="get">
-          <label className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+          <label className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
             Package
           </label>
           <div className="flex gap-2">
@@ -73,7 +73,7 @@ export default async function DeparturesAdminPage({
           {canManage ? (
             <DepartureForm selectedSlug={pkg.slug} />
           ) : (
-            <p className="rounded-sm border border-charcoal/10 bg-white p-6 text-sm text-charcoal/60">
+            <p className="rounded-sm border border-charcoal/10 bg-white p-6 text-sm text-charcoal/70">
               You have view-only access to departure dates.
             </p>
           )}
@@ -81,20 +81,20 @@ export default async function DeparturesAdminPage({
           <section className="flex flex-col gap-3">
             <h2 className="font-display text-xl font-semibold text-forest">
               Scheduled for {pkg.title}{" "}
-              <span className="text-sm font-normal text-charcoal/50">({departures.length})</span>
+              <span className="text-sm font-normal text-charcoal/70">({departures.length})</span>
             </h2>
             <div className="max-h-[520px] overflow-y-auto rounded-sm border border-charcoal/10 bg-white">
               {departures.length === 0 ? (
-                <p className="px-4 py-6 text-center text-sm text-charcoal/50">No dates yet.</p>
+                <p className="px-4 py-6 text-center text-sm text-charcoal/70">No dates yet.</p>
               ) : (
                 <ul className="divide-y divide-charcoal/5 text-sm">
                   {departures.map((d) => {
                     const iso = toIsoDate(d.date);
                     return (
                       <li key={d.id} className="flex items-center justify-between gap-3 px-4 py-3">
-                        <div className={iso < today ? "text-charcoal/40" : ""}>
+                        <div className={iso < today ? "text-charcoal/70" : ""}>
                           <span className="font-medium">{fmt.format(d.date)}</span>
-                          <span className="ml-3 text-xs text-charcoal/50">
+                          <span className="ml-3 text-xs text-charcoal/70">
                             {d.seats ? `${d.seats} seats` : "No seat limit"}
                             {d.priceInr ? ` · ₹${d.priceInr.toLocaleString("en-IN")}` : ""}
                             {iso < today ? " · past" : ""}

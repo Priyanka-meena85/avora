@@ -117,7 +117,7 @@ export default async function PackageDetailPage({
                 <RevealGroup className="grid grid-cols-1 gap-3 sm:grid-cols-2" stagger={0.08}>
                   {pkg.highlights.map((h) => (
                     <RevealItem key={h} className="flex items-start gap-2 text-sm text-charcoal/80">
-                      <Check size={16} className="mt-0.5 shrink-0 text-gold" />
+                      <Check size={16} className="mt-0.5 shrink-0 text-gold-deep" />
                       {h}
                     </RevealItem>
                   ))}
@@ -136,7 +136,7 @@ export default async function PackageDetailPage({
                 >
                   {(pkg.itinerary && pkg.itinerary.length > 0 ? pkg.itinerary : Array.from({ length: pkg.durationDays }, () => null)).map((day, i) => (
                     <RevealItem key={i} className="flex gap-5 p-5">
-                      <span className="font-display shrink-0 text-lg font-semibold text-gold">
+                      <span className="font-display shrink-0 text-lg font-semibold text-gold-deep">
                         Day {i + 1}
                       </span>
                       <p className="text-sm text-charcoal/70">
@@ -172,7 +172,7 @@ export default async function PackageDetailPage({
                   <ul className="flex flex-col gap-2">
                     {(pkg.exclusions?.length ? pkg.exclusions : standardExclusions).map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-charcoal/75">
-                        <XIcon size={15} className="mt-0.5 shrink-0 text-charcoal/40" />
+                        <XIcon size={15} className="mt-0.5 shrink-0 text-charcoal/70" />
                         {item}
                       </li>
                     ))}

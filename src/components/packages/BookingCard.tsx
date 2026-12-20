@@ -7,6 +7,7 @@ import { TourPackage } from "@/types";
 import AnimatedNumber from "@/components/motion/AnimatedNumber";
 import { useCurrency } from "@/lib/currency";
 import type { DepartureOption } from "@/lib/departures";
+import { trackEvent } from "@/lib/analytics";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", {
   weekday: "short",
@@ -46,7 +47,10 @@ export default function BookingCard({
       });
       const json = await res.json().catch(() => null);
       if (res.status === 401 && json?.signIn) return router.push(`/login?callbackUrl=${encodeURIComponent(`/packages/${pkg.slug}`)}`);
-      if (res.ok && json?.redirectTo) return router.push(json.redirectTo);
+      if (res.ok && json?.redirectTo) {
+        trackEvent("booking_created", { package: pkg.slug });
+        return router.push(json.redirectTo);
+      }
       setError(json?.error ?? "Could not create the booking.");
     } catch {
       setError("Network error. Please try again.");
@@ -62,8 +66,8 @@ export default function BookingCard({
   return (
     <div className="rounded-sm border border-charcoal/10 bg-white p-6 shadow-lg">
       <div className="flex items-baseline justify-between">
-        <span className="text-xs uppercase tracking-wide text-charcoal/50">Starting from</span>
-        <span className="text-xs uppercase tracking-wide text-charcoal/50">Per Adult</span>
+        <span className="text-xs uppercase tracking-wide text-charcoal/70">Starting from</span>
+        <span className="text-xs uppercase tracking-wide text-charcoal/70">Per Adult</span>
       </div>
       <div className="font-display mt-1 text-3xl font-semibold text-forest">
         {format(unitPrice)}
@@ -109,7 +113,7 @@ export default function BookingCard({
       </div>
 
       <div className="mt-6 flex items-center justify-between border-t border-charcoal/10 pt-4 text-sm">
-        <span className="text-charcoal/60">Estimated total</span>
+        <span className="text-charcoal/70">Estimated total</span>
         <span className="font-display text-lg font-semibold text-charcoal">
           <AnimatedNumber value={convert(total)} format={formatConverted} />
         </span>
@@ -127,7 +131,7 @@ export default function BookingCard({
       <Link href={enquiryHref} className="mt-3 flex w-full items-center justify-center rounded-sm border border-forest/30 px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-forest hover:bg-forest hover:text-white">
         Request a custom quote
       </Link>
-      <p className="mt-3 text-center text-xs text-charcoal/50">
+      <p className="mt-3 text-center text-xs text-charcoal/70">
         Book online, then pay the 25% advance securely on the next page to confirm. Coupons apply to the total.
       </p>
     </div>
@@ -137,7 +141,7 @@ export default function BookingCard({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1 border-b border-charcoal/10 pb-3">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
         {label}
       </span>
       {children}

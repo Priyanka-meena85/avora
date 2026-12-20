@@ -21,7 +21,7 @@ export default async function ReviewsPage() {
         <div className="flex flex-col gap-3">
           {reviews.map((r) => (
             <Card key={r.id}>
-              <p className="text-sm"><span className="text-gold">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span> <strong>{r.customer.name}</strong> · <Link href={`/admin/bookings/${r.booking.id}`} className="font-medium text-forest hover:underline">{r.booking.number}</Link> · {getPackageBySlug(r.booking.packageSlug)?.title ?? r.booking.packageSlug} <span className="text-charcoal/50">· {fmtDate(r.createdAt)}</span></p>
+              <p className="text-sm"><span className="text-gold">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span> <strong>{r.customer.name}</strong> · <Link href={`/admin/bookings/${r.booking.id}`} className="font-medium text-forest hover:underline">{r.booking.number}</Link> · {getPackageBySlug(r.booking.packageSlug)?.title ?? r.booking.packageSlug} <span className="text-charcoal/70">· {fmtDate(r.createdAt)}</span></p>
               {r.comment && <p className="mt-2 text-sm text-charcoal/70">{r.comment}</p>}
             </Card>
           ))}

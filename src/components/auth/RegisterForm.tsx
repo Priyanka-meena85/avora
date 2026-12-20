@@ -7,6 +7,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import SuccessMessage from "@/components/ui/SuccessMessage";
+import AntiSpamFields, { spamFields } from "@/components/forms/AntiSpamFields";
+import { trackEvent } from "@/lib/analytics";
 
 export default function RegisterForm() {
   const router = useRouter();
@@ -28,7 +30,7 @@ export default function RegisterForm() {
       const res = await fetch("/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name, email, password, ...spamFields(e.currentTarget) }),
       });
       const data = await res.json();
 
@@ -44,6 +46,7 @@ export default function RegisterForm() {
         redirect: false,
       });
 
+      trackEvent("sign_up");
       if (signInResult?.error) {
         // Account was created but auto sign-in failed — send them to log in manually.
         setSuccess(true);
@@ -72,6 +75,7 @@ export default function RegisterForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <AntiSpamFields />
       <Input label="Full Name" name="name" required />
       <Input label="Email" name="email" type="email" required />
       <Input
@@ -119,7 +123,7 @@ function Input({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
         {label}
       </span>
       <input
@@ -129,7 +133,7 @@ function Input({
         minLength={minLength}
         className="rounded-sm border border-charcoal/15 px-4 py-3 text-sm transition-colors focus:border-forest focus:outline-none"
       />
-      {hint && <span className="text-xs text-charcoal/45">{hint}</span>}
+      {hint && <span className="text-xs text-charcoal/70">{hint}</span>}
     </label>
   );
 }

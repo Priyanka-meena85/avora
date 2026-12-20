@@ -20,7 +20,7 @@ export default async function SavedPage() {
       {pkgs.map((p) => (
         <Card key={p.slug}>
           <Link href={`/packages/${p.slug}`} className="font-semibold text-forest hover:underline">{p.title}</Link>
-          <p className="text-sm text-charcoal/60">{p.destinationName}, {p.country} · {p.durationDays} days · from {inr(p.priceFromInr)}</p>
+          <p className="text-sm text-charcoal/70">{p.destinationName}, {p.country} · {p.durationDays} days · from {inr(p.priceFromInr)}</p>
           <div className="mt-3"><SaveButton slug={p.slug} /></div>
         </Card>
       ))}

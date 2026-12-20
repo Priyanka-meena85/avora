@@ -39,13 +39,13 @@ export default async function TravelJournalPage() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
-                  <span className="text-xs uppercase tracking-wide text-charcoal/50">
+                  <span className="text-xs uppercase tracking-wide text-charcoal/70">
                     {post.readMinutes} Min Read
                   </span>
                   <h2 className="font-display text-xl font-semibold text-forest leading-snug group-hover:underline">
                     {post.title}
                   </h2>
-                  <p className="text-sm text-charcoal/65 leading-relaxed">{post.excerpt}</p>
+                  <p className="text-sm text-charcoal/70 leading-relaxed">{post.excerpt}</p>
                 </Link>
               </RevealItem>
             ))}

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkSpam } from "@/lib/antispam";
 
 const schema = z.object({ email: z.email("Please enter a valid email.").trim() });
 
@@ -16,6 +17,14 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => null);
+  const spam = await checkSpam(body, ip);
+  if (spam === "bot") return NextResponse.json({ ok: true }, { status: 201 }); // pretend success; store nothing
+  if (spam !== "ok") {
+    return NextResponse.json(
+      { error: "We couldn't verify you're human. Please wait a moment and try again." },
+      { status: 400 },
+    );
+  }
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(

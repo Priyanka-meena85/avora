@@ -27,7 +27,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
       <Card title="Settlement">
         <p className="text-sm">Expenses booked against this vendor: <strong>{inr(expenses._sum.amountInr ?? 0)}</strong></p>
         <p className="text-sm">Paid to vendor: <strong>{inr(paid._sum.amountInr ?? 0)}</strong></p>
-        <p className="text-sm">Outstanding: <strong>{inr(Math.max(0, owed))}</strong>{owed < 0 && <span className="text-charcoal/50"> (paid {inr(-owed)} ahead)</span>}</p>
+        <p className="text-sm">Outstanding: <strong>{inr(Math.max(0, owed))}</strong>{owed < 0 && <span className="text-charcoal/70"> (paid {inr(-owed)} ahead)</span>}</p>
       </Card>
       {canManage && (
         <Card title="Record payment to vendor">
@@ -41,7 +41,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
         </Card>
       )}
       <Card title="Payment history">
-        {v.payments.length === 0 && <p className="text-sm text-charcoal/50">No payments yet.</p>}
+        {v.payments.length === 0 && <p className="text-sm text-charcoal/70">No payments yet.</p>}
         <ul className="divide-y divide-charcoal/5 text-sm">{v.payments.map((p) => <li key={p.id} className="flex justify-between py-2"><span>{fmtDate(p.paidOn)}{p.reference ? ` · ${p.reference}` : ""}</span><strong>{inr(p.amountInr)}</strong></li>)}</ul>
       </Card>
       {canManage && (

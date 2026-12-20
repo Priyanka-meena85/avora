@@ -27,7 +27,7 @@ export default async function CampaignsPage() {
           <ul className="divide-y divide-charcoal/5 text-sm">
             {campaigns.map((c) => (
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-                <span><strong>{c.name}</strong> <span className="text-charcoal/50">· {c.subject} · {c.sentAt ? `sent ${fmtDateTime(c.sentAt)} to ${c.recipientCount}` : "draft"}</span></span>
+                <span><strong>{c.name}</strong> <span className="text-charcoal/70">· {c.subject} · {c.sentAt ? `sent ${fmtDateTime(c.sentAt)} to ${c.recipientCount}` : "draft"}</span></span>
                 <span className="flex items-center gap-3">
                   <Badge value={c.status} />
                   {c.status === "draft" && <ActionForm action={sendCampaign} submitLabel="Send now" confirm={`Send "${c.subject}" to ${Math.min(subs, 500)} subscriber(s)? This can't be undone.`} buttonClassName="rounded-sm bg-forest px-3 py-1.5 text-xs font-semibold text-white hover:bg-forest-light"><input type="hidden" name="id" value={c.id} /></ActionForm>}

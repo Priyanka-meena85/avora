@@ -30,7 +30,7 @@ export default async function TasksPage() {
           <ul className="divide-y divide-charcoal/5 text-sm">
             {tasks.map((t) => (
               <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-                <span><strong>{t.title}</strong> <span className="text-charcoal/50">→ {name(t.assignedToId)}{t.dueDate ? ` · due ${fmtDate(t.dueDate)}` : ""}</span></span>
+                <span><strong>{t.title}</strong> <span className="text-charcoal/70">→ {name(t.assignedToId)}{t.dueDate ? ` · due ${fmtDate(t.dueDate)}` : ""}</span></span>
                 <span className="flex items-center gap-2">
                   <Badge value={t.status} />
                   {(t.status === "open" ? [["in_progress", "Start"], ["done", "Done"]] : t.status === "in_progress" ? [["done", "Done"], ["open", "Reopen"]] : [["open", "Reopen"]]).map(([to, label]) => (

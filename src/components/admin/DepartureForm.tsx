@@ -6,7 +6,7 @@ import { WEEKDAYS } from "@/lib/constants";
 
 const input =
   "w-full rounded-sm border border-charcoal/15 bg-white px-3 py-2 text-sm text-charcoal focus:border-forest focus:outline-none";
-const label = "flex flex-col gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50";
+const label = "flex flex-col gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70";
 
 export default function DepartureForm({ selectedSlug }: { selectedSlug: string }) {
   const [state, action, pending] = useActionState<ActionResult | null, FormData>(addDepartures, null);
@@ -50,7 +50,7 @@ export default function DepartureForm({ selectedSlug }: { selectedSlug: string }
             </label>
           </div>
           <fieldset className="flex flex-wrap gap-2">
-            <legend className="mb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+            <legend className="mb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
               Days of the week
             </legend>
             {WEEKDAYS.map((d, i) => (

@@ -61,7 +61,7 @@ export default async function LeadsPage({
     <div className="flex flex-col gap-10">
       <div>
         <h1 className="font-display text-3xl font-medium text-forest md:text-4xl">Leads</h1>
-        <p className="mt-2 text-sm text-charcoal/60">
+        <p className="mt-2 text-sm text-charcoal/70">
           Website enquiries, newest first.
         </p>
       </div>
@@ -88,7 +88,7 @@ export default async function LeadsPage({
 
       <div className="flex flex-col gap-4">
         {enquiries.length === 0 && (
-          <p className="rounded-sm border border-charcoal/10 bg-white p-6 text-center text-sm text-charcoal/50">
+          <p className="rounded-sm border border-charcoal/10 bg-white p-6 text-center text-sm text-charcoal/70">
             No enquiries found.
           </p>
         )}
@@ -97,12 +97,12 @@ export default async function LeadsPage({
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 className="font-semibold text-charcoal">{e.name}</h2>
-                <p className="text-sm text-charcoal/60">
+                <p className="text-sm text-charcoal/70">
                   {e.email}
                   {e.phone ? ` · ${e.phone}` : ""}
                 </p>
               </div>
-              <span className="text-xs text-charcoal/50">
+              <span className="text-xs text-charcoal/70">
                 {e.source === "contact" ? "Contact form" : "Trip planner"} · {fmt.format(e.createdAt)}
               </span>
             </div>
@@ -164,7 +164,7 @@ export default async function LeadsPage({
                 />
               </form>
             ) : (
-              <p className="mt-3 border-t border-charcoal/10 pt-3 text-xs text-charcoal/50">
+              <p className="mt-3 border-t border-charcoal/10 pt-3 text-xs text-charcoal/70">
                 Status: <strong>{e.status}</strong>
                 {e.internalNote ? ` · ${e.internalNote}` : ""}
               </p>
@@ -182,10 +182,10 @@ export default async function LeadsPage({
           {subscribers.map((s) => (
             <li key={s.id} className="flex justify-between px-4 py-2">
               <span>{s.email}</span>
-              <span className="text-charcoal/50">{fmt.format(s.createdAt)}</span>
+              <span className="text-charcoal/70">{fmt.format(s.createdAt)}</span>
             </li>
           ))}
-          {subscribers.length === 0 && <li className="px-4 py-4 text-center text-charcoal/50">None yet.</li>}
+          {subscribers.length === 0 && <li className="px-4 py-4 text-center text-charcoal/70">None yet.</li>}
         </ul>
       </section>
     </div>

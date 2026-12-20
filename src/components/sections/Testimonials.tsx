@@ -29,7 +29,7 @@ export default function Testimonials() {
                 </blockquote>
                 <figcaption className="mt-auto border-t border-charcoal/10 pt-4 text-sm">
                   <span className="block font-semibold text-forest">{t.name}</span>
-                  <span className="text-xs text-charcoal/55">
+                  <span className="text-xs text-charcoal/70">
                     {t.location} &middot; {t.packageTitle}
                   </span>
                 </figcaption>

@@ -9,6 +9,16 @@ export const siteConfig = {
     "Handpicked luxury tours, honeymoon escapes and private journeys across India and the world. Curated itineraries, premium stays, seamless booking.",
   supportEmail: "hello@example.com",
   supportPhone: "+91 00000 00000",
+  // Fill these in before launch. Set `reviewed: true` once a lawyer has approved the legal pages
+  // (this removes the "draft" notice from them).
+  legal: {
+    companyName: "[Registered company name]",
+    registeredAddress: "[Registered office address]",
+    gstin: "[GSTIN]",
+    grievanceOfficer: "[Name of Grievance Officer]",
+    jurisdictionCity: "[City]",
+    reviewed: false,
+  },
   socials: {
     facebook: "#",
     instagram: "#",

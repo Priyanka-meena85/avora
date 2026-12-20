@@ -30,7 +30,7 @@ export default function AnimatedAccordion({
               <motion.span
                 animate={{ rotate: open ? 45 : 0 }}
                 transition={{ duration: 0.25, ease: ease.out }}
-                className="shrink-0 text-gold"
+                className="shrink-0 text-gold-deep"
               >
                 <Plus size={20} />
               </motion.span>

@@ -9,6 +9,7 @@ import CookieConsent from "@/components/layout/CookieConsent";
 import SiteBanner from "@/components/layout/SiteBanner";
 import RefCapture from "@/components/layout/RefCapture";
 import Clarity from "@/components/layout/Clarity";
+import GoogleAnalytics from "@/components/layout/Analytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { CurrencyProvider } from "@/lib/currency";
 import { siteConfig } from "@/config/site";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: siteConfig.name, publisher: { "@id": `${SITE_URL}/#org` } },
         ] }} />
         <Clarity />
+        <GoogleAnalytics />
         <Analytics />
         <SpeedInsights />
       </body>

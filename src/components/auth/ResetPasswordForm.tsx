@@ -67,7 +67,7 @@ export default function ResetPasswordForm({ token }: { token: string | null }) {
   return (
     <motion.form exit={{ opacity: 0 }} onSubmit={handleSubmit} className="flex flex-col gap-5">
       <label className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
           New Password
         </span>
         <input
@@ -77,7 +77,7 @@ export default function ResetPasswordForm({ token }: { token: string | null }) {
           minLength={8}
           className="rounded-sm border border-charcoal/15 px-4 py-3 text-sm transition-colors focus:border-forest focus:outline-none"
         />
-        <span className="text-xs text-charcoal/50">At least 8 characters, with a letter and a number.</span>
+        <span className="text-xs text-charcoal/70">At least 8 characters, with a letter and a number.</span>
       </label>
       <AnimatePresence>
         {error && (

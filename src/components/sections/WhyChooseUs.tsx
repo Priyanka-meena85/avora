@@ -25,7 +25,7 @@ export default function WhyChooseUs() {
             return (
               <RevealItem key={item.title} className="flex flex-col items-center gap-4 text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/50 transition-transform duration-300 hover:scale-110 hover:border-gold">
-                  <Icon size={22} className="text-gold" />
+                  <Icon size={22} className="text-gold-deep" />
                 </div>
                 <h3 className="font-display text-xl font-semibold">{item.title}</h3>
                 <p className="text-sm text-white/70 leading-relaxed">{item.description}</p>

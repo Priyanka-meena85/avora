@@ -61,7 +61,7 @@ export default function AboutPage() {
             {whyChooseUs.map((item) => (
               <RevealItem key={item.title} className="text-center">
                 <h3 className="font-display text-lg font-semibold text-forest">{item.title}</h3>
-                <p className="mt-2 text-sm text-charcoal/65">{item.description}</p>
+                <p className="mt-2 text-sm text-charcoal/70">{item.description}</p>
               </RevealItem>
             ))}
           </RevealGroup>

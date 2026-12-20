@@ -38,11 +38,11 @@ export default async function VisaDetail({ params }: { params: Promise<{ id: str
         <ul className="divide-y divide-charcoal/5 text-sm">
           {v.documents.map((d) => (
             <li key={d.id} className="flex items-center justify-between py-2">
-              <span><a href={`/api/v1/documents/${d.id}`} className="font-medium text-forest hover:underline">{d.filename}</a> <span className="text-charcoal/50">· {(d.size / 1024).toFixed(0)} KB · {fmtDateTime(d.createdAt)}{d.uploadedByCustomer ? " · from customer" : ""}</span></span>
+              <span><a href={`/api/v1/documents/${d.id}`} className="font-medium text-forest hover:underline">{d.filename}</a> <span className="text-charcoal/70">· {(d.size / 1024).toFixed(0)} KB · {fmtDateTime(d.createdAt)}{d.uploadedByCustomer ? " · from customer" : ""}</span></span>
               {canManage && <ActionForm action={deleteDocument} submitLabel="Delete" confirm="Permanently delete this document?" buttonClassName="text-xs font-medium text-red-600 hover:underline"><input type="hidden" name="id" value={d.id} /></ActionForm>}
             </li>
           ))}
-          {v.documents.length === 0 && <li className="py-2 text-charcoal/50">No documents yet.</li>}
+          {v.documents.length === 0 && <li className="py-2 text-charcoal/70">No documents yet.</li>}
         </ul>
         {canManage && <div className="mt-4 border-t border-charcoal/10 pt-4"><DocumentUpload applicationId={v.id} /></div>}
       </Card>

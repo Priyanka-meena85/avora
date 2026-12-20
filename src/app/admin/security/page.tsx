@@ -35,7 +35,7 @@ export default async function SecurityPage() {
         <Card title="Finish setup">
           <p className="text-sm">In your authenticator app choose “enter a setup key” and type:</p>
           <p className="my-2 break-all rounded-sm bg-ivory px-3 py-2 font-mono text-sm tracking-wider">{pendingSecret}</p>
-          <p className="mb-3 break-all text-xs text-charcoal/50">Or open: {otpauthUri(staff.email, pendingSecret)}</p>
+          <p className="mb-3 break-all text-xs text-charcoal/70">Or open: {otpauthUri(staff.email, pendingSecret)}</p>
           <ActionForm action={enableTwoFactor} submitLabel="Turn on" className="flex flex-wrap items-end gap-3">
             <label className={labelCls}>6-digit code<input name="code" inputMode="numeric" pattern="\d{6}" maxLength={6} required className={inputCls} autoComplete="one-time-code" /></label>
           </ActionForm>

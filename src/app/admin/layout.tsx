@@ -62,7 +62,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <p className="px-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
             {ROLE_LABELS[user.role as Role]}
           </p>
-          <p className="mb-4 truncate px-4 text-sm text-charcoal/60">{user.name}</p>
+          <p className="mb-4 truncate px-4 text-sm text-charcoal/70">{user.name}</p>
           <AdminNav items={items.map(({ href, label, icon }) => ({ href, label, icon }))} />
         </aside>
         <main className="min-w-0">{children}</main>

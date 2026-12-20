@@ -42,7 +42,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
       {rows.length === 0 ? <Empty>No bookings found.</Empty> : (
         <Card className="overflow-x-auto p-0">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/50">
+            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/70">
               <th className="px-4 py-3">Number</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3">Package</th><th className="px-4 py-3">Travel</th><th className="px-4 py-3">Total</th><th className="px-4 py-3">Status</th>
             </tr></thead>
             <tbody>{rows.map((r) => (
@@ -50,7 +50,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
                 <td className="px-4 py-3"><Link href={`/admin/bookings/${r.id}`} className="font-medium text-forest hover:underline">{r.number}</Link></td>
                 <td className="px-4 py-3">{r.customer.name}</td>
                 <td className="px-4 py-3 text-charcoal/70">{getPackageBySlug(r.packageSlug)?.title ?? r.packageSlug}</td>
-                <td className="px-4 py-3 text-charcoal/60">{fmtDate(r.travelDate)}</td>
+                <td className="px-4 py-3 text-charcoal/70">{fmtDate(r.travelDate)}</td>
                 <td className="px-4 py-3">{inr(r.totalInr)}</td>
                 <td className="px-4 py-3"><Badge value={r.status} /></td>
               </tr>))}</tbody>

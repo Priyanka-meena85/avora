@@ -59,17 +59,17 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
           ))}
         </ActionForm>
       ) : (
-        days.map((d, i) => <Card key={i} title={`Day ${i + 1}: ${d.title}`}><p className="text-sm text-charcoal/70">{d.details || "—"}</p><p className="mt-1 text-xs text-charcoal/50">Hotel: {d.hotel || "—"} · Transport: {d.transport || "—"}</p></Card>)
+        days.map((d, i) => <Card key={i} title={`Day ${i + 1}: ${d.title}`}><p className="text-sm text-charcoal/70">{d.details || "—"}</p><p className="mt-1 text-xs text-charcoal/70">Hotel: {d.hotel || "—"} · Transport: {d.transport || "—"}</p></Card>)
       )}
       <Card title="Hotels">
         <ul className="divide-y divide-charcoal/5 text-sm">
           {trip.hotelReservations.map((r) => (
             <li key={r.id} className="flex items-center justify-between py-2">
-              <span><strong>{r.hotel.name}</strong>, {r.hotel.city} <span className="text-charcoal/50">· {fmtDate(r.checkIn)} → {fmtDate(r.checkOut)} · {r.rooms} room(s){r.notes ? ` · ${r.notes}` : ""}</span></span>
+              <span><strong>{r.hotel.name}</strong>, {r.hotel.city} <span className="text-charcoal/70">· {fmtDate(r.checkIn)} → {fmtDate(r.checkOut)} · {r.rooms} room(s){r.notes ? ` · ${r.notes}` : ""}</span></span>
               {canManage && <ActionForm action={removeTripItem} submitLabel="Remove" confirm="Remove this reservation?" buttonClassName="text-xs font-medium text-red-600 hover:underline"><input type="hidden" name="kind" value="reservation" /><input type="hidden" name="id" value={r.id} /></ActionForm>}
             </li>
           ))}
-          {trip.hotelReservations.length === 0 && <li className="py-2 text-charcoal/50">No hotels reserved.</li>}
+          {trip.hotelReservations.length === 0 && <li className="py-2 text-charcoal/70">No hotels reserved.</li>}
         </ul>
         {canManage && (
           <ActionForm action={addReservation} submitLabel="Reserve hotel" className="mt-4 grid gap-3 sm:grid-cols-5">
@@ -87,11 +87,11 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
         <ul className="divide-y divide-charcoal/5 text-sm">
           {trip.transport.map((t) => (
             <li key={t.id} className="flex items-center justify-between py-2">
-              <span>{fmtDate(t.date)} · <strong>{t.vehicle.registration}</strong> ({t.vehicle.type}){t.driver ? ` · ${t.driver.name} ${t.driver.phone}` : ""} <span className="text-charcoal/50">· {t.route}</span></span>
+              <span>{fmtDate(t.date)} · <strong>{t.vehicle.registration}</strong> ({t.vehicle.type}){t.driver ? ` · ${t.driver.name} ${t.driver.phone}` : ""} <span className="text-charcoal/70">· {t.route}</span></span>
               {canManage && <ActionForm action={removeTripItem} submitLabel="Remove" confirm="Remove this assignment?" buttonClassName="text-xs font-medium text-red-600 hover:underline"><input type="hidden" name="kind" value="transport" /><input type="hidden" name="id" value={t.id} /></ActionForm>}
             </li>
           ))}
-          {trip.transport.length === 0 && <li className="py-2 text-charcoal/50">No transport assigned.</li>}
+          {trip.transport.length === 0 && <li className="py-2 text-charcoal/70">No transport assigned.</li>}
         </ul>
         {canManage && (
           <ActionForm action={assignTransport} submitLabel="Assign transport" className="mt-4 grid gap-3 sm:grid-cols-5">

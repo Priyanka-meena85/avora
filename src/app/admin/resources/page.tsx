@@ -41,8 +41,8 @@ export default async function ResourcesPage() {
           </ActionForm>
         )}
         <ul className="divide-y divide-charcoal/5 text-sm">
-          {hotels.map((h) => <li key={h.id} className="flex items-center justify-between py-2"><span><strong>{h.name}</strong> <span className="text-charcoal/50">· {[h.city, h.country, h.phone].filter(Boolean).join(" · ")}</span></span><span className="flex items-center gap-3"><Badge value={h.active ? "confirmed" : "cancelled"} />{canManage && <Toggle kind="hotel" id={h.id} active={h.active} />}</span></li>)}
-          {hotels.length === 0 && <li className="py-2 text-charcoal/50">None yet.</li>}
+          {hotels.map((h) => <li key={h.id} className="flex items-center justify-between py-2"><span><strong>{h.name}</strong> <span className="text-charcoal/70">· {[h.city, h.country, h.phone].filter(Boolean).join(" · ")}</span></span><span className="flex items-center gap-3"><Badge value={h.active ? "confirmed" : "cancelled"} />{canManage && <Toggle kind="hotel" id={h.id} active={h.active} />}</span></li>)}
+          {hotels.length === 0 && <li className="py-2 text-charcoal/70">None yet.</li>}
         </ul>
       </Card>
 
@@ -56,8 +56,8 @@ export default async function ResourcesPage() {
           </ActionForm>
         )}
         <ul className="divide-y divide-charcoal/5 text-sm">
-          {vehicles.map((v) => <li key={v.id} className="flex items-center justify-between py-2"><span><strong>{v.registration}</strong> <span className="text-charcoal/50">· {v.type} · {v.capacity} seats</span></span><span className="flex items-center gap-3"><Badge value={v.active ? "confirmed" : "cancelled"} />{canManage && <Toggle kind="vehicle" id={v.id} active={v.active} />}</span></li>)}
-          {vehicles.length === 0 && <li className="py-2 text-charcoal/50">None yet.</li>}
+          {vehicles.map((v) => <li key={v.id} className="flex items-center justify-between py-2"><span><strong>{v.registration}</strong> <span className="text-charcoal/70">· {v.type} · {v.capacity} seats</span></span><span className="flex items-center gap-3"><Badge value={v.active ? "confirmed" : "cancelled"} />{canManage && <Toggle kind="vehicle" id={v.id} active={v.active} />}</span></li>)}
+          {vehicles.length === 0 && <li className="py-2 text-charcoal/70">None yet.</li>}
         </ul>
       </Card>
 
@@ -71,8 +71,8 @@ export default async function ResourcesPage() {
           </ActionForm>
         )}
         <ul className="divide-y divide-charcoal/5 text-sm">
-          {drivers.map((d) => <li key={d.id} className="flex items-center justify-between py-2"><span><strong>{d.name}</strong> <span className="text-charcoal/50">· {d.phone}</span></span><span className="flex items-center gap-3"><Badge value={d.active ? "confirmed" : "cancelled"} />{canManage && <Toggle kind="driver" id={d.id} active={d.active} />}</span></li>)}
-          {drivers.length === 0 && <li className="py-2 text-charcoal/50">None yet.</li>}
+          {drivers.map((d) => <li key={d.id} className="flex items-center justify-between py-2"><span><strong>{d.name}</strong> <span className="text-charcoal/70">· {d.phone}</span></span><span className="flex items-center gap-3"><Badge value={d.active ? "confirmed" : "cancelled"} />{canManage && <Toggle kind="driver" id={d.id} active={d.active} />}</span></li>)}
+          {drivers.length === 0 && <li className="py-2 text-charcoal/70">None yet.</li>}
         </ul>
       </Card>
     </div>

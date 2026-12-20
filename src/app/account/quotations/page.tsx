@@ -26,13 +26,13 @@ export default async function MyQuotations() {
         return (
           <Card key={q.id}>
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <div><h2 className="font-semibold text-forest">{q.title}</h2><p className="text-sm text-charcoal/60">{q.number} · valid until {fmtDate(q.validUntil)}</p></div>
+              <div><h2 className="font-semibold text-forest">{q.title}</h2><p className="text-sm text-charcoal/70">{q.number} · valid until {fmtDate(q.validUntil)}</p></div>
               <Badge value={q.status === "sent" && expired ? "expired" : q.status} />
             </div>
             <table className="mt-3 w-full text-left text-sm"><tbody>{items.map((i, n) => <tr key={n} className="border-b border-charcoal/5"><td className="py-1.5">{i.description} × {i.qty}</td><td className="text-right">{inr(i.qty * i.unitPriceInr)}</td></tr>)}</tbody></table>
-            <p className="mt-3 text-right text-sm text-charcoal/60">{q.discountInr > 0 && `Discount −${inr(q.discountInr)} · `}Tax {inr(t.tax)}</p>
+            <p className="mt-3 text-right text-sm text-charcoal/70">{q.discountInr > 0 && `Discount −${inr(q.discountInr)} · `}Tax {inr(t.tax)}</p>
             <p className="text-right font-semibold">Total {inr(q.totalInr)}</p>
-            {q.notes && <p className="mt-2 text-sm text-charcoal/60">{q.notes}</p>}
+            {q.notes && <p className="mt-2 text-sm text-charcoal/70">{q.notes}</p>}
             {q.status === "sent" && !expired && (
               <div className="mt-4 flex gap-3 border-t border-charcoal/10 pt-4">
                 {([["accepted", "Accept quotation"], ["rejected", "Decline"]] as const).map(([to, label]) => (

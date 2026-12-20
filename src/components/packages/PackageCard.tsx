@@ -29,7 +29,7 @@ export default function PackageCard({ pkg }: { pkg: TourPackage }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-center justify-between text-xs text-charcoal/60">
+        <div className="flex items-center justify-between text-xs text-charcoal/70">
           <span>
             {pkg.destinationName}, {pkg.country}
           </span>
@@ -41,12 +41,12 @@ export default function PackageCard({ pkg }: { pkg: TourPackage }) {
         <h3 className="font-display text-xl font-semibold text-forest leading-snug">
           {pkg.title}
         </h3>
-        <p className="text-sm text-charcoal/60">
+        <p className="text-sm text-charcoal/70">
           {pkg.durationDays} Days / {pkg.durationNights} Nights
         </p>
         <div className="mt-auto flex items-end justify-between border-t border-charcoal/10 pt-4">
           <div>
-            <span className="block text-[11px] uppercase tracking-wide text-charcoal/50">
+            <span className="block text-[11px] uppercase tracking-wide text-charcoal/70">
               Starting from
             </span>
             <span className="font-display text-lg font-semibold text-charcoal">

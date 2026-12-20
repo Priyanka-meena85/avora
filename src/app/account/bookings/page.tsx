@@ -21,7 +21,7 @@ export default async function MyBookings() {
             <Link href={`/account/bookings/${b.id}`} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 hover:bg-ivory">
               <span>
                 <span className="block font-medium text-forest">{getPackageBySlug(b.packageSlug)?.title ?? b.packageSlug}</span>
-                <span className="text-sm text-charcoal/60">{b.number} · {fmtDate(b.travelDate)} · {b.adults + b.children} traveller(s)</span>
+                <span className="text-sm text-charcoal/70">{b.number} · {fmtDate(b.travelDate)} · {b.adults + b.children} traveller(s)</span>
               </span>
               <span className="flex items-center gap-3 text-sm"><strong>{inr(b.totalInr)}</strong><Badge value={b.status} /></span>
             </Link>

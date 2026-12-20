@@ -5,7 +5,7 @@ import { TourPackage } from "@/types";
 export default function PackageGrid({ pkgs }: { pkgs: TourPackage[] }) {
   if (pkgs.length === 0) {
     return (
-      <p className="py-16 text-center text-charcoal/60">
+      <p className="py-16 text-center text-charcoal/70">
         No journeys match these filters yet. Try widening your search, or share your
         requirements with our travel designers via the Custom Trip Planner.
       </p>

@@ -55,7 +55,7 @@ export default async function JournalPostPage({
           {post.body ? (
             <RichText source={post.body} />
           ) : (
-            <p className="text-sm text-charcoal/60">The full article is coming soon.</p>
+            <p className="text-sm text-charcoal/70">The full article is coming soon.</p>
           )}
         </Container>
       </section>

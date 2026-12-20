@@ -23,23 +23,23 @@ export default function InvoiceView({ invoice: i }: { invoice: InvoiceData }) {
       <div className="mb-6 flex items-start justify-between">
         <div>
           <h1 className="font-display text-3xl font-medium text-forest">{siteConfig.name}</h1>
-          <p className="text-sm text-charcoal/60">Tax invoice</p>
-          {i.company?.address && <p className="mt-1 text-xs text-charcoal/50">{i.company.address}</p>}
-          {i.company?.gstin && <p className="text-xs text-charcoal/50">GSTIN: {i.company.gstin}</p>}
+          <p className="text-sm text-charcoal/70">Tax invoice</p>
+          {i.company?.address && <p className="mt-1 text-xs text-charcoal/70">{i.company.address}</p>}
+          {i.company?.gstin && <p className="text-xs text-charcoal/70">GSTIN: {i.company.gstin}</p>}
         </div>
         <div className="text-right text-sm">
           <p className="font-semibold">{i.number}</p>
-          <p className="text-charcoal/60">Issued {fmtDate(i.issuedAt)}</p>
-          <p className="text-charcoal/60">Booking {i.bookingNumber}</p>
+          <p className="text-charcoal/70">Issued {fmtDate(i.issuedAt)}</p>
+          <p className="text-charcoal/70">Booking {i.bookingNumber}</p>
         </div>
       </div>
       <div className="mb-6 text-sm">
-        <p className="text-xs uppercase tracking-wide text-charcoal/50">Billed to</p>
+        <p className="text-xs uppercase tracking-wide text-charcoal/70">Billed to</p>
         <p className="font-medium">{i.customer.name}</p>
-        <p className="text-charcoal/60">{[i.customer.email, i.customer.phone, i.customer.address].filter(Boolean).join(" · ")}</p>
+        <p className="text-charcoal/70">{[i.customer.email, i.customer.phone, i.customer.address].filter(Boolean).join(" · ")}</p>
       </div>
       <table className="w-full text-left text-sm">
-        <thead><tr className="border-b border-charcoal/20 text-xs uppercase text-charcoal/50"><th className="py-2">Description</th><th className="text-right">Amount</th></tr></thead>
+        <thead><tr className="border-b border-charcoal/20 text-xs uppercase text-charcoal/70"><th className="py-2">Description</th><th className="text-right">Amount</th></tr></thead>
         <tbody>{i.items.map((it, n) => <tr key={n} className="border-b border-charcoal/10"><td className="py-2">{it.description}</td><td className="text-right">{inr(it.amountInr)}</td></tr>)}</tbody>
       </table>
       <dl className="mt-4 ml-auto grid max-w-xs grid-cols-2 gap-1 text-sm">

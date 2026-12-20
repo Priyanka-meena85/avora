@@ -55,7 +55,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
         <Card className="overflow-x-auto p-0">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
-              <tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/50">
+              <tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/70">
                 <th className="px-4 py-3">Name</th>
                 <th className="px-4 py-3">Contact</th>
                 <th className="px-4 py-3">Bookings</th>
@@ -72,7 +72,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                   </td>
                   <td className="px-4 py-3 text-charcoal/70">{[c.email, c.phone].filter(Boolean).join(" · ")}</td>
                   <td className="px-4 py-3">{c._count.bookings}</td>
-                  <td className="px-4 py-3 text-charcoal/60">{fmtDate(c.createdAt)}</td>
+                  <td className="px-4 py-3 text-charcoal/70">{fmtDate(c.createdAt)}</td>
                 </tr>
               ))}
             </tbody>

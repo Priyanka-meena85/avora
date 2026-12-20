@@ -19,9 +19,9 @@ export default async function NotificationsPage() {
         <Card className="p-0">
           <ul className="divide-y divide-charcoal/5 text-sm">
             {items.map((n) => (
-              <li key={n.id} className={`flex items-center justify-between gap-3 px-4 py-3 ${n.readAt ? "text-charcoal/50" : "font-medium"}`}>
+              <li key={n.id} className={`flex items-center justify-between gap-3 px-4 py-3 ${n.readAt ? "text-charcoal/70" : "font-medium"}`}>
                 <span>{n.href ? <Link href={n.href} className="hover:underline">{n.message}</Link> : n.message}</span>
-                <span className="shrink-0 text-xs text-charcoal/50">{fmtDateTime(n.createdAt)}</span>
+                <span className="shrink-0 text-xs text-charcoal/70">{fmtDateTime(n.createdAt)}</span>
               </li>
             ))}
           </ul>

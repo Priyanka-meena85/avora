@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkSpam } from "@/lib/antispam";
 import { sendEmail } from "@/lib/email";
 import { siteConfig } from "@/config/site";
 
@@ -30,6 +31,14 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => null);
+  const spam = await checkSpam(body, ip);
+  if (spam === "bot") return NextResponse.json({ ok: true }, { status: 201 }); // pretend success; store nothing
+  if (spam !== "ok") {
+    return NextResponse.json(
+      { error: "We couldn't verify you're human. Please wait a moment and try again." },
+      { status: 400 },
+    );
+  }
   const parsed = signupSchema.safeParse(body);
 
   if (!parsed.success) {

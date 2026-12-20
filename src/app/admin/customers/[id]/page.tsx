@@ -41,24 +41,24 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Bookings">
-          {customer.bookings.length === 0 && <p className="text-sm text-charcoal/50">None yet.</p>}
+          {customer.bookings.length === 0 && <p className="text-sm text-charcoal/70">None yet.</p>}
           <ul className="divide-y divide-charcoal/5 text-sm">
             {customer.bookings.map((b) => (
               <li key={b.id} className="flex items-center justify-between py-2">
                 <Link href={`/admin/bookings/${b.id}`} className="font-medium text-forest hover:underline">{b.number}</Link>
-                <span className="text-charcoal/60">{fmtDate(b.travelDate)} · {inr(b.totalInr)}</span>
+                <span className="text-charcoal/70">{fmtDate(b.travelDate)} · {inr(b.totalInr)}</span>
                 <Badge value={b.status} />
               </li>
             ))}
           </ul>
         </Card>
         <Card title="Quotations">
-          {customer.quotations.length === 0 && <p className="text-sm text-charcoal/50">None yet.</p>}
+          {customer.quotations.length === 0 && <p className="text-sm text-charcoal/70">None yet.</p>}
           <ul className="divide-y divide-charcoal/5 text-sm">
             {customer.quotations.map((q) => (
               <li key={q.id} className="flex items-center justify-between py-2">
                 <Link href={`/admin/quotations/${q.id}`} className="font-medium text-forest hover:underline">{q.number}</Link>
-                <span className="text-charcoal/60">{inr(q.totalInr)}</span>
+                <span className="text-charcoal/70">{inr(q.totalInr)}</span>
                 <Badge value={q.status} />
               </li>
             ))}
@@ -67,11 +67,11 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
       </div>
 
       <Card title="Enquiry history">
-        {enquiries.length === 0 && <p className="text-sm text-charcoal/50">No linked enquiries.</p>}
+        {enquiries.length === 0 && <p className="text-sm text-charcoal/70">No linked enquiries.</p>}
         <ul className="divide-y divide-charcoal/5 text-sm">
           {enquiries.map((e) => (
             <li key={e.id} className="py-2">
-              <span className="text-charcoal/50">{fmtDate(e.createdAt)}</span> · {e.message ?? e.destination ?? "Enquiry"} <Badge value={e.status} />
+              <span className="text-charcoal/70">{fmtDate(e.createdAt)}</span> · {e.message ?? e.destination ?? "Enquiry"} <Badge value={e.status} />
             </li>
           ))}
         </ul>

@@ -21,7 +21,7 @@ export default async function MediaPage() {
             <figcaption className="mt-2 break-all font-mono text-[11px]">/api/media/{m.id}</figcaption>
           </figure>
         ))}
-        {items.length === 0 && <p className="text-sm text-charcoal/50">Nothing uploaded yet.</p>}
+        {items.length === 0 && <p className="text-sm text-charcoal/70">Nothing uploaded yet.</p>}
       </div>
     </div>
   );

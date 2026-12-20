@@ -31,18 +31,18 @@ export default async function AccountHome() {
   return (
     <div className="flex flex-col gap-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card><div className="text-xs uppercase tracking-wide text-charcoal/50">Active bookings</div><div className="mt-1 font-display text-3xl font-semibold text-forest">{bookings.length}</div></Card>
-        <Card><div className="text-xs uppercase tracking-wide text-charcoal/50">Balance due</div><div className="mt-1 font-display text-3xl font-semibold text-forest">{inr(totalDue)}</div></Card>
-        <Card><div className="text-xs uppercase tracking-wide text-charcoal/50">Quotes awaiting you</div><div className="mt-1 font-display text-3xl font-semibold text-forest">{quotes}</div></Card>
+        <Card><div className="text-xs uppercase tracking-wide text-charcoal/70">Active bookings</div><div className="mt-1 font-display text-3xl font-semibold text-forest">{bookings.length}</div></Card>
+        <Card><div className="text-xs uppercase tracking-wide text-charcoal/70">Balance due</div><div className="mt-1 font-display text-3xl font-semibold text-forest">{inr(totalDue)}</div></Card>
+        <Card><div className="text-xs uppercase tracking-wide text-charcoal/70">Quotes awaiting you</div><div className="mt-1 font-display text-3xl font-semibold text-forest">{quotes}</div></Card>
       </div>
       {next ? (
         <Card title="Your next trip">
           <p className="font-medium">{getPackageBySlug(next.b.packageSlug)?.title ?? next.b.packageSlug}</p>
-          <p className="text-sm text-charcoal/60">{fmtDate(next.b.travelDate)} · {next.b.number} <Badge value={next.b.status} /></p>
+          <p className="text-sm text-charcoal/70">{fmtDate(next.b.travelDate)} · {next.b.number} <Badge value={next.b.status} /></p>
           <Link href={`/account/bookings/${next.b.id}`} className="mt-3 inline-block text-sm font-semibold text-forest hover:underline">View booking{next.due > 0 ? " & pay" : ""} →</Link>
         </Card>
       ) : (
-        <Card title="No upcoming trips"><p className="text-sm text-charcoal/60">Ready for the next adventure? <Link href="/explore-tours" className="font-semibold text-forest hover:underline">Browse tours</Link> or <Link href="/custom-trip-planner" className="font-semibold text-forest hover:underline">plan a custom trip</Link>.</p></Card>
+        <Card title="No upcoming trips"><p className="text-sm text-charcoal/70">Ready for the next adventure? <Link href="/explore-tours" className="font-semibold text-forest hover:underline">Browse tours</Link> or <Link href="/custom-trip-planner" className="font-semibold text-forest hover:underline">plan a custom trip</Link>.</p></Card>
       )}
       <Card title="Refer a friend">
         <p className="text-sm text-charcoal/70">Share your link. Your friend gets ₹300 off their first booking, and when it is confirmed you get a ₹500 coupon valid for 180 days.</p>
@@ -51,7 +51,7 @@ export default async function AccountHome() {
           <ul className="mt-3 text-sm">{rewards.map((r) => <li key={r.id}>{r.status === "earned" ? <>Reward earned — coupon <strong className="font-mono">{r.couponCode}</strong> (₹{r.amountInr} off)</> : "Reward pending your friend's booking confirmation"}</li>)}</ul>
         )}
       </Card>
-      <p className="text-sm text-charcoal/60">You have {saved} saved package{saved === 1 ? "" : "s"}. Questions? <Link href="/contact" className="font-semibold text-forest hover:underline">Contact our travel designers</Link>.</p>
+      <p className="text-sm text-charcoal/70">You have {saved} saved package{saved === 1 ? "" : "s"}. Questions? <Link href="/contact" className="font-semibold text-forest hover:underline">Contact our travel designers</Link>.</p>
     </div>
   );
 }

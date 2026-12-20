@@ -15,7 +15,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
     <div className="bg-ivory pt-28 pb-20">
       <Container className="flex flex-col gap-8">
         <div>
-          <span className="text-[12px] font-semibold uppercase tracking-[0.25em] text-gold">My account</span>
+          <span className="text-[12px] font-semibold uppercase tracking-[0.25em] text-gold-deep">My account</span>
           <h1 className="font-display text-3xl font-medium text-forest md:text-4xl">
             {portal.status === "ok" ? `Hello, ${portal.user.name.split(" ")[0]}` : "Verify your email"}
           </h1>

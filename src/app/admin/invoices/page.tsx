@@ -20,12 +20,12 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
       {rows.length === 0 ? <Empty>No invoices yet.</Empty> : (
         <Card className="overflow-x-auto p-0">
           <table className="w-full min-w-[600px] text-left text-sm">
-            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/50"><th className="px-4 py-3">Invoice</th><th className="px-4 py-3">Booking</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3">Issued</th><th className="px-4 py-3">Total</th></tr></thead>
+            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/70"><th className="px-4 py-3">Invoice</th><th className="px-4 py-3">Booking</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3">Issued</th><th className="px-4 py-3">Total</th></tr></thead>
             <tbody>{rows.map((i) => (
               <tr key={i.id} className="border-b border-charcoal/5">
                 <td className="px-4 py-3"><Link href={`/admin/invoices/${i.id}`} className="font-medium text-forest hover:underline">{i.number}</Link></td>
                 <td className="px-4 py-3">{i.booking.number}</td><td className="px-4 py-3">{i.booking.customer.name}</td>
-                <td className="px-4 py-3 text-charcoal/60">{fmtDate(i.issuedAt)}</td><td className="px-4 py-3">{inr(i.total)}</td>
+                <td className="px-4 py-3 text-charcoal/70">{fmtDate(i.issuedAt)}</td><td className="px-4 py-3">{inr(i.total)}</td>
               </tr>))}</tbody>
           </table>
         </Card>

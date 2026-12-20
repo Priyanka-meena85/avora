@@ -50,7 +50,7 @@ export default function ContactPage() {
           <RevealGroup className="flex flex-col gap-8">
             {DETAILS.map((item) => (
               <RevealItem key={item.label} className="flex items-start gap-4">
-                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-forest/5 text-gold">
+                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-forest/5 text-gold-deep">
                   <item.icon size={18} />
                 </span>
                 <div>

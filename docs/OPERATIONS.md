@@ -42,3 +42,34 @@ Packages and journal posts are edited in the admin (Packages / Journal posts). B
 - Config: no CORS headers (same-origin only), HSTS, CSP, no source maps or `X-Powered-By` in production, production logs never print emails or links.
 - Dependencies: `npm audit` reports 3 high findings, all in the Prisma CLI's own toolchain (`effect` via `@prisma/config`), not in the running server. The only automatic fix downgrades Prisma to 6, so leave it until Prisma ships a patched 7.x. Re-run `npm audit` periodically.
 - Supabase RLS does not apply: this project uses Prisma on Postgres, with access control in server code.
+
+## Launch checklist status (19 points)
+
+| # | Check | Status |
+|---|-------|--------|
+| 1 | Sitemap + robots.txt | Done (`/sitemap.xml`, `/robots.txt`, `/llms.txt`) |
+| 2 | Unique title + description on every page | Done; login/register/forgot/reset now have their own (and are `noindex`) |
+| 3 | Open Graph + X cards | Done (generated `opengraph-image`, per-page OG/Twitter) |
+| 4 | Image alt text | Done; purely decorative backgrounds intentionally use `alt=""` |
+| 5 | Custom 404 | Done (`not-found.tsx`) |
+| 6 | Broken links | Scanned all 62 sitemap pages + every internal link: none broken |
+| 7 | Force HTTPS | HSTS + `upgrade-insecure-requests` sent; the redirect itself is done by the host (Vercel does this automatically) |
+| 8 | Hide secret keys | Production client bundle scanned for every `.env` value: none present; no source maps shipped |
+| 9-11 | Privacy / Terms / Cookie banner | Done. **Lawyer review still required** and set `siteConfig.legal.reviewed = true` plus fill the `[…]` placeholders in `src/config/site.ts` |
+| 12 | Form anti-spam | Honeypot + minimum-time check + rate limit on all public forms (newsletter, enquiry, sign-up, forgot password). Add Cloudflare Turnstile by setting `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` |
+| 13 | Mobile responsive | Checked at 375, 820 (iPad) and desktop widths |
+| 14 | WebP/AVIF | `next/image` serves AVIF, falling back to WebP |
+| 15 | Load speed | Static/ISR pages, AVIF, lazy images. Run PageSpeed Insights on the live domain and share the report to tune further |
+| 16 | Colour contrast | Body grey raised to AA (4.5:1); gold text on light backgrounds uses `gold-deep` |
+| 17 | Favicon | `favicon.ico`, `icon.png`, `apple-icon.png` |
+| 18-19 | GA4 + conversion events | Set `NEXT_PUBLIC_GA_ID` (G-XXXX). Loads only after cookie consent. Events: `generate_lead`, `sign_up`, `newsletter_signup`, `booking_created` (mark them as key events in GA4). Clarity via `NEXT_PUBLIC_CLARITY_ID` |
+
+## Concurrency (seat race) test
+
+Needs a throwaway local Postgres, never the hosted database (the test refuses non-localhost URLs):
+
+```
+INTEGRATION_DATABASE_URL="postgresql://test:test@localhost:54329/avora_test" npx vitest run booking-create.integration
+```
+
+It fires 16 simultaneous bookings at 5 seats and checks exactly 5 succeed, booking numbers are unique, and a single-use coupon is redeemed once. Removing `FOR UPDATE` from `booking-create.ts` makes it fail, so it does guard the fix.

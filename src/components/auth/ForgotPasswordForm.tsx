@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ease } from "@/lib/motion";
+import AntiSpamFields, { spamFields } from "@/components/forms/AntiSpamFields";
 
 export default function ForgotPasswordForm() {
   const [sent, setSent] = useState(false);
@@ -22,7 +23,7 @@ export default function ForgotPasswordForm() {
       const res = await fetch("/api/auth/forgot-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, ...spamFields(e.currentTarget) }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => null);
@@ -57,8 +58,9 @@ export default function ForgotPasswordForm() {
           onSubmit={handleSubmit}
           className="flex flex-col gap-5"
         >
+          <AntiSpamFields />
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
               Email
             </span>
             <input

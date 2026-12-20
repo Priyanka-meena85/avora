@@ -34,7 +34,7 @@ export default async function VendorsPage() {
             {vendors.map((v) => (
               <li key={v.id} className="flex items-center justify-between px-4 py-3">
                 <Link href={`/admin/vendors/${v.id}`} className="font-medium text-forest hover:underline">{v.name}</Link>
-                <span className="text-charcoal/60">{v.category}</span>
+                <span className="text-charcoal/70">{v.category}</span>
                 <Badge value={v.active ? "confirmed" : "cancelled"} />
               </li>
             ))}

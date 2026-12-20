@@ -47,7 +47,7 @@ export default function SearchBar() {
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-[1.4fr_1fr_1fr_1fr_auto]">
         <label className="flex flex-col gap-1 border-b border-charcoal/10 px-3 py-2 md:border-b-0 md:border-r">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
             Destination
           </span>
           <input
@@ -55,12 +55,12 @@ export default function SearchBar() {
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
             placeholder="Where to? e.g. Bali, Switzerland"
-            className="bg-transparent text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none"
+            className="bg-transparent text-sm text-charcoal placeholder:text-charcoal/70 focus:outline-none"
           />
         </label>
 
         <label className="flex flex-col gap-1 border-b border-charcoal/10 px-3 py-2 md:border-b-0 md:border-r">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
             Category
           </span>
           <select
@@ -77,7 +77,7 @@ export default function SearchBar() {
         </label>
 
         <label className="flex flex-col gap-1 border-b border-charcoal/10 px-3 py-2 md:border-b-0 md:border-r">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
             Budget
           </span>
           <select
@@ -94,12 +94,12 @@ export default function SearchBar() {
         </label>
 
         <label className="flex flex-col gap-1 px-3 py-2">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70">
             Travellers
           </span>
           <div className="flex items-center gap-2 text-sm text-charcoal">
             <StepperField label="Adults" value={adults} min={1} onChange={setAdults} />
-            <span className="text-charcoal/30">/</span>
+            <span className="text-charcoal/70">/</span>
             <StepperField label="Children" value={children} min={0} onChange={setChildren} />
           </div>
         </label>

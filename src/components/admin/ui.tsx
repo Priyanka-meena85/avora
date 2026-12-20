@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export const inputCls =
   "w-full rounded-sm border border-charcoal/15 bg-white px-3 py-2 text-sm text-charcoal focus:border-forest focus:outline-none";
 export const labelCls =
-  "flex flex-col gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/50";
+  "flex flex-col gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-charcoal/70";
 export const btnCls =
   "rounded-sm bg-forest px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-white hover:bg-forest-light";
 export const btnGhostCls =
@@ -23,7 +23,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h1 className="font-display text-3xl font-medium text-forest md:text-4xl">{title}</h1>
-        {description && <p className="mt-2 text-sm text-charcoal/60">{description}</p>}
+        {description && <p className="mt-2 text-sm text-charcoal/70">{description}</p>}
       </div>
       {actions}
     </div>
@@ -73,7 +73,7 @@ export function Badge({ value }: { value: string }) {
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-sm border border-charcoal/10 bg-white p-6 text-center text-sm text-charcoal/50">{children}</p>;
+  return <p className="rounded-sm border border-charcoal/10 bg-white p-6 text-center text-sm text-charcoal/70">{children}</p>;
 }
 
 export function Pagination({ page, pageSize, total, params }: { page: number; pageSize: number; total: number; params: Record<string, string | undefined> }) {
@@ -86,7 +86,7 @@ export function Pagination({ page, pageSize, total, params }: { page: number; pa
     return `?${sp.toString()}`;
   };
   return (
-    <div className="flex items-center justify-between text-sm text-charcoal/60">
+    <div className="flex items-center justify-between text-sm text-charcoal/70">
       <span>
         Page {page} of {pages} · {total} records
       </span>

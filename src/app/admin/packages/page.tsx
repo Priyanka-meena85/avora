@@ -23,8 +23,8 @@ export default async function PackagesAdmin() {
         <ul className="divide-y divide-charcoal/5 text-sm">
           {all.map((p) => (
             <li key={p.slug} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-              <span><Link href={`/admin/packages/${p.slug}`} className="font-medium text-forest hover:underline">{p.title}</Link> <span className="text-charcoal/50">· {p.destinationName} · {p.category} · from {inr(p.priceFromInr)}</span></span>
-              <span className="flex items-center gap-2">{edited.has(p.slug) && <span className="text-xs text-charcoal/50">edited</span>}{hidden.has(p.slug) && <Badge value="cancelled" />}</span>
+              <span><Link href={`/admin/packages/${p.slug}`} className="font-medium text-forest hover:underline">{p.title}</Link> <span className="text-charcoal/70">· {p.destinationName} · {p.category} · from {inr(p.priceFromInr)}</span></span>
+              <span className="flex items-center gap-2">{edited.has(p.slug) && <span className="text-xs text-charcoal/70">edited</span>}{hidden.has(p.slug) && <Badge value="cancelled" />}</span>
             </li>
           ))}
         </ul>

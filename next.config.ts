@@ -1,16 +1,18 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+const ga = process.env.NEXT_PUBLIC_GA_ID ? " https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" : "";
+const turnstile = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? " https://challenges.cloudflare.com" : "";
 const clarity = process.env.NEXT_PUBLIC_CLARITY_ID ? " https://www.clarity.ms https://*.clarity.ms https://c.bing.com" : "";
 
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' https://checkout.razorpay.com${clarity}${isDev ? " 'unsafe-eval'" : ""};
+  script-src 'self' 'unsafe-inline' https://checkout.razorpay.com${clarity}${ga}${turnstile}${isDev ? " 'unsafe-eval'" : ""};
   style-src 'self' 'unsafe-inline';
-  img-src 'self' blob: data: https://images.unsplash.com https://*.razorpay.com${clarity};
+  img-src 'self' blob: data: https://images.unsplash.com https://*.razorpay.com${clarity}${ga};
   font-src 'self';
-  connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com${clarity};
-  frame-src https://api.razorpay.com https://checkout.razorpay.com https://www.google.com;
+  connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com${clarity}${ga};
+  frame-src https://api.razorpay.com https://checkout.razorpay.com https://www.google.com${turnstile};
   object-src 'none';
   base-uri 'self';
   form-action 'self';
@@ -35,6 +37,7 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

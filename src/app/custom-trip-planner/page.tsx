@@ -54,14 +54,14 @@ export default function CustomTripPlannerPage({
                 key={step.title}
                 className="relative rounded-2xl border border-charcoal/10 bg-white p-6"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-forest/5 text-gold">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-forest/5 text-gold-deep">
                   <step.icon size={20} />
                 </span>
                 <span className="absolute right-5 top-5 font-display text-2xl text-charcoal/10">
                   0{i + 1}
                 </span>
                 <p className="mt-4 text-sm font-semibold text-forest">{step.title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-charcoal/65">{step.description}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-charcoal/70">{step.description}</p>
               </RevealItem>
             ))}
           </RevealGroup>

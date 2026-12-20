@@ -36,10 +36,10 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
       {rows.length === 0 ? <Empty>No expenses yet.</Empty> : (
         <Card className="overflow-x-auto p-0">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/50"><th className="px-4 py-3">Date</th><th className="px-4 py-3">Category</th><th className="px-4 py-3">Details</th><th className="px-4 py-3">Amount</th><th /></tr></thead>
+            <thead><tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/70"><th className="px-4 py-3">Date</th><th className="px-4 py-3">Category</th><th className="px-4 py-3">Details</th><th className="px-4 py-3">Amount</th><th /></tr></thead>
             <tbody>{rows.map((e) => (
               <tr key={e.id} className="border-b border-charcoal/5">
-                <td className="px-4 py-3 text-charcoal/60">{fmtDate(e.date)}</td><td className="px-4 py-3">{e.category}</td>
+                <td className="px-4 py-3 text-charcoal/70">{fmtDate(e.date)}</td><td className="px-4 py-3">{e.category}</td>
                 <td className="px-4 py-3 text-charcoal/70">{[e.vendor?.name, e.description].filter(Boolean).join(" · ")}</td>
                 <td className="px-4 py-3">{inr(e.amountInr)}</td>
                 <td className="px-4 py-3"><ActionForm action={deleteExpense} submitLabel="Remove" confirm="Remove this expense?" buttonClassName="text-xs font-medium text-red-600 hover:underline"><input type="hidden" name="id" value={e.id} /></ActionForm></td>

@@ -20,10 +20,10 @@ export default async function SalarySlipPage({ params }: { params: Promise<{ id:
   return (
     <div className="mx-auto max-w-xl rounded-sm border border-charcoal/10 bg-white p-8">
       <div className="flex items-start justify-between">
-        <div><h1 className="font-display text-2xl font-semibold text-forest">Salary slip</h1><p className="text-sm text-charcoal/60">{slip.month}</p>{co.company_address && <p className="mt-1 text-xs text-charcoal/50">{co.company_address}</p>}</div>
+        <div><h1 className="font-display text-2xl font-semibold text-forest">Salary slip</h1><p className="text-sm text-charcoal/70">{slip.month}</p>{co.company_address && <p className="mt-1 text-xs text-charcoal/70">{co.company_address}</p>}</div>
         <PrintButton />
       </div>
-      <p className="mt-4 text-sm"><strong>{user?.name}</strong> · {emp?.department}<br /><span className="text-charcoal/50">{user?.email}</span></p>
+      <p className="mt-4 text-sm"><strong>{user?.name}</strong> · {emp?.department}<br /><span className="text-charcoal/70">{user?.email}</span></p>
       <table className="mt-4 w-full text-sm"><tbody>
         {row("Gross salary", inr(slip.grossInr))}
         {row(`Absent days (${slip.absentDays} of ${slip.workingDays} working days)`, `− ${inr(slip.deductionInr)}`)}
@@ -31,7 +31,7 @@ export default async function SalarySlipPage({ params }: { params: Promise<{ id:
         {row("Bonus", `+ ${inr(slip.bonusInr)}`)}
         {row("Net pay", inr(slip.netInr), true)}
       </tbody></table>
-      <p className="mt-6 text-xs text-charcoal/50">Income tax (TDS) is not calculated here; your accountant should handle it separately.</p>
+      <p className="mt-6 text-xs text-charcoal/70">Income tax (TDS) is not calculated here; your accountant should handle it separately.</p>
     </div>
   );
 }

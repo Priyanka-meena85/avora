@@ -27,7 +27,7 @@ export default async function CouponsPage() {
           <ul className="divide-y divide-charcoal/5 text-sm">
             {coupons.map((c) => (
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-                <span><strong className="font-mono">{c.code}</strong> <span className="text-charcoal/60">· {c.percentOff ? `${c.percentOff}% off` : `${inr(c.amountOff ?? 0)} off`}{c.expiresAt ? ` · until ${fmtDate(c.expiresAt)}` : ""} · used {c.usedCount}{c.usageLimit ? `/${c.usageLimit}` : ""}</span></span>
+                <span><strong className="font-mono">{c.code}</strong> <span className="text-charcoal/70">· {c.percentOff ? `${c.percentOff}% off` : `${inr(c.amountOff ?? 0)} off`}{c.expiresAt ? ` · until ${fmtDate(c.expiresAt)}` : ""} · used {c.usedCount}{c.usageLimit ? `/${c.usageLimit}` : ""}</span></span>
                 <span className="flex items-center gap-3"><Badge value={c.active ? "confirmed" : "cancelled"} /><ActionForm action={toggleCoupon} submitLabel={c.active ? "Deactivate" : "Activate"} buttonClassName="text-xs font-medium text-forest hover:underline"><input type="hidden" name="id" value={c.id} /></ActionForm></span>
               </li>
             ))}

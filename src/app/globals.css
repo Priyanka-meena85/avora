@@ -6,6 +6,7 @@
   --color-ivory: #f5f1e8;
   --color-gold: #c6a36b;
   --color-gold-light: #d8bd8f;
+  --color-gold-deep: #7d5f27;
   --color-charcoal: #292d2b;
   --color-sage: #d9e8e0;
   --color-white: #ffffff;
@@ -17,6 +18,7 @@
   --color-ivory: var(--color-ivory);
   --color-gold: var(--color-gold);
   --color-gold-light: var(--color-gold-light);
+  --color-gold-deep: var(--color-gold-deep);
   --color-charcoal: var(--color-charcoal);
   --color-sage: var(--color-sage);
 

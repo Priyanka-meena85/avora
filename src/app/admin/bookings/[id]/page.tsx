@@ -60,18 +60,18 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
       <div className="grid gap-6 lg:grid-cols-3">
         <Card title="Summary" className="lg:col-span-2">
           <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-            <div><dt className="text-charcoal/50">Customer</dt><dd><Link href={`/admin/customers/${booking.customer.id}`} className="font-medium text-forest hover:underline">{booking.customer.name}</Link></dd></div>
-            <div><dt className="text-charcoal/50">Travel date</dt><dd>{fmtDate(booking.travelDate)} ({days >= 0 ? `in ${days} days` : `${-days} days ago`})</dd></div>
-            <div><dt className="text-charcoal/50">Travellers</dt><dd>{booking.adults} adult(s), {booking.children} child(ren)</dd></div>
-            <div><dt className="text-charcoal/50">Total</dt><dd className="font-semibold">{inr(booking.totalInr)}{booking.discountInr > 0 && <span className="ml-2 text-xs font-normal text-charcoal/50">(coupon {booking.couponCode}: −{inr(booking.discountInr)})</span>}</dd></div>
-            {booking.cancelReason && <div className="sm:col-span-2"><dt className="text-charcoal/50">Cancelled</dt><dd>{booking.cancelReason}</dd></div>}
+            <div><dt className="text-charcoal/70">Customer</dt><dd><Link href={`/admin/customers/${booking.customer.id}`} className="font-medium text-forest hover:underline">{booking.customer.name}</Link></dd></div>
+            <div><dt className="text-charcoal/70">Travel date</dt><dd>{fmtDate(booking.travelDate)} ({days >= 0 ? `in ${days} days` : `${-days} days ago`})</dd></div>
+            <div><dt className="text-charcoal/70">Travellers</dt><dd>{booking.adults} adult(s), {booking.children} child(ren)</dd></div>
+            <div><dt className="text-charcoal/70">Total</dt><dd className="font-semibold">{inr(booking.totalInr)}{booking.discountInr > 0 && <span className="ml-2 text-xs font-normal text-charcoal/70">(coupon {booking.couponCode}: −{inr(booking.discountInr)})</span>}</dd></div>
+            {booking.cancelReason && <div className="sm:col-span-2"><dt className="text-charcoal/70">Cancelled</dt><dd>{booking.cancelReason}</dd></div>}
           </dl>
         </Card>
         <Card title="Payment status">
           <p className="text-sm">Paid (net): <strong>{inr(sum.net)}</strong></p>
           <p className="text-sm">Balance due: <strong>{inr(sum.due)}</strong></p>
-          <p className="mt-1 text-sm">State: <Badge value={sum.state === "paid" ? "completed" : sum.state === "partial" ? "pending" : "draft"} /> <span className="capitalize">{sum.state}</span></p>
-          <p className="mt-2 text-xs text-charcoal/50">Advance to confirm (25%): {inr(advance)}</p>
+          <p className="mt-1 text-sm">Payment: <span className="font-medium capitalize">{sum.state}</span></p>
+          <p className="mt-2 text-xs text-charcoal/70">Advance to confirm (25%): {inr(advance)}</p>
         </Card>
       </div>
 
@@ -93,17 +93,17 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
               <input name="reason" required placeholder="Cancellation reason" className={`${inputCls} w-64`} />
             </ActionForm>
           </div>
-          {booking.status === "pending" && <p className="mt-3 text-xs text-charcoal/50">Confirmation needs verified payments of at least {inr(advance)}.</p>}
-          {booking.status === "cancelled" ? null : <p className="mt-1 text-xs text-charcoal/50">Cancellation policy at {days} days out: {policyPct}% refundable, about {inr(policyRefund)} of net paid.</p>}
+          {booking.status === "pending" && <p className="mt-3 text-xs text-charcoal/70">Confirmation needs verified payments of at least {inr(advance)}.</p>}
+          {booking.status === "cancelled" ? null : <p className="mt-1 text-xs text-charcoal/70">Cancellation policy at {days} days out: {policyPct}% refundable, about {inr(policyRefund)} of net paid.</p>}
         </Card>
       )}
 
       <Card title={`Passengers (${booking.passengers.length}/${pax})`}>
-        {booking.passengers.length === 0 && <p className="text-sm text-charcoal/50">No passenger details yet.</p>}
+        {booking.passengers.length === 0 && <p className="text-sm text-charcoal/70">No passenger details yet.</p>}
         <ul className="divide-y divide-charcoal/5 text-sm">
           {booking.passengers.map((p) => (
             <li key={p.id} className="flex items-center justify-between py-2">
-              <span>{p.name}{p.age !== null ? `, ${p.age}` : ""} <span className="text-charcoal/50">· passport {mask(p.passportNumber)}</span></span>
+              <span>{p.name}{p.age !== null ? `, ${p.age}` : ""} <span className="text-charcoal/70">· passport {mask(p.passportNumber)}</span></span>
               {canBook && active && (
                 <ActionForm action={removePassenger} submitLabel="Remove" confirm="Remove this passenger?" buttonClassName="text-xs font-medium text-red-600 hover:underline">
                   <input type="hidden" name="id" value={p.id} />
@@ -123,7 +123,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
       </Card>
 
       <Card title="Payments">
-        {booking.payments.length === 0 && <p className="text-sm text-charcoal/50">No payments yet.</p>}
+        {booking.payments.length === 0 && <p className="text-sm text-charcoal/70">No payments yet.</p>}
         <ul className="divide-y divide-charcoal/5 text-sm">
           {booking.payments.map((p) => {
             const activeRefunds = p.refunds.filter((r) => r.status !== "rejected").reduce((s, r) => s + r.amountInr, 0);
@@ -131,7 +131,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
             return (
               <li key={p.id} className="py-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span><strong>{inr(p.amountInr)}</strong> <span className="text-charcoal/50">· {p.method.replace("_", " ")}{p.reference ? ` · ${p.reference}` : ""} · {fmtDateTime(p.createdAt)}</span></span>
+                  <span><strong>{inr(p.amountInr)}</strong> <span className="text-charcoal/70">· {p.method.replace("_", " ")}{p.reference ? ` · ${p.reference}` : ""} · {fmtDateTime(p.createdAt)}</span></span>
                   <Badge value={p.status} />
                 </div>
                 {canRefundRequest && p.status === "verified" && max > 0 && booking.status !== "completed" && (
@@ -155,7 +155,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
           <ul className="divide-y divide-charcoal/5 text-sm">
             {booking.refunds.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <span><strong>{inr(r.amountInr)}</strong> <span className="text-charcoal/50">· {r.reason}</span></span>
+                <span><strong>{inr(r.amountInr)}</strong> <span className="text-charcoal/70">· {r.reason}</span></span>
                 <span className="flex items-center gap-2">
                   <Badge value={r.status} />
                   {canPay && (r.status === "requested" ? [["approved", "Approve"], ["rejected", "Reject"]] : r.status === "approved" ? [["processed", "Mark processed"]] : []).map(([to, label]) => (
@@ -176,7 +176,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
           {booking.invoices.length === 0 && canPay && (booking.status === "confirmed" || booking.status === "completed") && (
             <ActionForm action={generateInvoice} submitLabel="Generate invoice" buttonClassName={btnGhostCls}><input type="hidden" name="bookingId" value={booking.id} /></ActionForm>
           )}
-          {booking.invoices.length === 0 && booking.status === "pending" && <span className="text-charcoal/50">Invoices are issued once the booking is confirmed.</span>}
+          {booking.invoices.length === 0 && booking.status === "pending" && <span className="text-charcoal/70">Invoices are issued once the booking is confirmed.</span>}
           {booking.trip ? <Link href={`/admin/trips/${booking.trip.id}`} className="font-medium text-forest hover:underline">Trip itinerary →</Link> : (
             can(staff.role, "trips", "manage") && booking.status === "confirmed" && <Link href={`/admin/trips/new?booking=${booking.id}`} className={btnGhostCls}>Create trip</Link>
           )}

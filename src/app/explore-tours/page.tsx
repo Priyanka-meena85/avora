@@ -45,7 +45,7 @@ async function FilteredResults({ searchParams }: { searchParams: SearchParams })
 
   return (
     <>
-      <p className="mb-8 text-sm text-charcoal/60">
+      <p className="mb-8 text-sm text-charcoal/70">
         Showing {filtered.length} {filtered.length === 1 ? "journey" : "journeys"}
         {params.q ? ` for "${params.q}"` : ""}
       </p>

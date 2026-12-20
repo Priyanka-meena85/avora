@@ -3,7 +3,7 @@ import Link from "next/link";
 import AuthCard from "@/components/auth/AuthCard";
 import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
 
-export const metadata: Metadata = { title: "Forgot Password" };
+export const metadata: Metadata = { title: "Forgot Password", description: "Reset your Avora password. Enter your email and we will send you a secure reset link.", robots: { index: false, follow: true } };
 
 export default function ForgotPasswordPage() {
   return (

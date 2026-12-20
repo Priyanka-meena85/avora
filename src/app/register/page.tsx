@@ -3,7 +3,7 @@ import Link from "next/link";
 import AuthCard from "@/components/auth/AuthCard";
 import RegisterForm from "@/components/auth/RegisterForm";
 
-export const metadata: Metadata = { title: "Register" };
+export const metadata: Metadata = { title: "Register", description: "Create a free Avora account to book tours online, save packages and manage your trips and travel documents.", robots: { index: false, follow: true } };
 
 export default function RegisterPage() {
   return (

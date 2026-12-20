@@ -50,7 +50,7 @@ export default async function AdminDashboard() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
         {cards.map(([label, value]) => (
           <div key={label} className="rounded-sm border border-charcoal/10 bg-white p-5">
-            <div className="text-xs uppercase tracking-wide text-charcoal/50">{label}</div>
+            <div className="text-xs uppercase tracking-wide text-charcoal/70">{label}</div>
             <div className="mt-2 font-display text-2xl font-semibold text-forest">{value}</div>
           </div>
         ))}
@@ -61,7 +61,7 @@ export default async function AdminDashboard() {
             {series.map((s) => (
               <div key={s.month} className="flex flex-1 flex-col items-center gap-1" title={`${s.month}: ${inr(s.revenue)}`}>
                 <div className="w-full rounded-sm bg-forest" style={{ height: `${Math.max(2, (Math.max(0, s.revenue) / maxRev) * 100)}%` }} />
-                <span className="text-[10px] text-charcoal/50">{s.month.slice(5)}</span>
+                <span className="text-[10px] text-charcoal/70">{s.month.slice(5)}</span>
               </div>
             ))}
           </div>
@@ -71,7 +71,7 @@ export default async function AdminDashboard() {
         <Card title="Recent activity">
           <ul className="divide-y divide-charcoal/5 text-sm">
             {activity.map((a) => (
-              <li key={a.id} className="flex justify-between gap-3 py-2"><span><strong>{a.action}</strong> <span className="text-charcoal/50">by {a.userEmail}</span></span><span className="text-charcoal/50">{fmtDateTime(a.createdAt)}</span></li>
+              <li key={a.id} className="flex justify-between gap-3 py-2"><span><strong>{a.action}</strong> <span className="text-charcoal/70">by {a.userEmail}</span></span><span className="text-charcoal/70">{fmtDateTime(a.createdAt)}</span></li>
             ))}
           </ul>
         </Card>

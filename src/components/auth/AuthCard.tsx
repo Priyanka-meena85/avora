@@ -55,13 +55,13 @@ export default function AuthCard({
 
       <div className="flex items-center justify-center bg-ivory px-6 py-20 sm:px-12">
         <Reveal className="w-full max-w-md">
-          <span className="text-[12px] font-semibold uppercase tracking-[0.25em] text-gold">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.25em] text-gold-deep">
             Avora
           </span>
           <h1 className="mt-3 font-display text-3xl font-medium text-forest">{title}</h1>
-          {subtitle && <p className="mt-2 text-sm text-charcoal/65">{subtitle}</p>}
+          {subtitle && <p className="mt-2 text-sm text-charcoal/70">{subtitle}</p>}
           <div className="mt-8">{children}</div>
-          {footer && <div className="mt-6 text-center text-sm text-charcoal/65">{footer}</div>}
+          {footer && <div className="mt-6 text-center text-sm text-charcoal/70">{footer}</div>}
         </Reveal>
       </div>
     </section>
