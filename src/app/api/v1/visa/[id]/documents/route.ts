@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sameOrigin } from "@/lib/csrf";
 import { getStaff } from "@/lib/admin-guard";
 import { audit } from "@/lib/audit";
 import { getPortal } from "@/lib/customer-portal";
@@ -10,6 +11,7 @@ const deny = (message: string, status: number) => NextResponse.json({ success: f
 
 /** Upload a document to a visa application: staff (visa manage) or the application's own customer. */
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (!sameOrigin(request)) return NextResponse.json({ ok: false, success: false, message: "Forbidden." }, { status: 403 });
   const { id } = await params;
   const staff = await getStaff("visa", "manage");
   const portal = staff ? null : await getPortal();

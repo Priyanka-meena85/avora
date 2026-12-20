@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import { getJournal } from "@/lib/catalog";
+import RichText from "@/components/RichText";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const revalidate = 300;
 
@@ -19,7 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = (await getJournal()).find((p) => p.slug === slug);
   if (!post) return {};
-  return { title: post.title, description: post.excerpt };
+  return { title: post.title, description: post.excerpt, alternates: { canonical: `/travel-journal/${post.slug}` }, openGraph: { type: "article", title: post.title, description: post.excerpt, images: [{ url: post.image }] }, twitter: { card: "summary_large_image", images: [post.image] } };
 }
 
 export default async function JournalPostPage({
@@ -33,6 +35,7 @@ export default async function JournalPostPage({
 
   return (
     <article>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: post.title, description: post.excerpt, image: post.image }} />
       <section className="relative h-[50vh] min-h-[320px] w-full overflow-hidden">
         <Image src={post.image} alt={post.title} fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/15 to-transparent" />
@@ -50,7 +53,7 @@ export default async function JournalPostPage({
         <Container className="max-w-2xl">
           <p className="mb-6 text-lg leading-relaxed text-charcoal/80">{post.excerpt}</p>
           {post.body ? (
-            post.body.split(/\n{2,}/).map((para, i) => <p key={i} className="mb-5 leading-relaxed text-charcoal/80">{para}</p>)
+            <RichText source={post.body} />
           ) : (
             <p className="text-sm text-charcoal/60">The full article is coming soon.</p>
           )}

@@ -16,7 +16,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Promis
   const cur = edit ? posts.find((p) => p.id === edit) : undefined;
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Journal posts" description="Articles on the Travel Journal. Plain text; a blank line starts a new paragraph. Built-in sample articles remain until you publish your own." />
+      <PageHeader title="Journal posts" description={'Articles on the Travel Journal. Formatting: ## Heading, **bold**, *italic*, [link](https://…), "- " bullet lists, "1. " numbered lists, "> " quotes, and ![caption](/api/media/…) on its own line for an image (upload in Media library). Built-in sample articles remain until you publish your own.'} />
       <Card title={cur ? `Edit: ${cur.title}` : "New post"}>
         <ActionForm key={cur?.id ?? "new"} action={savePost} submitLabel={cur ? "Save post" : "Create post"} className="grid gap-3">
           {cur && <input type="hidden" name="id" value={cur.id} />}

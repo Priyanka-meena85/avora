@@ -124,8 +124,10 @@ describe("payroll", () => {
     expect(workingDaysInMonth("2027-03")).toBe(27); // 31 days, 4 Sundays
   });
   it("deducts per absent day and never goes below zero", () => {
-    expect(computeSalary(24000, "2027-02", 2)).toEqual({ workingDays: 24, absentDays: 2, deductionInr: 2000, netInr: 22000 });
+    expect(computeSalary(24000, "2027-02", 2)).toEqual({ workingDays: 24, absentDays: 2, deductionInr: 2000, bonusInr: 0, pfInr: 0, netInr: 22000 });
     expect(computeSalary(24000, "2027-02", 99).netInr).toBe(0);
     expect(computeSalary(24000, "2027-02", 0).netInr).toBe(24000);
+    // PF is 12% of earned pay; bonus is added after
+    expect(computeSalary(24000, "2027-02", 2, { pf: true, bonusInr: 1000 })).toMatchObject({ pfInr: 2640, bonusInr: 1000, netInr: 22000 - 2640 + 1000 });
   });
 });

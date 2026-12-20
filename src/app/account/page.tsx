@@ -45,7 +45,7 @@ export default async function AccountHome() {
         <Card title="No upcoming trips"><p className="text-sm text-charcoal/60">Ready for the next adventure? <Link href="/explore-tours" className="font-semibold text-forest hover:underline">Browse tours</Link> or <Link href="/custom-trip-planner" className="font-semibold text-forest hover:underline">plan a custom trip</Link>.</p></Card>
       )}
       <Card title="Refer a friend">
-        <p className="text-sm text-charcoal/70">Share your link. When a friend books their first trip and it is confirmed, you get a ₹500 coupon.</p>
+        <p className="text-sm text-charcoal/70">Share your link. Your friend gets ₹300 off their first booking, and when it is confirmed you get a ₹500 coupon valid for 180 days.</p>
         <p className="mt-2 break-all rounded-sm bg-ivory px-3 py-2 font-mono text-xs">{site}/explore-tours?ref={referralCode}</p>
         {rewards.length > 0 && (
           <ul className="mt-3 text-sm">{rewards.map((r) => <li key={r.id}>{r.status === "earned" ? <>Reward earned — coupon <strong className="font-mono">{r.couponCode}</strong> (₹{r.amountInr} off)</> : "Reward pending your friend's booking confirmation"}</li>)}</ul>

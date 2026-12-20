@@ -4,10 +4,13 @@ import Container from "@/components/ui/Container";
 import PackageGrid from "@/components/packages/PackageGrid";
 import ParallaxImage from "@/components/motion/ParallaxImage";
 import Reveal from "@/components/motion/Reveal";
-import { destinations, getDestinationBySlug } from "@/lib/demo-data";
 import { getCatalog } from "@/lib/catalog";
+import MapEmbed from "@/components/ui/MapEmbed";
 
-export function generateStaticParams() {
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const { destinations } = await getCatalog();
   return destinations.map((d) => ({ slug: d.slug }));
 }
 
@@ -17,11 +20,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const destination = getDestinationBySlug(slug);
+  const destination = (await getCatalog()).getDestinationBySlug(slug);
   if (!destination) return {};
   return {
     title: destination.name,
     description: `${destination.tagline} — curated tour packages for ${destination.name}, ${destination.country}.`,
+    alternates: { canonical: `/destinations/${destination.slug}` },
+    openGraph: { title: destination.name, description: destination.tagline, images: [{ url: destination.image }] },
   };
 }
 
@@ -30,7 +35,7 @@ export default async function DestinationDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { getPackagesByDestination } = await getCatalog();
+  const { getPackagesByDestination, getDestinationBySlug } = await getCatalog();
   const { slug } = await params;
   const destination = getDestinationBySlug(slug);
   if (!destination) notFound();
@@ -63,6 +68,7 @@ export default async function DestinationDetailPage({
             </h2>
           </Reveal>
           <PackageGrid pkgs={pkgs} />
+          <div className="mt-12"><h2 className="font-display mb-4 text-2xl font-semibold text-forest">Where it is</h2><MapEmbed query={`${destination.name}, ${destination.country}`} title={`Map of ${destination.name}`} /></div>
         </Container>
       </section>
     </>

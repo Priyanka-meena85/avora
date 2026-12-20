@@ -4,7 +4,8 @@ import { requireStaffPage } from "@/lib/admin-guard";
 import { ROLE_LABELS, type Role } from "@/lib/permissions";
 import ActionForm from "@/components/admin/ActionForm";
 import { Badge, Card, Empty, PageHeader, fmtDate, inr, inputCls, labelCls } from "@/components/admin/ui";
-import { createEmployee, generatePayroll, markAttendance, toggleEmployee } from "./actions";
+import Link from "next/link";
+import { createEmployee, generatePayroll, markAttendance, setBonus, toggleEmployee, togglePf } from "./actions";
 
 export const metadata: Metadata = { title: "Employees" };
 
@@ -38,11 +39,11 @@ export default async function EmployeesPage() {
         <p className="mt-2 text-xs text-charcoal/50">Net pay = salary minus one working day&apos;s pay (Mon–Sat) for each day marked absent. Leave days are paid.</p>
         {slips.length > 0 && (
           <table className="mt-4 w-full text-left text-sm">
-            <thead><tr className="text-xs uppercase tracking-wide text-charcoal/50"><th className="py-2">Month</th><th>Employee</th><th>Gross</th><th>Absent</th><th>Deduction</th><th>Net</th></tr></thead>
+            <thead><tr className="text-xs uppercase tracking-wide text-charcoal/50"><th className="py-2">Month</th><th>Employee</th><th>Gross</th><th>Absent</th><th>Deduction</th><th>PF</th><th>Bonus</th><th>Net</th><th /></tr></thead>
             <tbody>{slips.map((sl) => {
               const emp = employees.find((e) => e.id === sl.employeeId);
               const u = users.find((x) => x.id === emp?.userId);
-              return <tr key={sl.id} className="border-t border-charcoal/5"><td className="py-2">{sl.month}</td><td>{u?.name ?? "—"}</td><td>{inr(sl.grossInr)}</td><td>{sl.absentDays}/{sl.workingDays}</td><td>{inr(sl.deductionInr)}</td><td className="font-semibold">{inr(sl.netInr)}</td></tr>;
+              return <tr key={sl.id} className="border-t border-charcoal/5"><td className="py-2">{sl.month}</td><td>{u?.name ?? "—"}</td><td>{inr(sl.grossInr)}</td><td>{sl.absentDays}/{sl.workingDays}</td><td>{inr(sl.deductionInr)}</td><td>{inr(sl.pfInr)}</td><td><ActionForm action={setBonus} submitLabel="Set" className="flex items-center gap-1" buttonClassName="text-xs text-forest hover:underline"><input type="hidden" name="id" value={sl.id} /><input name="bonusInr" type="number" min={0} defaultValue={sl.bonusInr} className="w-20 rounded-sm border border-charcoal/15 px-1 py-0.5 text-xs" /></ActionForm></td><td className="font-semibold">{inr(sl.netInr)}</td><td><Link href={`/admin/employees/slip/${sl.id}`} className="text-xs text-forest hover:underline">Print</Link></td></tr>;
             })}</tbody>
           </table>
         )}
@@ -71,7 +72,7 @@ export default async function EmployeesPage() {
                       </div>
                     ) : <span className="text-charcoal/50">Inactive</span>}
                   </td>
-                  <td className="px-4 py-3"><ActionForm action={toggleEmployee} submitLabel={e.active ? "Deactivate" : "Activate"} buttonClassName="text-xs font-medium text-forest hover:underline"><input type="hidden" name="id" value={e.id} /></ActionForm></td>
+                  <td className="flex flex-col gap-1 px-4 py-3"><ActionForm action={togglePf} submitLabel={e.pfApplicable ? "PF: on" : "PF: off"} buttonClassName="text-xs font-medium text-charcoal/60 hover:underline"><input type="hidden" name="id" value={e.id} /></ActionForm><ActionForm action={toggleEmployee} submitLabel={e.active ? "Deactivate" : "Activate"} buttonClassName="text-xs font-medium text-forest hover:underline"><input type="hidden" name="id" value={e.id} /></ActionForm></td>
                 </tr>
               );
             })}</tbody>

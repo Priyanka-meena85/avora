@@ -3,10 +3,10 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import DestinationCard from "@/components/destinations/DestinationCard";
 import { ButtonLink } from "@/components/ui/Button";
 import Reveal, { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { destinations } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 
-export default function TrendingDestinations() {
-  const featured = destinations.slice(0, 4);
+export default async function TrendingDestinations() {
+  const featured = (await getCatalog()).destinations.slice(0, 4);
 
   return (
     <section className="bg-ivory py-24">

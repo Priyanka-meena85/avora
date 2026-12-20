@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sameOrigin } from "@/lib/csrf";
 import { z } from "zod";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { afterPaymentVerified } from "@/lib/payments";
@@ -16,6 +17,7 @@ const schema = z.object({
  * HMAC signature is checked server-side with the secret key before anything is marked paid.
  */
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return NextResponse.json({ ok: false, success: false, message: "Forbidden." }, { status: 403 });
   const secret = process.env.RAZORPAY_KEY_SECRET;
   if (!secret) return NextResponse.json({ success: false, message: "Razorpay is not configured." }, { status: 503 });
   if (!(await checkRateLimit(`pay-verify:${getClientIp(request)}`, 30, 10 * 60 * 1000))) {

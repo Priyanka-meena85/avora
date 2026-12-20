@@ -87,12 +87,41 @@ export async function generatePayroll(_p: ActionResult | null, form: FormData): 
     for (const e of employees) {
       if (await prisma.salarySlip.findUnique({ where: { employeeId_month: { employeeId: e.id, month } } })) continue;
       const absent = await prisma.attendance.count({ where: { employeeId: e.id, date: { gte: start, lt: end }, status: "absent" } });
-      const pay = computeSalary(e.salaryInr, month, absent);
-      await prisma.salarySlip.create({ data: { employeeId: e.id, month, grossInr: e.salaryInr, absentDays: pay.absentDays, workingDays: pay.workingDays, deductionInr: pay.deductionInr, netInr: pay.netInr } });
+      const pay = computeSalary(e.salaryInr, month, absent, { pf: e.pfApplicable });
+      await prisma.salarySlip.create({ data: { employeeId: e.id, month, grossInr: e.salaryInr, absentDays: pay.absentDays, workingDays: pay.workingDays, deductionInr: pay.deductionInr, pfInr: pay.pfInr, netInr: pay.netInr } });
       created++;
     }
     await audit(actor, "payroll.generate", "SalarySlip", null, { month, created });
     revalidatePath("/admin/employees");
     return ok(created ? `Generated ${created} salary slip(s) for ${month}.` : `Nothing to generate: all slips for ${month} already exist.`);
+  });
+}
+
+export async function setBonus(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  return guarded("employees.bonus", async () => {
+    const actor = await requireStaffAction("employees", "manage");
+    const id = String(form.get("id") ?? "");
+    const bonus = z.coerce.number().int().min(0).max(10_000_000).safeParse(form.get("bonusInr"));
+    if (!bonus.success) return fail("Enter a bonus amount (0 or more).");
+    const slip = await prisma.salarySlip.findUnique({ where: { id } });
+    if (!slip) return fail("Salary slip not found.");
+    const earned = slip.grossInr - slip.deductionInr;
+    await prisma.salarySlip.update({ where: { id }, data: { bonusInr: bonus.data, netInr: earned + bonus.data - slip.pfInr } });
+    await audit(actor, "payroll.bonus", "SalarySlip", id, { bonus: bonus.data });
+    revalidatePath("/admin/employees");
+    return ok("Bonus saved.");
+  });
+}
+
+export async function togglePf(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  return guarded("employees.pf", async () => {
+    const actor = await requireStaffAction("employees", "manage");
+    const id = String(form.get("id") ?? "");
+    const e = await prisma.employee.findUnique({ where: { id } });
+    if (!e) return fail("Employee not found.");
+    await prisma.employee.update({ where: { id }, data: { pfApplicable: !e.pfApplicable } });
+    await audit(actor, "employee.pf", "Employee", id, { pf: !e.pfApplicable });
+    revalidatePath("/admin/employees");
+    return ok(e.pfApplicable ? "PF off for future slips." : "PF on for future slips.");
   });
 }

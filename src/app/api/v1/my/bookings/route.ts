@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sameOrigin } from "@/lib/csrf";
 import { z } from "zod";
 import { audit } from "@/lib/audit";
 import { createBookingRecord } from "@/lib/booking-create";
@@ -19,6 +20,7 @@ const schema = z.object({
 
 /** A signed-in, email-verified customer books a package online; payment happens on the booking page. */
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return NextResponse.json({ ok: false, success: false, message: "Forbidden." }, { status: 403 });
   const portal = await getPortal();
   if (portal.status === "anon") return NextResponse.json({ ok: false, error: "Please sign in to book.", signIn: true }, { status: 401 });
   if (portal.status === "unverified") return NextResponse.json({ ok: false, error: "Please verify your email address before booking." }, { status: 403 });

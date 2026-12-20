@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sameOrigin } from "@/lib/csrf";
 import { z } from "zod";
 import { getPortal } from "@/lib/customer-portal";
 import { startRazorpayPayment } from "@/lib/payments";
@@ -9,6 +10,7 @@ const schema = z.object({ bookingId: z.string().min(1), amountInr: z.number().in
 
 /** Customer pays for THEIR OWN booking: ownership is enforced inside startRazorpayPayment. */
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return NextResponse.json({ ok: false, success: false, message: "Forbidden." }, { status: 403 });
   const portal = await getPortal();
   if (portal.status !== "ok") return NextResponse.json({ success: false, message: "Please sign in with a verified account." }, { status: 401 });
   if (!razorpayConfigured()) return NextResponse.json({ success: false, message: "Online payment isn't available yet. Please contact us to pay." }, { status: 503 });

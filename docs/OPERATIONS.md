@@ -23,3 +23,22 @@ Staff can turn on authenticator-app 2FA at Admin → Security. Set `REQUIRE_ADMI
 
 ## Packages, journal and media
 Packages and journal posts are edited in the admin (Packages / Journal posts). Built-in packages in `src/lib/demo-data.ts` act as the default catalog and can be overridden or hidden; new packages are stored in the database. Uploaded images live in the `Media` table and are served publicly at `/api/media/:id`.
+
+## SEO and analytics setup (you do these once)
+1. Set `NEXT_PUBLIC_SITE_URL` to your real domain in Vercel (sitemap, robots, share links and `llms.txt` all use it).
+2. **Google Search Console:** add the property, copy the verification token into `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, verify, then submit `https://your-domain/sitemap.xml`.
+3. **Bing Webmaster Tools:** same with `NEXT_PUBLIC_BING_SITE_VERIFICATION` (or import the site from Search Console).
+4. **Microsoft Clarity:** create a project and set `NEXT_PUBLIC_CLARITY_ID`. It only loads after a visitor accepts cookies.
+5. Check share previews with the LinkedIn Post Inspector and the Facebook Sharing Debugger (WhatsApp uses the same Open Graph tags).
+`/llms.txt` is generated from the live catalog. It is a proposed convention to help AI tools find your pages; it does not guarantee they cite you.
+
+## Security checklist status
+- Injection: Prisma parameterised queries (the few raw queries use tagged templates); input validated with zod; no raw HTML rendering (rich text is parsed to safe elements, JSON-LD escapes `<`).
+- CSRF: SameSite cookies, Next.js server-action origin checks, and an Origin check on cookie-authenticated API routes (`src/lib/csrf.ts`). Webhooks use signatures instead.
+- Uploads: type detected from file bytes (PDF/JPG/PNG only), size limits, served with `nosniff` and a sandbox CSP, documents private. There is no antivirus scan; add one (e.g. ClamAV or a scanning API) if you accept files from the public at scale.
+- SSRF: the server only fetches fixed hosts (Razorpay, WhatsApp, exchange rates); no user-supplied URL is ever fetched.
+- Access control: every customer query is scoped by `customerId`, every staff action re-checks permissions in the database, optional 2FA.
+- Secrets: all keys are server-side env vars; sessions are HttpOnly cookies (the only localStorage values are the cookie-consent flag, currency and a referral code).
+- Config: no CORS headers (same-origin only), HSTS, CSP, no source maps or `X-Powered-By` in production, production logs never print emails or links.
+- Dependencies: `npm audit` reports 3 high findings, all in the Prisma CLI's own toolchain (`effect` via `@prisma/config`), not in the running server. The only automatic fix downgrades Prisma to 6, so leave it until Prisma ships a patched 7.x. Re-run `npm audit` periodically.
+- Supabase RLS does not apply: this project uses Prisma on Postgres, with access control in server code.

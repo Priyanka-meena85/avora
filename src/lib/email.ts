@@ -19,6 +19,11 @@ export async function sendEmail({
   html: string;
 }): Promise<void> {
   if (!resend) {
+    if (process.env.NODE_ENV === "production") {
+      // Never print message bodies (they contain sign-in and reset links) into production logs.
+      console.error("[email] RESEND_API_KEY is not set: an email could not be sent.");
+      return;
+    }
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     const text = html
       .replace(/<a[^>]*href="([^"]+)"[^>]*>.*?<\/a>/gi, "$1")

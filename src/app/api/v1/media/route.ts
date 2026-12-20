@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sameOrigin } from "@/lib/csrf";
 import { getStaff } from "@/lib/admin-guard";
 import { audit } from "@/lib/audit";
 import { detectFileType, safeFilename } from "@/lib/files";
@@ -10,6 +11,7 @@ const deny = (message: string, status: number) => NextResponse.json({ success: f
 
 /** Staff-only image upload (JPG/PNG, max 3 MB). Returns the public URL to store on a package or post. */
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return NextResponse.json({ ok: false, success: false, message: "Forbidden." }, { status: 403 });
   const staff = await getStaff("cms", "manage");
   if (!staff) return deny("Unauthorised.", 401);
   if (!(await checkRateLimit(`media:${staff.id}`, 60, 60 * 60 * 1000))) return deny("Too many uploads.", 429);

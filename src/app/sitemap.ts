@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { destinations } from "@/lib/demo-data";
 import { getCatalog, getJournal } from "@/lib/catalog";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
@@ -31,7 +30,7 @@ const STATIC_ROUTES: Array<{
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { packages } = await getCatalog();
+  const { packages, destinations } = await getCatalog();
   const journalPosts = await getJournal();
   const now = new Date();
 

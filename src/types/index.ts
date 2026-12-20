@@ -31,6 +31,11 @@ export interface TourPackage {
   rating: number;
   reviewCount: number;
   highlights: string[];
+  overview?: string;
+  itinerary?: { title: string; description: string }[];
+  inclusions?: string[];
+  exclusions?: string[];
+  gallery?: string[];
   featured?: boolean;
   bestseller?: boolean;
 }

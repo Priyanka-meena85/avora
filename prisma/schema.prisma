@@ -38,6 +38,7 @@ model User {
   role          Role      @default(customer)
   totpSecret    String?
   totpEnabled   Boolean   @default(false)
+  totpRecovery  String[]  @default([])
   createdAt     DateTime  @default(now())
 
   emailVerificationTokens EmailVerificationToken[]
@@ -602,6 +603,7 @@ model Employee {
   userId      String   @unique
   department  String
   salaryInr   Int
+  pfApplicable Boolean @default(false)
   joiningDate DateTime @db.Date
   active      Boolean  @default(true)
   createdAt   DateTime @default(now())
@@ -716,8 +718,18 @@ model SalarySlip {
   absentDays    Int
   workingDays   Int
   deductionInr  Int
+  bonusInr      Int      @default(0)
+  pfInr         Int      @default(0)
   netInr        Int
   createdAt     DateTime @default(now())
 
   @@unique([employeeId, month])
+}
+
+model Destination {
+  slug      String   @id
+  data      Json
+  hidden    Boolean  @default(false)
+  custom    Boolean  @default(false)
+  updatedAt DateTime @updatedAt
 }

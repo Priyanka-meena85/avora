@@ -42,3 +42,16 @@ describe("secret storage and step cookie", () => {
     expect(checkStepCookie(undefined, "u1")).toBe(false);
   });
 });
+
+import { consumeRecovery, generateRecoveryCodes } from "./totp";
+
+describe("recovery codes", () => {
+  it("are single-use, case/dash-insensitive, and stored hashed", () => {
+    const { codes, hashes } = generateRecoveryCodes(3);
+    expect(hashes.join("")).not.toContain(codes[0].replace("-", ""));
+    const left = consumeRecovery(hashes, codes[1].toUpperCase());
+    expect(left).toHaveLength(2);
+    expect(consumeRecovery(left!, codes[1])).toBeNull();
+    expect(consumeRecovery(hashes, "nope-nope1")).toBeNull();
+  });
+});

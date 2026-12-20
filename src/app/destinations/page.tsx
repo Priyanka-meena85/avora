@@ -3,14 +3,18 @@ import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import DestinationCard from "@/components/destinations/DestinationCard";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { destinations, images } from "@/lib/demo-data";
+import { images } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Destinations",
   description: "Explore every destination we curate journeys for, domestic and international.",
 };
 
-export default function DestinationsPage() {
+export default async function DestinationsPage() {
+  const { destinations } = await getCatalog();
   return (
     <>
       <PageHero

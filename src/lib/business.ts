@@ -111,9 +111,14 @@ export function workingDaysInMonth(month: string): number {
 }
 
 /** Pay for a month: unpaid deduction per absent day (leave days are paid). Whole rupees, never negative. */
-export function computeSalary(grossInr: number, month: string, absentDays: number) {
+export const PF_PERCENT = 12;
+
+export function computeSalary(grossInr: number, month: string, absentDays: number, opts: { bonusInr?: number; pf?: boolean } = {}) {
   const workingDays = workingDaysInMonth(month);
   const absent = Math.max(0, Math.min(absentDays, workingDays));
   const deductionInr = Math.min(grossInr, Math.floor((grossInr / workingDays) * absent));
-  return { workingDays, absentDays: absent, deductionInr, netInr: grossInr - deductionInr };
+  const earned = grossInr - deductionInr;
+  const pfInr = opts.pf ? Math.floor((earned * PF_PERCENT) / 100) : 0;
+  const bonusInr = Math.max(0, opts.bonusInr ?? 0);
+  return { workingDays, absentDays: absent, deductionInr, bonusInr, pfInr, netInr: earned + bonusInr - pfInr };
 }

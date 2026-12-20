@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sameOrigin } from "@/lib/csrf";
 import { z } from "zod";
 import { getStaff } from "@/lib/admin-guard";
 import { startRazorpayPayment } from "@/lib/payments";
@@ -8,6 +9,7 @@ const schema = z.object({ bookingId: z.string().min(1), amountInr: z.number().in
 
 /** Staff-initiated gateway payment (e.g. sharing a payment on a customer's behalf). */
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return NextResponse.json({ ok: false, success: false, message: "Forbidden." }, { status: 403 });
   const staff = await getStaff("payments", "manage");
   if (!staff) return NextResponse.json({ success: false, message: "Unauthorised." }, { status: 401 });
   if (!razorpayConfigured()) return NextResponse.json({ success: false, message: "Razorpay is not configured." }, { status: 503 });

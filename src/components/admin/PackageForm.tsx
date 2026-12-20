@@ -1,13 +1,12 @@
 import ActionForm from "@/components/admin/ActionForm";
 import ImageField from "@/components/admin/ImageField";
 import { inputCls, labelCls } from "@/components/admin/ui";
-import { destinations } from "@/lib/demo-data";
 import { savePackage } from "@/app/admin/packages/actions";
-import type { TourPackage } from "@/types";
+import type { Destination, TourPackage } from "@/types";
 
 const CATEGORIES = ["domestic", "international", "luxury", "honeymoon", "family", "adventure", "group"];
 
-export default function PackageForm({ pkg, hidden = false }: { pkg?: TourPackage; hidden?: boolean }) {
+export default function PackageForm({ pkg, hidden = false, destinations }: { pkg?: TourPackage; hidden?: boolean; destinations: Destination[] }) {
   return (
     <ActionForm action={savePackage} submitLabel={pkg ? "Save package" : "Create package"} className="grid gap-3 sm:grid-cols-2">
       {!pkg && <input type="hidden" name="isNew" value="1" />}
@@ -25,6 +24,11 @@ export default function PackageForm({ pkg, hidden = false }: { pkg?: TourPackage
         <label className="flex items-center gap-2"><input type="checkbox" name="hidden" defaultChecked={hidden} /> Hidden from site</label>
       </div>
       <label className={`${labelCls} sm:col-span-2`}>Highlights (one per line)<textarea name="highlights" required rows={5} defaultValue={pkg?.highlights.join("\n")} className={inputCls} /></label>
+      <label className={`${labelCls} sm:col-span-2`}>Overview (optional)<textarea name="overview" rows={3} defaultValue={pkg?.overview} className={inputCls} /></label>
+      <label className={`${labelCls} sm:col-span-2`}>Day-by-day itinerary (one day per line: Title | Description)<textarea name="itinerary" rows={6} placeholder={"Arrival in Ubud | Private transfer to your villa and a welcome dinner."} defaultValue={pkg?.itinerary?.map((i) => `${i.title} | ${i.description}`).join("\n")} className={inputCls} /></label>
+      <label className={labelCls}>Inclusions (one per line)<textarea name="inclusions" rows={5} defaultValue={pkg?.inclusions?.join("\n")} className={inputCls} /></label>
+      <label className={labelCls}>Exclusions (one per line)<textarea name="exclusions" rows={5} defaultValue={pkg?.exclusions?.join("\n")} className={inputCls} /></label>
+      <label className={`${labelCls} sm:col-span-2`}>Gallery image URLs (one per line; upload images in Journal posts or paste /api/media/… links)<textarea name="gallery" rows={3} defaultValue={pkg?.gallery?.join("\n")} className={inputCls} /></label>
     </ActionForm>
   );
 }

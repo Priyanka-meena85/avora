@@ -19,7 +19,7 @@ export async function sendTripReminderWhatsApp(phone: string, vars: [string, str
   const to = normalizePhone(phone);
   if (!to) return false;
   if (!whatsappConfigured()) {
-    console.log(`[whatsapp] not configured — would have sent a trip reminder to ${to}`);
+    if (process.env.NODE_ENV !== "production") console.log(`[whatsapp] not configured — would have sent a trip reminder to ${to.slice(0, 3)}…${to.slice(-2)}`);
     return false;
   }
   const res = await fetch(`https://graph.facebook.com/v21.0/${process.env.WHATSAPP_PHONE_ID}/messages`, {

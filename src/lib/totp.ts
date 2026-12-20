@@ -94,3 +94,22 @@ export function checkStepCookie(value: string | undefined, userId: string, now =
   const [uid, exp] = body.split(".");
   return uid === userId && Number(exp) > now;
 }
+
+// --- Recovery codes: single-use, stored only as SHA-256 hashes --------------------------------
+export const hashRecovery = (code: string) => createHash("sha256").update(code.trim().toLowerCase().replace(/[^a-z0-9]/g, "")).digest("hex");
+
+export function generateRecoveryCodes(n = 8): { codes: string[]; hashes: string[] } {
+  const codes = Array.from({ length: n }, () => {
+    const h = randomBytes(5).toString("hex");
+    return `${h.slice(0, 5)}-${h.slice(5)}`;
+  });
+  return { codes, hashes: codes.map(hashRecovery) };
+}
+
+/** Returns the remaining hashes if `input` matched one (consuming it), otherwise null. */
+export function consumeRecovery(hashes: string[], input: string): string[] | null {
+  const h = hashRecovery(input);
+  const i = hashes.indexOf(h);
+  if (i < 0) return null;
+  return hashes.filter((_, j) => j !== i);
+}

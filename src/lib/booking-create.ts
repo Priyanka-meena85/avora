@@ -6,6 +6,8 @@ import { isIsoDate, toDbDate } from "@/lib/departures";
 import { nextNumber } from "@/lib/numbering";
 
 export const REFERRAL_REWARD_INR = 500;
+export const REFERRAL_FRIEND_DISCOUNT_INR = 300;
+export const REFERRAL_COUPON_DAYS = 180;
 
 export interface BookingInput {
   packageSlug: string;
@@ -30,7 +32,8 @@ const todayUtc = () => {
  * Runs inside the caller's transaction. Throws userError() for anything the user can fix.
  * Price is always computed here on the server; nothing price-related is taken from the client.
  */
-export async function createBookingRecord(tx: Prisma.TransactionClient, d: BookingInput, customerId: string, createdById: string) {
+export async function createBookingRecord(tx: Prisma.TransactionClient, input: BookingInput, customerId: string, createdById: string) {
+  let d = input;
   const pax = d.adults + d.children;
   let unit = d.basePriceInr;
   let travelDate: Date;
@@ -83,6 +86,21 @@ export async function createBookingRecord(tx: Prisma.TransactionClient, d: Booki
     totalInr -= discountInr;
   }
 
+  // Referral: only a brand-new customer's first booking, never your own code, never stacked with a coupon.
+  let referrerId: string | null = null;
+  if (d.referralCode) {
+    const referrer = await tx.customer.findUnique({ where: { referralCode: d.referralCode } });
+    const prior = await tx.booking.count({ where: { customerId, status: { not: "cancelled" } } });
+    if (referrer && referrer.id !== customerId && prior === 0) {
+      referrerId = referrer.id;
+      if (discountInr === 0 && !d.quotationId && totalInr > REFERRAL_FRIEND_DISCOUNT_INR + 1) {
+        discountInr = REFERRAL_FRIEND_DISCOUNT_INR;
+        totalInr -= discountInr;
+        d = { ...d, couponCode: "REFERRAL" };
+      }
+    }
+  }
+
   const booking = await tx.booking.create({
     data: {
       number: await nextNumber("TRV", tx),
@@ -100,14 +118,9 @@ export async function createBookingRecord(tx: Prisma.TransactionClient, d: Booki
     },
   });
 
-  // Referral: only a brand-new customer's first booking, never your own code.
-  if (d.referralCode) {
-    const referrer = await tx.customer.findUnique({ where: { referralCode: d.referralCode } });
-    const priorBookings = await tx.booking.count({ where: { customerId, id: { not: booking.id }, status: { not: "cancelled" } } });
-    if (referrer && referrer.id !== customerId && priorBookings === 0) {
-      await tx.booking.update({ where: { id: booking.id }, data: { referralCode: d.referralCode } });
-      await tx.referralReward.create({ data: { referrerId: referrer.id, bookingId: booking.id, amountInr: REFERRAL_REWARD_INR } });
-    }
+  if (referrerId) {
+    await tx.booking.update({ where: { id: booking.id }, data: { referralCode: d.referralCode } });
+    await tx.referralReward.create({ data: { referrerId, bookingId: booking.id, amountInr: REFERRAL_REWARD_INR } });
   }
   return booking;
 }
@@ -119,7 +132,9 @@ export async function onBookingConfirmed(db: Prisma.TransactionClient | import("
   const code = `REF-${randomBytes(4).toString("hex").toUpperCase()}`;
   const claim = await db.referralReward.updateMany({ where: { id: reward.id, status: "pending" }, data: { status: "earned", couponCode: code } });
   if (claim.count === 0) return;
-  await db.coupon.create({ data: { code, amountOff: reward.amountInr, usageLimit: 1 } });
+  const expiresAt = new Date(Date.now() + REFERRAL_COUPON_DAYS * 86400000);
+  expiresAt.setUTCHours(0, 0, 0, 0);
+  await db.coupon.create({ data: { code, amountOff: reward.amountInr, usageLimit: 1, expiresAt } });
 }
 
 export function newReferralCode(): string {

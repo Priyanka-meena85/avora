@@ -8,6 +8,8 @@ import SessionProvider from "@/components/auth/SessionProvider";
 import CookieConsent from "@/components/layout/CookieConsent";
 import SiteBanner from "@/components/layout/SiteBanner";
 import RefCapture from "@/components/layout/RefCapture";
+import Clarity from "@/components/layout/Clarity";
+import JsonLd from "@/components/seo/JsonLd";
 import { CurrencyProvider } from "@/lib/currency";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -32,6 +34,13 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: ["luxury travel", "tour packages", "honeymoon packages", "India tours", "international tours", "family holidays", "adventure tours", "custom trip planner", "Bali", "Switzerland", "Maldives", "Kerala", "Rajasthan"],
+  alternates: { canonical: "/" },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -40,7 +49,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
@@ -63,6 +72,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <RefCapture />
           </CurrencyProvider>
         </SessionProvider>
+        <JsonLd data={{ "@context": "https://schema.org", "@graph": [
+          { "@type": "TravelAgency", "@id": `${SITE_URL}/#org`, name: siteConfig.name, url: SITE_URL, description: siteConfig.description, email: siteConfig.supportEmail, logo: `${SITE_URL}/logo-icon.png` },
+          { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: siteConfig.name, publisher: { "@id": `${SITE_URL}/#org` } },
+        ] }} />
+        <Clarity />
         <Analytics />
         <SpeedInsights />
       </body>
