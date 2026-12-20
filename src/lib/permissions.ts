@@ -13,6 +13,12 @@ export type AdminModule =
   | "tasks"
   | "reports"
   | "departures"
+  | "resources"
+  | "visa"
+  | "employees"
+  | "marketing"
+  | "cms"
+  | "notifications"
   | "team"
   | "audit";
 
@@ -32,18 +38,22 @@ const MATRIX: Record<Exclude<Role, "customer">, Partial<Record<AdminModule, Leve
     dashboard: "manage", leads: "manage", customers: "manage", quotations: "manage", bookings: "manage",
     payments: "manage", expenses: "manage", vendors: "manage", trips: "manage", tasks: "manage",
     reports: "manage", departures: "manage", team: "manage", audit: "view",
+    resources: "manage", visa: "manage", employees: "manage", marketing: "manage", cms: "manage", notifications: "manage",
   },
   sales: {
     dashboard: "view", leads: "manage", customers: "manage", quotations: "manage", bookings: "manage",
     payments: "view", trips: "view", tasks: "manage", reports: "view", departures: "view",
+    resources: "view", visa: "manage", marketing: "manage", notifications: "manage",
   },
   accountant: {
     dashboard: "view", leads: "view", customers: "view", quotations: "view", bookings: "view",
     payments: "manage", expenses: "manage", vendors: "manage", tasks: "manage", reports: "view",
+    notifications: "manage",
   },
   tour_manager: {
     dashboard: "view", leads: "view", customers: "view", quotations: "view", bookings: "view",
     payments: "view", vendors: "view", trips: "manage", tasks: "manage", reports: "view", departures: "manage",
+    resources: "manage", visa: "manage", notifications: "manage",
   },
 };
 

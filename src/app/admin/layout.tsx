@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 const ITEMS: (NavItem & { module: AdminModule })[] = [
   { href: "/admin", label: "Dashboard", icon: "dashboard", module: "dashboard" },
+  { href: "/admin/notifications", label: "Notifications", icon: "notifications", module: "notifications" },
   { href: "/admin/leads", label: "Leads", icon: "leads", module: "leads" },
   { href: "/admin/customers", label: "Customers", icon: "customers", module: "customers" },
   { href: "/admin/reviews", label: "Reviews", icon: "reviews", module: "customers" },
@@ -25,6 +26,12 @@ const ITEMS: (NavItem & { module: AdminModule })[] = [
   { href: "/admin/trips", label: "Trips", icon: "trips", module: "trips" },
   { href: "/admin/tasks", label: "Tasks", icon: "tasks", module: "tasks" },
   { href: "/admin/reports", label: "Reports", icon: "reports", module: "reports" },
+  { href: "/admin/resources", label: "Hotels & vehicles", icon: "resources", module: "resources" },
+  { href: "/admin/visa", label: "Visa", icon: "visa", module: "visa" },
+  { href: "/admin/coupons", label: "Coupons", icon: "coupons", module: "marketing" },
+  { href: "/admin/campaigns", label: "Email campaigns", icon: "campaigns", module: "marketing" },
+  { href: "/admin/employees", label: "Employees", icon: "employees", module: "employees" },
+  { href: "/admin/settings", label: "Site settings", icon: "settings", module: "cms" },
   { href: "/admin/departures", label: "Departure dates", icon: "departures", module: "departures" },
   { href: "/admin/team", label: "Team & roles", icon: "team", module: "team" },
   { href: "/admin/audit", label: "Audit log", icon: "audit", module: "audit" },

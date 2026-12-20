@@ -6,6 +6,7 @@ import { requireStaffAction } from "@/lib/admin-guard";
 import { audit } from "@/lib/audit";
 import { fail, guarded, ok, type ActionResult } from "@/lib/action-result";
 import { getPackageBySlug } from "@/lib/demo-data";
+import { isIsoDate, toDbDate } from "@/lib/departures";
 import { sendEmail } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
@@ -112,5 +113,94 @@ export async function advanceTrip(_p: ActionResult | null, form: FormData): Prom
     revalidatePath(`/admin/trips/${id}`);
     revalidatePath("/admin/trips");
     return ok(`Trip marked ${to}.${extra}`);
+  });
+}
+
+// ---- Hotel reservations & transport assignments ---------------------------------
+
+const resSchema = z.object({
+  tripId: z.string().min(1),
+  hotelId: z.string().min(1, "Choose a hotel."),
+  checkIn: z.string().refine(isIsoDate, "Choose a check-in date."),
+  checkOut: z.string().refine(isIsoDate, "Choose a check-out date."),
+  rooms: z.coerce.number().int().min(1).max(50),
+  notes: z.string().trim().max(300).optional(),
+});
+
+export async function addReservation(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  return guarded("trips.reservation", async () => {
+    const actor = await requireStaffAction("trips", "manage");
+    const parsed = resSchema.safeParse(Object.fromEntries(form));
+    if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Invalid input.");
+    const d = parsed.data;
+    if (d.checkOut <= d.checkIn) return fail("Check-out must be after check-in.");
+    const [trip, hotel] = await Promise.all([prisma.trip.findUnique({ where: { id: d.tripId } }), prisma.hotel.findFirst({ where: { id: d.hotelId, active: true } })]);
+    if (!trip) return fail("Trip not found.");
+    if (!hotel) return fail("Hotel not found or inactive.");
+    const inD = toDbDate(d.checkIn);
+    const outD = toDbDate(d.checkOut);
+    if (inD < trip.startDate || outD > addDays(trip.endDate, 1)) return fail("Stay dates must fall within the trip dates.");
+    const r = await prisma.hotelReservation.create({ data: { tripId: trip.id, hotelId: hotel.id, checkIn: inD, checkOut: outD, rooms: d.rooms, notes: d.notes || null } });
+    await audit(actor, "trip.reservation.add", "Trip", trip.id, { reservationId: r.id, hotel: hotel.name });
+    revalidatePath(`/admin/trips/${trip.id}`);
+    return ok("Hotel reserved.");
+  });
+}
+
+const transSchema = z.object({
+  tripId: z.string().min(1),
+  vehicleId: z.string().min(1, "Choose a vehicle."),
+  driverId: z.string().optional(),
+  route: z.string().trim().min(2, "Describe the route.").max(200),
+  date: z.string().refine(isIsoDate, "Choose a date."),
+});
+
+export async function assignTransport(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  return guarded("trips.transport", async () => {
+    const actor = await requireStaffAction("trips", "manage");
+    const parsed = transSchema.safeParse(Object.fromEntries(form));
+    if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Invalid input.");
+    const d = parsed.data;
+    const trip = await prisma.trip.findUnique({ where: { id: d.tripId } });
+    if (!trip) return fail("Trip not found.");
+    const date = toDbDate(d.date);
+    if (date < trip.startDate || date > trip.endDate) return fail("Date must fall within the trip dates.");
+    const vehicle = await prisma.vehicle.findFirst({ where: { id: d.vehicleId, active: true } });
+    if (!vehicle) return fail("Vehicle not found or inactive.");
+    if (d.driverId && !(await prisma.driver.findFirst({ where: { id: d.driverId, active: true } }))) return fail("Driver not found or inactive.");
+
+    // A vehicle or driver can only be on one trip per day.
+    const clash = await prisma.transportAssignment.findFirst({
+      where: { date, tripId: { not: trip.id }, OR: [{ vehicleId: vehicle.id }, ...(d.driverId ? [{ driverId: d.driverId }] : [])] },
+    });
+    if (clash) return fail("That vehicle or driver is already assigned to another trip on this date.");
+
+    const a = await prisma.transportAssignment.create({ data: { tripId: trip.id, vehicleId: vehicle.id, driverId: d.driverId || null, route: d.route, date } });
+    await audit(actor, "trip.transport.add", "Trip", trip.id, { assignmentId: a.id });
+    revalidatePath(`/admin/trips/${trip.id}`);
+    return ok("Transport assigned.");
+  });
+}
+
+export async function removeTripItem(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  return guarded("trips.removeItem", async () => {
+    const actor = await requireStaffAction("trips", "manage");
+    const kind = String(form.get("kind") ?? "");
+    const id = String(form.get("id") ?? "");
+    let tripId: string | undefined;
+    if (kind === "reservation") {
+      const r = await prisma.hotelReservation.findUnique({ where: { id } });
+      if (!r) return fail("Not found.");
+      tripId = r.tripId;
+      await prisma.hotelReservation.delete({ where: { id } });
+    } else if (kind === "transport") {
+      const t = await prisma.transportAssignment.findUnique({ where: { id } });
+      if (!t) return fail("Not found.");
+      tripId = t.tripId;
+      await prisma.transportAssignment.delete({ where: { id } });
+    } else return fail("Unknown item.");
+    await audit(actor, `trip.${kind}.remove`, "Trip", tripId, { id });
+    revalidatePath(`/admin/trips/${tripId}`);
+    return ok("Removed.");
   });
 }

@@ -14,6 +14,7 @@ export interface InvoiceData {
   total: number;
   paid: number;
   due: number;
+  company?: { address: string; gstin: string };
 }
 
 export default function InvoiceView({ invoice: i }: { invoice: InvoiceData }) {
@@ -23,6 +24,8 @@ export default function InvoiceView({ invoice: i }: { invoice: InvoiceData }) {
         <div>
           <h1 className="font-display text-3xl font-medium text-forest">{siteConfig.name}</h1>
           <p className="text-sm text-charcoal/60">Tax invoice</p>
+          {i.company?.address && <p className="mt-1 text-xs text-charcoal/50">{i.company.address}</p>}
+          {i.company?.gstin && <p className="text-xs text-charcoal/50">GSTIN: {i.company.gstin}</p>}
         </div>
         <div className="text-right text-sm">
           <p className="font-semibold">{i.number}</p>

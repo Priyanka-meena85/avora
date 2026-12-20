@@ -98,6 +98,7 @@ model Enquiry {
 model NewsletterSubscriber {
   id        String   @id @default(cuid())
   email     String   @unique
+  unsubscribeToken String? @unique
   createdAt DateTime @default(now())
 }
 
@@ -216,6 +217,7 @@ model Customer {
   quotations Quotation[]
   bookings   Booking[]
   reviews    Review[]
+  visaApplications VisaApplication[]
   saved      SavedPackage[]
 
   @@index([email])
@@ -262,6 +264,8 @@ model Booking {
   adults       Int
   children     Int           @default(0)
   totalInr     Int
+  couponCode   String?
+  discountInr  Int           @default(0)
   status       BookingStatus @default(pending)
   cancelReason String?
   cancelledAt  DateTime?
@@ -414,6 +418,9 @@ model Trip {
   days          Json
   notes         String?
   feedbackSentAt DateTime?
+  reminderSentAt DateTime?
+  hotelReservations HotelReservation[]
+  transport TransportAssignment[]
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 
@@ -457,4 +464,194 @@ model SavedPackage {
   createdAt   DateTime @default(now())
 
   @@unique([customerId, packageSlug])
+}
+
+// ---------------------------------------------------------------------------
+// Resources, visa, HR, marketing, CMS and notifications
+// ---------------------------------------------------------------------------
+
+enum VisaStatus {
+  documents_pending
+  submitted
+  approved
+  rejected
+}
+
+enum AttendanceStatus {
+  present
+  absent
+  leave
+}
+
+enum CampaignStatus {
+  draft
+  sent
+}
+
+model Hotel {
+  id        String   @id @default(cuid())
+  name      String
+  city      String
+  country   String?
+  phone     String?
+  email     String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  reservations HotelReservation[]
+}
+
+model Vehicle {
+  id           String   @id @default(cuid())
+  registration String   @unique
+  type         String
+  capacity     Int
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  assignments TransportAssignment[]
+}
+
+model Driver {
+  id            String   @id @default(cuid())
+  name          String
+  phone         String
+  licenseNumber String?
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  assignments TransportAssignment[]
+}
+
+model HotelReservation {
+  id        String   @id @default(cuid())
+  tripId    String
+  trip      Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  hotelId   String
+  hotel     Hotel    @relation(fields: [hotelId], references: [id])
+  checkIn   DateTime @db.Date
+  checkOut  DateTime @db.Date
+  rooms     Int
+  notes     String?
+  createdAt DateTime @default(now())
+
+  @@index([tripId])
+  @@index([hotelId, checkIn])
+}
+
+model TransportAssignment {
+  id        String   @id @default(cuid())
+  tripId    String
+  trip      Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  vehicleId String
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id])
+  driverId  String?
+  driver    Driver?  @relation(fields: [driverId], references: [id])
+  route     String
+  date      DateTime @db.Date
+  createdAt DateTime @default(now())
+
+  @@index([tripId])
+  @@index([vehicleId, date])
+  @@index([driverId, date])
+}
+
+model VisaApplication {
+  id               String     @id @default(cuid())
+  customerId       String
+  customer         Customer   @relation(fields: [customerId], references: [id])
+  bookingId        String?
+  country          String
+  status           VisaStatus @default(documents_pending)
+  expiryDate       DateTime?  @db.Date
+  notes            String?
+  assignedToId     String?
+  expiryNotifiedAt DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  documents Document[]
+
+  @@index([customerId])
+  @@index([status])
+}
+
+// Private files (passports, visas) are stored in the database and only ever served by
+// an authenticated route that checks staff permission or ownership; there is no public URL.
+model Document {
+  id                 String          @id @default(cuid())
+  visaApplicationId  String
+  visaApplication    VisaApplication @relation(fields: [visaApplicationId], references: [id], onDelete: Cascade)
+  filename           String
+  mimeType           String
+  size               Int
+  data               Bytes
+  uploadedById       String?
+  uploadedByCustomer Boolean         @default(false)
+  createdAt          DateTime        @default(now())
+
+  @@index([visaApplicationId])
+}
+
+model Employee {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  department  String
+  salaryInr   Int
+  joiningDate DateTime @db.Date
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  attendance Attendance[]
+}
+
+model Attendance {
+  id         String           @id @default(cuid())
+  employeeId String
+  employee   Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  date       DateTime         @db.Date
+  status     AttendanceStatus
+
+  @@unique([employeeId, date])
+}
+
+model Coupon {
+  id         String    @id @default(cuid())
+  code       String    @unique
+  percentOff Int?
+  amountOff  Int?
+  expiresAt  DateTime? @db.Date
+  usageLimit Int?
+  usedCount  Int       @default(0)
+  active     Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+}
+
+model Campaign {
+  id             String         @id @default(cuid())
+  name           String
+  subject        String
+  body           String
+  status         CampaignStatus @default(draft)
+  sentAt         DateTime?
+  recipientCount Int            @default(0)
+  createdById    String
+  createdAt      DateTime       @default(now())
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  message   String
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+}
+
+// Small key/value store for CMS content (announcement banner) and company settings.
+model SiteSetting {
+  key   String @id
+  value String
 }

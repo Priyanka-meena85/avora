@@ -29,4 +29,15 @@ describe("permissions", () => {
     expect(can("tour_manager", "expenses")).toBe(false);
     expect(can("sales", "expenses")).toBe(false);
   });
+  it("keeps HR, CMS and salary data super-admin only", () => {
+    for (const role of ["sales", "accountant", "tour_manager"]) {
+      expect(can(role, "employees")).toBe(false);
+      expect(can(role, "cms")).toBe(false);
+    }
+    expect(can("super_admin", "employees", "manage")).toBe(true);
+    expect(can("sales", "marketing", "manage")).toBe(true);
+    expect(can("accountant", "marketing")).toBe(false);
+    expect(can("tour_manager", "resources", "manage")).toBe(true);
+    expect(can("accountant", "visa")).toBe(false);
+  });
 });

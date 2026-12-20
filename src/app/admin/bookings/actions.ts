@@ -5,7 +5,7 @@ import { z } from "zod";
 import { requireStaffAction } from "@/lib/admin-guard";
 import { audit } from "@/lib/audit";
 import { fail, guarded, ok, userError, type ActionResult } from "@/lib/action-result";
-import { advanceRequired, bookingPrice, canTransition, paymentSummary, type BookingStatusName } from "@/lib/business";
+import { advanceRequired, bookingPrice, canTransition, couponDiscount, paymentSummary, type BookingStatusName } from "@/lib/business";
 import { getPackageBySlug } from "@/lib/demo-data";
 import { isIsoDate, toDbDate } from "@/lib/departures";
 import { nextNumber } from "@/lib/numbering";
@@ -25,6 +25,7 @@ const createSchema = z.object({
   travelDate: z.string().optional(),
   adults: z.coerce.number().int().min(1, "At least one adult.").max(50),
   children: z.coerce.number().int().min(0).max(50),
+  couponCode: z.string().trim().toUpperCase().max(20).optional(),
 });
 
 export async function createBooking(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
@@ -76,6 +77,20 @@ export async function createBooking(_p: ActionResult | null, form: FormData): Pr
         const already = await tx.booking.count({ where: { quotationId: quote.id, status: { not: "cancelled" } } });
         if (already > 0) userError("This quotation already has a booking.");
         totalInr = quote.totalInr;
+        if (d.couponCode) userError("Coupons can't be combined with a quotation price.");
+      }
+
+      let discountInr = 0;
+      if (d.couponCode && !d.quotationId) {
+        const coupon = await tx.coupon.findUnique({ where: { code: d.couponCode } });
+        if (!coupon) userError("That coupon code doesn't exist.");
+        const res = couponDiscount(totalInr, coupon);
+        if (!res.ok) userError(res.error);
+        // Atomic redemption: the WHERE clause stops two bookings both taking the last use.
+        const used = await tx.$executeRaw`UPDATE "Coupon" SET "usedCount" = "usedCount" + 1 WHERE id = ${coupon.id} AND active = true AND ("usageLimit" IS NULL OR "usedCount" < "usageLimit")`;
+        if (used === 0) userError("This coupon has been fully used.");
+        discountInr = res.discount;
+        totalInr -= discountInr;
       }
 
       return tx.booking.create({
@@ -89,6 +104,8 @@ export async function createBooking(_p: ActionResult | null, form: FormData): Pr
           adults: d.adults,
           children: d.children,
           totalInr,
+          couponCode: discountInr > 0 ? d.couponCode : null,
+          discountInr,
           createdById: actor.id,
         },
       });

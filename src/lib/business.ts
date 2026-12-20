@@ -75,3 +75,28 @@ export function invoiceBreakdown(totalInr: number, taxPercent: number) {
   const subtotal = Math.round(totalInr / (1 + taxPercent / 100));
   return { subtotal, tax: totalInr - subtotal, total: totalInr };
 }
+
+export interface CouponRule {
+  percentOff: number | null;
+  amountOff: number | null;
+  expiresAt: Date | null;
+  usageLimit: number | null;
+  usedCount: number;
+  active: boolean;
+}
+
+/** Discount (whole rupees) a coupon gives on `totalInr`, or an error message if it can't be used. */
+export function couponDiscount(totalInr: number, c: CouponRule, today = new Date()): { ok: true; discount: number } | { ok: false; error: string } {
+  if (!c.active) return { ok: false, error: "This coupon isn't active." };
+  const t = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  if (c.expiresAt && c.expiresAt.getTime() < t) return { ok: false, error: "This coupon has expired." };
+  if (c.usageLimit !== null && c.usedCount >= c.usageLimit) return { ok: false, error: "This coupon has been fully used." };
+  const raw = c.percentOff ? Math.floor((totalInr * c.percentOff) / 100) : (c.amountOff ?? 0);
+  const discount = Math.min(raw, Math.max(0, totalInr - 1)); // never make a booking free
+  return discount > 0 ? { ok: true, discount } : { ok: false, error: "This coupon gives no discount here." };
+}
+
+/** True when [aStart, aEnd] and [bStart, bEnd] (inclusive calendar days) overlap. */
+export function rangesOverlap(aStart: Date, aEnd: Date, bStart: Date, bEnd: Date): boolean {
+  return aStart <= bEnd && bStart <= aEnd;
+}

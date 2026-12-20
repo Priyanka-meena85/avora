@@ -59,6 +59,7 @@ export default async function NewBookingPage({ searchParams }: { searchParams: P
             <label className={labelCls}>Adults<input name="adults" type="number" min={1} defaultValue={2} required className={inputCls} /></label>
             <label className={labelCls}>Children<input name="children" type="number" min={0} defaultValue={0} className={inputCls} /></label>
           </div>
+          <label className={`${labelCls} max-w-xs`}>Coupon code (optional)<input name="couponCode" className={`${inputCls} uppercase`} autoComplete="off" /></label>
           <p className="text-xs text-charcoal/50">A departure takes priority over a custom date. The package must match the departure you pick.</p>
         </ActionForm>
       </Card>

@@ -62,7 +62,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
             <div><dt className="text-charcoal/50">Customer</dt><dd><Link href={`/admin/customers/${booking.customer.id}`} className="font-medium text-forest hover:underline">{booking.customer.name}</Link></dd></div>
             <div><dt className="text-charcoal/50">Travel date</dt><dd>{fmtDate(booking.travelDate)} ({days >= 0 ? `in ${days} days` : `${-days} days ago`})</dd></div>
             <div><dt className="text-charcoal/50">Travellers</dt><dd>{booking.adults} adult(s), {booking.children} child(ren)</dd></div>
-            <div><dt className="text-charcoal/50">Total</dt><dd className="font-semibold">{inr(booking.totalInr)}</dd></div>
+            <div><dt className="text-charcoal/50">Total</dt><dd className="font-semibold">{inr(booking.totalInr)}{booking.discountInr > 0 && <span className="ml-2 text-xs font-normal text-charcoal/50">(coupon {booking.couponCode}: −{inr(booking.discountInr)})</span>}</dd></div>
             {booking.cancelReason && <div className="sm:col-span-2"><dt className="text-charcoal/50">Cancelled</dt><dd>{booking.cancelReason}</dd></div>}
           </dl>
         </Card>

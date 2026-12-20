@@ -7,6 +7,7 @@ const ITEMS = [
   { href: "/account", label: "Overview" },
   { href: "/account/bookings", label: "My bookings" },
   { href: "/account/quotations", label: "Quotations" },
+  { href: "/account/visa", label: "Visa & documents" },
   { href: "/account/saved", label: "Saved packages" },
   { href: "/account/profile", label: "Profile" },
 ];

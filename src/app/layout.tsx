@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SessionProvider from "@/components/auth/SessionProvider";
 import CookieConsent from "@/components/layout/CookieConsent";
+import SiteBanner from "@/components/layout/SiteBanner";
 import { CurrencyProvider } from "@/lib/currency";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main className="flex-1">{children}</main>
             <Footer />
             <CookieConsent />
+            <SiteBanner />
           </CurrencyProvider>
         </SessionProvider>
         <Analytics />

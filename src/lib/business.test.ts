@@ -88,3 +88,30 @@ describe("razorpay signatures", () => {
     expect(verifyWebhookSignature(body + " ", sig, secret)).toBe(false);
   });
 });
+
+import { couponDiscount, rangesOverlap } from "./business";
+
+describe("coupons", () => {
+  const base = { percentOff: 10, amountOff: null, expiresAt: null, usageLimit: null, usedCount: 0, active: true };
+  it("applies percentage and flat discounts", () => {
+    expect(couponDiscount(100000, base)).toEqual({ ok: true, discount: 10000 });
+    expect(couponDiscount(100000, { ...base, percentOff: null, amountOff: 5000 })).toEqual({ ok: true, discount: 5000 });
+  });
+  it("never discounts a booking to zero", () => {
+    expect(couponDiscount(1000, { ...base, percentOff: null, amountOff: 5000 })).toEqual({ ok: true, discount: 999 });
+  });
+  it("rejects inactive, expired and exhausted coupons", () => {
+    expect(couponDiscount(1000, { ...base, active: false }).ok).toBe(false);
+    expect(couponDiscount(1000, { ...base, expiresAt: new Date("2000-01-01") }).ok).toBe(false);
+    expect(couponDiscount(1000, { ...base, usageLimit: 5, usedCount: 5 }).ok).toBe(false);
+    expect(couponDiscount(1000, { ...base, expiresAt: new Date("2999-01-01"), usageLimit: 5, usedCount: 4 }).ok).toBe(true);
+  });
+});
+
+describe("date ranges", () => {
+  const d = (s: string) => new Date(`${s}T00:00:00Z`);
+  it("detects overlapping stays and trips", () => {
+    expect(rangesOverlap(d("2027-01-01"), d("2027-01-05"), d("2027-01-05"), d("2027-01-08"))).toBe(true);
+    expect(rangesOverlap(d("2027-01-01"), d("2027-01-05"), d("2027-01-06"), d("2027-01-08"))).toBe(false);
+  });
+});

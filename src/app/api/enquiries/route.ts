@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { notifyRoles } from "@/lib/notify";
 
 const enquirySchema = z.object({
   source: z.enum(["contact", "custom_trip_planner"]),
@@ -36,7 +37,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    await prisma.enquiry.create({ data: { ...parsed.data, email: parsed.data.email.toLowerCase() } });
+    const enquiry = await prisma.enquiry.create({ data: { ...parsed.data, email: parsed.data.email.toLowerCase() } });
+    await notifyRoles(["sales", "super_admin"], `New enquiry from ${enquiry.name}`, "/admin/leads");
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error("[enquiries] failed:", error);
