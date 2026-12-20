@@ -55,7 +55,7 @@ export default function BookingCard({
               {departures.map((d) => (
                 <option key={d.id} value={d.date}>
                   {dateFmt.format(new Date(`${d.date}T00:00:00Z`))}
-                  {d.seats ? ` · ${d.seats} seats` : ""}
+                  {d.seats ? ` Â· ${d.seats} seats` : ""}
                 </option>
               ))}
             </select>

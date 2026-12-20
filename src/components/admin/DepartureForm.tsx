@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { addDepartures, type ActionResult } from "@/app/admin/departures/actions";
-import { WEEKDAYS } from "@/lib/departures";
+import { WEEKDAYS } from "@/lib/constants";
 
 const input =
   "w-full rounded-sm border border-charcoal/15 bg-white px-3 py-2 text-sm text-charcoal focus:border-forest focus:outline-none";

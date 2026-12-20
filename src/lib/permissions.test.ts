@@ -19,4 +19,14 @@ describe("permissions", () => {
     expect(can("tour_manager", "audit")).toBe(false);
     expect(can("super_admin", "team", "manage")).toBe(true);
   });
+  it("follows the spec matrix for finance and operations", () => {
+    expect(can("sales", "payments", "manage")).toBe(false);
+    expect(can("sales", "payments", "view")).toBe(true);
+    expect(can("accountant", "payments", "manage")).toBe(true);
+    expect(can("accountant", "bookings", "manage")).toBe(false);
+    expect(can("accountant", "trips")).toBe(false);
+    expect(can("tour_manager", "trips", "manage")).toBe(true);
+    expect(can("tour_manager", "expenses")).toBe(false);
+    expect(can("sales", "expenses")).toBe(false);
+  });
 });

@@ -86,11 +86,13 @@ model Enquiry {
   assignedToId String?
   followUpDate DateTime?    @db.Date
   internalNote String?
+  customerId   String?
   createdAt   DateTime      @default(now())
 
   @@index([createdAt])
   @@index([status])
   @@index([assignedToId])
+  @@index([customerId])
 }
 
 model NewsletterSubscriber {
@@ -137,4 +139,292 @@ model AuditLog {
   @@index([createdAt])
   @@index([userId])
   @@index([entityType, entityId])
+}
+
+// ---------------------------------------------------------------------------
+// CRM / sales / finance / operations. All money is whole INR (rupees).
+// ---------------------------------------------------------------------------
+
+enum QuotationStatus {
+  draft
+  sent
+  accepted
+  rejected
+  expired
+}
+
+enum BookingStatus {
+  pending
+  confirmed
+  cancelled
+  completed
+}
+
+enum PaymentMethod {
+  razorpay
+  cash
+  bank_transfer
+  upi
+  card
+}
+
+enum PaymentStatus {
+  pending
+  verified
+  failed
+}
+
+enum RefundStatus {
+  requested
+  approved
+  rejected
+  processed
+}
+
+enum TripStatus {
+  upcoming
+  ongoing
+  completed
+}
+
+enum TaskStatus {
+  open
+  in_progress
+  done
+}
+
+// Atomic sequence generator for human-readable numbers (TRV-2026-0001, ...).
+model Counter {
+  key   String @id
+  value Int    @default(0)
+}
+
+model Customer {
+  id          String    @id @default(cuid())
+  name        String
+  email       String?
+  phone       String?
+  address     String?
+  preferences String?
+  notes       String?
+  createdById String?
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  quotations Quotation[]
+  bookings   Booking[]
+
+  @@index([email])
+  @@index([phone])
+  @@index([deletedAt])
+}
+
+model Quotation {
+  id           String          @id @default(cuid())
+  number       String          @unique
+  customerId   String
+  customer     Customer        @relation(fields: [customerId], references: [id])
+  enquiryId    String?
+  packageSlug  String?
+  title        String
+  items        Json
+  discountInr  Int             @default(0)
+  taxPercent   Int             @default(0)
+  totalInr     Int
+  validUntil   DateTime        @db.Date
+  status       QuotationStatus @default(draft)
+  notes        String?
+  createdById  String
+  deletedAt    DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  bookings Booking[]
+
+  @@index([customerId])
+  @@index([status])
+}
+
+model Booking {
+  id           String        @id @default(cuid())
+  number       String        @unique
+  customerId   String
+  customer     Customer      @relation(fields: [customerId], references: [id])
+  quotationId  String?
+  quotation    Quotation?    @relation(fields: [quotationId], references: [id])
+  packageSlug  String
+  departureId  String?
+  travelDate   DateTime      @db.Date
+  adults       Int
+  children     Int           @default(0)
+  totalInr     Int
+  status       BookingStatus @default(pending)
+  cancelReason String?
+  cancelledAt  DateTime?
+  createdById  String
+  deletedAt    DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  passengers Passenger[]
+  payments   Payment[]
+  refunds    Refund[]
+  invoices   Invoice[]
+  trip       Trip?
+
+  @@index([customerId])
+  @@index([status])
+  @@index([travelDate])
+  @@index([departureId])
+}
+
+model Passenger {
+  id             String  @id @default(cuid())
+  bookingId      String
+  booking        Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  name           String
+  age            Int?
+  passportNumber String?
+  createdAt      DateTime @default(now())
+
+  @@index([bookingId])
+}
+
+// Payments are insert-only: the only permitted update is a gateway payment moving
+// pending -> verified/failed. Corrections are made with refunds, never edits.
+model Payment {
+  id                String        @id @default(cuid())
+  bookingId         String
+  booking           Booking       @relation(fields: [bookingId], references: [id])
+  amountInr         Int
+  method            PaymentMethod
+  status            PaymentStatus @default(verified)
+  reference         String?
+  razorpayOrderId   String?       @unique
+  razorpayPaymentId String?       @unique
+  idempotencyKey    String        @unique
+  createdById       String?
+  createdAt         DateTime      @default(now())
+
+  refunds Refund[]
+
+  @@index([bookingId])
+  @@index([status])
+}
+
+model Refund {
+  id          String       @id @default(cuid())
+  paymentId   String
+  payment     Payment      @relation(fields: [paymentId], references: [id])
+  bookingId   String
+  booking     Booking      @relation(fields: [bookingId], references: [id])
+  amountInr   Int
+  reason      String
+  status      RefundStatus @default(requested)
+  requestedBy String
+  decidedBy   String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([paymentId])
+  @@index([bookingId])
+  @@index([status])
+}
+
+model Invoice {
+  id         String   @id @default(cuid())
+  number     String   @unique
+  bookingId  String
+  booking    Booking  @relation(fields: [bookingId], references: [id])
+  items      Json
+  subtotal   Int
+  taxPercent Int
+  tax        Int
+  total      Int
+  issuedAt   DateTime @default(now())
+  createdBy  String
+
+  @@index([bookingId])
+}
+
+model Vendor {
+  id          String    @id @default(cuid())
+  name        String
+  category    String
+  contactName String?
+  phone       String?
+  email       String?
+  notes       String?
+  active      Boolean   @default(true)
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  payments VendorPayment[]
+  expenses Expense[]
+}
+
+model VendorPayment {
+  id          String   @id @default(cuid())
+  vendorId    String
+  vendor      Vendor   @relation(fields: [vendorId], references: [id])
+  bookingId   String?
+  amountInr   Int
+  paidOn      DateTime @db.Date
+  reference   String?
+  createdById String
+  createdAt   DateTime @default(now())
+
+  @@index([vendorId])
+}
+
+model Expense {
+  id          String    @id @default(cuid())
+  category    String
+  amountInr   Int
+  date        DateTime  @db.Date
+  description String?
+  vendorId    String?
+  vendor      Vendor?   @relation(fields: [vendorId], references: [id])
+  bookingId   String?
+  createdById String
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([date])
+  @@index([category])
+}
+
+// One trip per booking; the day-by-day itinerary is stored as JSON
+// [{ title, details, hotel, transport }].
+model Trip {
+  id            String     @id @default(cuid())
+  bookingId     String     @unique
+  booking       Booking    @relation(fields: [bookingId], references: [id])
+  coordinatorId String?
+  startDate     DateTime   @db.Date
+  endDate       DateTime   @db.Date
+  status        TripStatus @default(upcoming)
+  days          Json
+  notes         String?
+  feedbackSentAt DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([status])
+  @@index([startDate])
+  @@index([coordinatorId])
+}
+
+model Task {
+  id           String     @id @default(cuid())
+  title        String
+  description  String?
+  assignedToId String
+  createdById  String
+  dueDate      DateTime?  @db.Date
+  status       TaskStatus @default(open)
+  createdAt    DateTime   @default(now())
+
+  @@index([assignedToId, status])
 }

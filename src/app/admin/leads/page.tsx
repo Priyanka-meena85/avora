@@ -4,6 +4,9 @@ import { requireStaffPage } from "@/lib/admin-guard";
 import { can } from "@/lib/permissions";
 import { toIsoDate } from "@/lib/departures";
 import { updateLead } from "./actions";
+import Link from "next/link";
+import ActionForm from "@/components/admin/ActionForm";
+import { convertLead } from "../customers/actions";
 
 export const metadata: Metadata = { title: "Leads" };
 
@@ -103,6 +106,19 @@ export default async function LeadsPage({
               {e.packageSlug && <div>Package: {e.packageSlug}</div>}
             </dl>
             {e.message && <p className="mt-3 text-sm text-charcoal/70">{e.message}</p>}
+            {e.customerId ? (
+              <p className="mt-3 text-sm">
+                <Link href={`/admin/customers/${e.customerId}`} className="font-medium text-forest hover:underline">
+                  View customer →
+                </Link>
+              </p>
+            ) : (
+              can(staff.role, "customers", "manage") && (
+                <ActionForm action={convertLead} submitLabel="Convert to customer" className="mt-3" buttonClassName="rounded-sm border border-forest px-3 py-1.5 text-xs font-semibold text-forest hover:bg-forest hover:text-white">
+                  <input type="hidden" name="enquiryId" value={e.id} />
+                </ActionForm>
+              )
+            )}
 
             {canManage ? (
               <form action={updateLead} className="mt-4 grid gap-3 border-t border-charcoal/10 pt-4 text-sm sm:grid-cols-4">

@@ -37,7 +37,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           if (!valid) return null;
 
           // Bootstrap: emails in ADMIN_EMAILS become super admins, but only once the
-          // address is verified — otherwise anyone could pre-register an admin's email.
+          // address is verified â€” otherwise anyone could pre-register an admin's email.
           // All other roles are managed in /admin/team and are never overwritten here.
           const adminEmails = (process.env.ADMIN_EMAILS ?? "")
             .split(",")
