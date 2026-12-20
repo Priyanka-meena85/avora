@@ -1,8 +1,17 @@
-import Image from "next/image";
 import { Compass } from "lucide-react";
 import { ReactNode } from "react";
 import Reveal from "@/components/motion/Reveal";
 import { images } from "@/lib/demo-data";
+import AuthSlideshow from "@/components/auth/AuthSlideshow";
+
+const SLIDES = [
+  { src: images.santorini, alt: "Whitewashed cliffs above the Aegean Sea", caption: "Santorini, Greece" },
+  { src: images.switzerland, alt: "Alpine peaks above a glacial lake", caption: "Switzerland" },
+  { src: images.bali, alt: "Rice terraces in Bali", caption: "Bali, Indonesia" },
+  { src: images.maldives, alt: "Overwater villas on a turquoise lagoon", caption: "The Maldives" },
+  { src: images.kyoto, alt: "A temple street in Kyoto", caption: "Kyoto, Japan" },
+  { src: images.rajasthan, alt: "A palace in Rajasthan", caption: "Rajasthan, India" },
+];
 
 const STATS = [
   { value: "15,000+", label: "Travellers served" },
@@ -24,15 +33,7 @@ export default function AuthCard({
   return (
     <section className="grid min-h-[calc(100vh-5rem)] lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-forest lg:block">
-        <Image
-          src={images.santorini}
-          alt="Whitewashed cliffs above the Aegean Sea"
-          fill
-          sizes="50vw"
-          priority
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/70 to-forest/20" />
+        <AuthSlideshow slides={SLIDES} />
         <Compass
           strokeWidth={0.4}
           className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 text-white/[0.08]"

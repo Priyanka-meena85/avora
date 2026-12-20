@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, LogOut, User } from "lucide-react";
+import { CalendarDays, ChevronDown, LogOut, User } from "lucide-react";
 
 export default function AccountMenu({ transparent }: { transparent: boolean }) {
   const { data: session, status } = useSession();
@@ -56,6 +56,16 @@ export default function AccountMenu({ transparent }: { transparent: boolean }) {
             <p className="truncate border-b border-charcoal/10 px-4 pb-2 text-xs text-charcoal/50">
               {session.user.email}
             </p>
+            {session.user.isAdmin && (
+              <Link
+                href="/admin"
+                onClick={() => setOpen(false)}
+                className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-charcoal hover:bg-ivory hover:text-forest"
+              >
+                <CalendarDays size={14} />
+                Admin panel
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: "/" })}

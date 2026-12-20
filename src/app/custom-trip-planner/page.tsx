@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Tell us your vision and let our travel designers build a journey around it.",
 };
 
-type SearchParams = Promise<{ package?: string; adults?: string; children?: string }>;
+type SearchParams = Promise<{ package?: string; adults?: string; children?: string; date?: string }>;
 
 const STEPS = [
   {
@@ -91,6 +91,7 @@ async function PrefilledForm({ searchParams }: { searchParams: SearchParams }) {
           params.adults || params.children
             ? `${params.adults ?? "2"} Adults${params.children && params.children !== "0" ? `, ${params.children} Children` : ""}`
             : undefined,
+        travelDates: params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : undefined,
         message: pkg ? `Enquiry regarding: ${pkg.title}` : undefined,
       }}
     />

@@ -6,6 +6,10 @@ import Container from "@/components/ui/Container";
 import BookingCard from "@/components/packages/BookingCard";
 import Reveal, { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { packages, getPackageBySlug } from "@/lib/demo-data";
+import { getUpcomingDepartures } from "@/lib/departures";
+
+// Departure dates are managed in /admin; re-check periodically as a safety net.
+export const revalidate = 300;
 
 const standardInclusions = [
   "Accommodation as per itinerary",
@@ -48,6 +52,7 @@ export default async function PackageDetailPage({
   const { slug } = await params;
   const pkg = getPackageBySlug(slug);
   if (!pkg) notFound();
+  const departures = await getUpcomingDepartures(pkg.slug);
 
   return (
     <>
@@ -180,7 +185,7 @@ export default async function PackageDetailPage({
 
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Reveal variants={{ hidden: { opacity: 0, x: 20 }, show: { opacity: 1, x: 0, transition: { duration: 0.6 } } }}>
-                <BookingCard pkg={pkg} />
+                <BookingCard pkg={pkg} departures={departures} />
               </Reveal>
             </div>
           </div>

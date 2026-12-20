@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { isStaff } from "@/lib/permissions";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -35,16 +36,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           const valid = await bcrypt.compare(password, user.passwordHash);
           if (!valid) return null;
 
-          // Admin status is derived from ADMIN_EMAILS rather than toggled through
-          // a UI â€” reconcile the DB flag with it on every successful login so it
-          // stays in sync whenever that env var changes.
+          // Bootstrap: emails in ADMIN_EMAILS become super admins, but only once the
+          // address is verified — otherwise anyone could pre-register an admin's email.
+          // All other roles are managed in /admin/team and are never overwritten here.
           const adminEmails = (process.env.ADMIN_EMAILS ?? "")
             .split(",")
             .map((e) => e.trim().toLowerCase())
             .filter(Boolean);
-          const isAdmin = adminEmails.includes(user.email.toLowerCase());
-          if (isAdmin !== user.isAdmin) {
-            await prisma.user.update({ where: { id: user.id }, data: { isAdmin } });
+          let role = user.role;
+          if (user.emailVerified && adminEmails.includes(user.email.toLowerCase()) && role !== "super_admin") {
+            role = "super_admin";
+          }
+          const isAdmin = Boolean(user.emailVerified) && isStaff(role);
+          if (isAdmin !== user.isAdmin || role !== user.role) {
+            await prisma.user.update({ where: { id: user.id }, data: { isAdmin, role } });
           }
 
           return { id: user.id, name: user.name, email: user.email, isAdmin };

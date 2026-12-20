@@ -5,15 +5,33 @@ import Link from "next/link";
 import { TourPackage } from "@/types";
 import AnimatedNumber from "@/components/motion/AnimatedNumber";
 import { useCurrency } from "@/lib/currency";
+import type { DepartureOption } from "@/lib/departures";
 
-export default function BookingCard({ pkg }: { pkg: TourPackage }) {
+const dateFmt = new Intl.DateTimeFormat("en-IN", {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export default function BookingCard({
+  pkg,
+  departures = [],
+}: {
+  pkg: TourPackage;
+  departures?: DepartureOption[];
+}) {
+  const [date, setDate] = useState("");
+  const departure = departures.find((d) => d.date === date);
+  const unitPrice = departure?.priceInr ?? pkg.priceFromInr;
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const { convert, format, formatConverted } = useCurrency();
 
-  const total = pkg.priceFromInr * adults + Math.round(pkg.priceFromInr * 0.5) * children;
+  const total = unitPrice * adults + Math.round(unitPrice * 0.5) * children;
 
-  const enquiryHref = `/custom-trip-planner?package=${pkg.slug}&adults=${adults}&children=${children}`;
+  const enquiryHref = `/custom-trip-planner?package=${pkg.slug}&adults=${adults}&children=${children}${date ? `&date=${date}` : ""}`;
 
   return (
     <div className="rounded-sm border border-charcoal/10 bg-white p-6 shadow-lg">
@@ -22,15 +40,33 @@ export default function BookingCard({ pkg }: { pkg: TourPackage }) {
         <span className="text-xs uppercase tracking-wide text-charcoal/50">Per Adult</span>
       </div>
       <div className="font-display mt-1 text-3xl font-semibold text-forest">
-        {format(pkg.priceFromInr)}
+        {format(unitPrice)}
       </div>
 
       <div className="mt-6 flex flex-col gap-4">
         <Field label="Departure Date">
-          <input
-            type="date"
-            className="w-full bg-transparent text-sm text-charcoal focus:outline-none"
-          />
+          {departures.length > 0 ? (
+            <select
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="w-full bg-transparent text-sm text-charcoal focus:outline-none"
+            >
+              <option value="">Select a departure</option>
+              {departures.map((d) => (
+                <option key={d.id} value={d.date}>
+                  {dateFmt.format(new Date(`${d.date}T00:00:00Z`))}
+                  {d.seats ? ` · ${d.seats} seats` : ""}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="w-full bg-transparent text-sm text-charcoal focus:outline-none"
+            />
+          )}
         </Field>
 
         <Field label="Adults">

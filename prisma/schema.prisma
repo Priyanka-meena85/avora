@@ -12,6 +12,22 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  customer
+  super_admin
+  sales
+  accountant
+  tour_manager
+}
+
+enum LeadStatus {
+  new
+  contacted
+  quoted
+  won
+  lost
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String
@@ -19,6 +35,7 @@ model User {
   passwordHash  String
   emailVerified DateTime?
   isAdmin       Boolean   @default(false)
+  role          Role      @default(customer)
   createdAt     DateTime  @default(now())
 
   emailVerificationTokens EmailVerificationToken[]
@@ -65,9 +82,15 @@ model Enquiry {
   budget      String?
   message     String?
   packageSlug String?
+  status       LeadStatus   @default(new)
+  assignedToId String?
+  followUpDate DateTime?    @db.Date
+  internalNote String?
   createdAt   DateTime      @default(now())
 
   @@index([createdAt])
+  @@index([status])
+  @@index([assignedToId])
 }
 
 model NewsletterSubscriber {
@@ -84,4 +107,34 @@ model RateLimitHit {
   createdAt DateTime @default(now())
 
   @@index([key, createdAt])
+}
+
+// A specific bookable departure date for a package, managed from /admin/departures.
+// `date` is a calendar day (no time). `seats` / `priceInr` are optional overrides.
+model Departure {
+  id          String   @id @default(cuid())
+  packageSlug String
+  date        DateTime @db.Date
+  seats       Int?
+  priceInr    Int?
+  createdAt   DateTime @default(now())
+
+  @@unique([packageSlug, date])
+  @@index([packageSlug, date])
+}
+
+// Append-only record of sensitive staff actions (role changes, lead edits, date changes).
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  userEmail  String
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId])
+  @@index([entityType, entityId])
 }

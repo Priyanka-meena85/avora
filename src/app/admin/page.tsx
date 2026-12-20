@@ -1,122 +1,64 @@
-import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import Container from "@/components/ui/Container";
+import { requireStaffPage } from "@/lib/admin-guard";
 
-export const metadata: Metadata = { title: "Admin" };
+export default async function AdminDashboard() {
+  const staff = await requireStaffPage("dashboard", "view");
 
-function formatDate(date: Date) {
-  return new Intl.DateTimeFormat("en-IN", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(date);
-}
+  const startOfMonth = new Date();
+  startOfMonth.setUTCDate(1);
+  startOfMonth.setUTCHours(0, 0, 0, 0);
+  const today = new Date();
+  today.setUTCHours(0, 0, 0, 0);
 
-export default async function AdminPage() {
-  const session = await auth();
-  if (!session?.user) redirect("/login");
-  if (!session.user.isAdmin) redirect("/");
-
-  const [enquiries, subscribers] = await Promise.all([
-    prisma.enquiry.findMany({ orderBy: { createdAt: "desc" }, take: 100 }),
-    prisma.newsletterSubscriber.findMany({ orderBy: { createdAt: "desc" }, take: 100 }),
+  const [total, newLeads, monthLeads, won, overdue, upcoming, subscribers, byStatus] = await Promise.all([
+    prisma.enquiry.count(),
+    prisma.enquiry.count({ where: { status: "new" } }),
+    prisma.enquiry.count({ where: { createdAt: { gte: startOfMonth } } }),
+    prisma.enquiry.count({ where: { status: "won" } }),
+    prisma.enquiry.count({
+      where: { followUpDate: { lt: today }, status: { in: ["new", "contacted", "quoted"] } },
+    }),
+    prisma.departure.count({ where: { date: { gte: today } } }),
+    prisma.newsletterSubscriber.count(),
+    prisma.enquiry.groupBy({ by: ["status"], _count: { _all: true } }),
   ]);
 
+  const conversion = total ? Math.round((won / total) * 100) : 0;
+  const cards = [
+    { label: "Total leads", value: total },
+    { label: "New (uncontacted)", value: newLeads },
+    { label: "Leads this month", value: monthLeads },
+    { label: "Follow-ups overdue", value: overdue },
+    { label: "Conversion rate", value: `${conversion}%` },
+    { label: "Upcoming departures", value: upcoming },
+    { label: "Newsletter subscribers", value: subscribers },
+  ];
+
   return (
-    <div className="bg-ivory pt-32 pb-20">
-      <Container className="flex flex-col gap-12">
-        <div>
-          <span className="text-[12px] font-semibold uppercase tracking-[0.25em] text-gold">
-            Admin
-          </span>
-          <h1 className="font-display text-3xl font-medium text-forest md:text-4xl">
-            Leads &amp; Subscribers
-          </h1>
-          <p className="mt-2 text-sm text-charcoal/60">
-            Signed in as {session.user.email}. {enquiries.length} enquiries,{" "}
-            {subscribers.length} newsletter subscribers shown (most recent 100 each).
-          </p>
-        </div>
-
-        <section className="flex flex-col gap-4">
-          <h2 className="font-display text-xl font-semibold text-forest">Enquiries</h2>
-          <div className="overflow-x-auto rounded-sm border border-charcoal/10 bg-white">
-            <table className="w-full min-w-[800px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/50">
-                  <th className="px-4 py-3">Received</th>
-                  <th className="px-4 py-3">Source</th>
-                  <th className="px-4 py-3">Name</th>
-                  <th className="px-4 py-3">Email</th>
-                  <th className="px-4 py-3">Phone</th>
-                  <th className="px-4 py-3">Destination</th>
-                  <th className="px-4 py-3">Message</th>
-                </tr>
-              </thead>
-              <tbody>
-                {enquiries.length === 0 ? (
-                  <tr>
-                    <td colSpan={7} className="px-4 py-6 text-center text-charcoal/50">
-                      No enquiries yet.
-                    </td>
-                  </tr>
-                ) : (
-                  enquiries.map((e) => (
-                    <tr key={e.id} className="border-b border-charcoal/5 align-top">
-                      <td className="whitespace-nowrap px-4 py-3 text-charcoal/60">
-                        {formatDate(e.createdAt)}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3">
-                        {e.source === "contact" ? "Contact" : "Trip Planner"}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3">{e.name}</td>
-                      <td className="whitespace-nowrap px-4 py-3">{e.email}</td>
-                      <td className="whitespace-nowrap px-4 py-3">{e.phone ?? "—"}</td>
-                      <td className="whitespace-nowrap px-4 py-3">{e.destination ?? "—"}</td>
-                      <td className="max-w-xs px-4 py-3 text-charcoal/70">{e.message ?? "—"}</td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+    <div className="flex flex-col gap-8">
+      <div>
+        <h1 className="font-display text-3xl font-medium text-forest md:text-4xl">Dashboard</h1>
+        <p className="mt-2 text-sm text-charcoal/60">Welcome back, {staff.name.split(" ")[0]}.</p>
+      </div>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+        {cards.map((c) => (
+          <div key={c.label} className="rounded-sm border border-charcoal/10 bg-white p-5">
+            <div className="text-xs uppercase tracking-wide text-charcoal/50">{c.label}</div>
+            <div className="mt-2 font-display text-3xl font-semibold text-forest">{c.value}</div>
           </div>
-        </section>
-
-        <section className="flex flex-col gap-4">
-          <h2 className="font-display text-xl font-semibold text-forest">
-            Newsletter Subscribers
-          </h2>
-          <div className="overflow-x-auto rounded-sm border border-charcoal/10 bg-white">
-            <table className="w-full min-w-[400px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-charcoal/10 text-xs uppercase tracking-wide text-charcoal/50">
-                  <th className="px-4 py-3">Subscribed</th>
-                  <th className="px-4 py-3">Email</th>
-                </tr>
-              </thead>
-              <tbody>
-                {subscribers.length === 0 ? (
-                  <tr>
-                    <td colSpan={2} className="px-4 py-6 text-center text-charcoal/50">
-                      No subscribers yet.
-                    </td>
-                  </tr>
-                ) : (
-                  subscribers.map((s) => (
-                    <tr key={s.id} className="border-b border-charcoal/5">
-                      <td className="whitespace-nowrap px-4 py-3 text-charcoal/60">
-                        {formatDate(s.createdAt)}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3">{s.email}</td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </Container>
+        ))}
+      </div>
+      <section className="rounded-sm border border-charcoal/10 bg-white p-5">
+        <h2 className="mb-3 font-display text-lg font-semibold text-forest">Lead pipeline</h2>
+        <ul className="flex flex-wrap gap-3 text-sm">
+          {(["new", "contacted", "quoted", "won", "lost"] as const).map((s) => (
+            <li key={s} className="rounded-sm bg-ivory px-4 py-2">
+              <span className="capitalize">{s}</span>:{" "}
+              <strong>{byStatus.find((b) => b.status === s)?._count._all ?? 0}</strong>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
