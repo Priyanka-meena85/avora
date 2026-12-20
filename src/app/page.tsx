@@ -10,9 +10,12 @@ import Testimonials from "@/components/sections/Testimonials";
 import FaqTeaser from "@/components/sections/FaqTeaser";
 import TravelJournal from "@/components/sections/TravelJournal";
 import BookCta from "@/components/sections/BookCta";
-import { packages } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 
-export default function Home() {
+export const revalidate = 300;
+
+export default async function Home() {
+  const { packages } = await getCatalog();
   const featured = packages.filter((p) => p.featured).slice(0, 4);
   const domestic = packages.filter((p) => p.category === "domestic").slice(0, 4);
   const international = packages.filter((p) => p.category === "international").slice(0, 4);

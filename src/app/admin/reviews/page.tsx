@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireStaffPage } from "@/lib/admin-guard";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { Card, Empty, PageHeader, fmtDate } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "Reviews" };
 
 export default async function ReviewsPage() {
+  const { getPackageBySlug } = await getCatalog();
   await requireStaffPage("customers", "view");
   const [reviews, agg] = await Promise.all([
     prisma.review.findMany({ orderBy: { createdAt: "desc" }, take: 100, include: { booking: { select: { id: true, number: true, packageSlug: true } }, customer: { select: { name: true } } } }),

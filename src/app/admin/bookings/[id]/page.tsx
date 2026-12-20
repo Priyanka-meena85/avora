@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { requireStaffPage } from "@/lib/admin-guard";
 import { can } from "@/lib/permissions";
 import { advanceRequired, daysUntil, maxRefundable, refundPercentByPolicy } from "@/lib/business";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { bookingPaymentSummary } from "@/lib/payments";
 import ActionForm from "@/components/admin/ActionForm";
 import PaymentForm from "@/components/admin/PaymentForm";
@@ -16,6 +16,7 @@ import { decideRefund, generateInvoice, requestRefund } from "../../payments/act
 export const metadata: Metadata = { title: "Booking" };
 
 export default async function BookingPage({ params }: { params: Promise<{ id: string }> }) {
+  const { getPackageBySlug } = await getCatalog();
   const staff = await requireStaffPage("bookings", "view");
   const canBook = can(staff.role, "bookings", "manage");
   const canPay = can(staff.role, "payments", "manage");

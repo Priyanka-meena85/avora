@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 import { requireStaffPage } from "@/lib/admin-guard";
 import { can } from "@/lib/permissions";
 import { toIsoDate } from "@/lib/departures";
 import { updateLead } from "./actions";
 import Link from "next/link";
 import ActionForm from "@/components/admin/ActionForm";
+import { Pagination, parsePage } from "@/components/admin/ui";
 import { convertLead } from "../customers/actions";
 
 export const metadata: Metadata = { title: "Leads" };
@@ -17,17 +19,17 @@ const fmt = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "
 export default async function LeadsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; q?: string }>;
+  searchParams: Promise<{ status?: string; q?: string; page?: string }>;
 }) {
   const staff = await requireStaffPage("leads", "view");
   const canManage = can(staff.role, "leads", "manage");
-  const { status, q } = await searchParams;
+  const { status, q, page: pageParam } = await searchParams;
+  const page = parsePage(pageParam);
+  const PAGE_SIZE = 25;
   const statusFilter = STATUSES.find((s) => s === status);
   const query = q?.trim().slice(0, 100);
 
-  const [enquiries, assignees, subscribers] = await Promise.all([
-    prisma.enquiry.findMany({
-      where: {
+  const where: Prisma.EnquiryWhereInput = {
         ...(statusFilter ? { status: statusFilter } : {}),
         ...(query
           ? {
@@ -38,10 +40,16 @@ export default async function LeadsPage({
               ],
             }
           : {}),
-      },
+        };
+
+  const [enquiries, totalEnquiries, assignees, subscribers] = await Promise.all([
+    prisma.enquiry.findMany({
+      where,
       orderBy: { createdAt: "desc" },
-      take: 100,
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
     }),
+    prisma.enquiry.count({ where }),
     prisma.user.findMany({
       where: { isAdmin: true, role: { in: ["super_admin", "sales"] } },
       select: { id: true, name: true },
@@ -54,7 +62,7 @@ export default async function LeadsPage({
       <div>
         <h1 className="font-display text-3xl font-medium text-forest md:text-4xl">Leads</h1>
         <p className="mt-2 text-sm text-charcoal/60">
-          Website enquiries. Most recent 100 shown.
+          Website enquiries, newest first.
         </p>
       </div>
 
@@ -164,6 +172,7 @@ export default async function LeadsPage({
           </article>
         ))}
       </div>
+      <Pagination page={page} pageSize={PAGE_SIZE} total={totalEnquiries} params={{ status: statusFilter, q: query }} />
 
       <section className="flex flex-col gap-3">
         <h2 className="font-display text-xl font-semibold text-forest">

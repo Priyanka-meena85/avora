@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPortal } from "@/lib/customer-portal";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { prisma } from "@/lib/prisma";
 import { Card, Empty, inr } from "@/components/admin/ui";
 import SaveButton from "@/components/account/SaveButton";
@@ -9,6 +9,7 @@ import SaveButton from "@/components/account/SaveButton";
 export const metadata: Metadata = { title: "Saved packages" };
 
 export default async function SavedPage() {
+  const { getPackageBySlug } = await getCatalog();
   const portal = await getPortal();
   if (portal.status !== "ok") return null;
   const rows = await prisma.savedPackage.findMany({ where: { customerId: portal.customer.id }, orderBy: { createdAt: "desc" } });

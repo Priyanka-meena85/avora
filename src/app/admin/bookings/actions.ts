@@ -5,10 +5,9 @@ import { z } from "zod";
 import { requireStaffAction } from "@/lib/admin-guard";
 import { audit } from "@/lib/audit";
 import { fail, guarded, ok, userError, type ActionResult } from "@/lib/action-result";
-import { advanceRequired, bookingPrice, canTransition, couponDiscount, paymentSummary, type BookingStatusName } from "@/lib/business";
-import { getPackageBySlug } from "@/lib/demo-data";
-import { isIsoDate, toDbDate } from "@/lib/departures";
-import { nextNumber } from "@/lib/numbering";
+import { advanceRequired, canTransition, paymentSummary, type BookingStatusName } from "@/lib/business";
+import { getCatalog } from "@/lib/catalog";
+import { createBookingRecord, onBookingConfirmed } from "@/lib/booking-create";
 import { prisma } from "@/lib/prisma";
 
 const todayUtc = () => {
@@ -26,9 +25,11 @@ const createSchema = z.object({
   adults: z.coerce.number().int().min(1, "At least one adult.").max(50),
   children: z.coerce.number().int().min(0).max(50),
   couponCode: z.string().trim().toUpperCase().max(20).optional(),
+  referralCode: z.string().trim().toUpperCase().max(20).optional(),
 });
 
 export async function createBooking(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  const { getPackageBySlug } = await getCatalog();
   return guarded("bookings.create", async () => {
     const actor = await requireStaffAction("bookings", "manage");
     const parsed = createSchema.safeParse(Object.fromEntries(form));
@@ -36,79 +37,10 @@ export async function createBooking(_p: ActionResult | null, form: FormData): Pr
     const d = parsed.data;
     const pkg = getPackageBySlug(d.packageSlug);
     if (!pkg) return fail("Unknown package.");
-    const pax = d.adults + d.children;
-
     const booking = await prisma.$transaction(async (tx) => {
       const customer = await tx.customer.findFirst({ where: { id: d.customerId, deletedAt: null } });
       if (!customer) userError("Customer not found.");
-
-      let unit = pkg.priceFromInr;
-      let travelDate: Date;
-      let departureId: string | null = null;
-
-      if (d.departureId) {
-        // Lock the departure row so concurrent bookings can't oversell seats.
-        await tx.$queryRaw`SELECT id FROM "Departure" WHERE id = ${d.departureId} FOR UPDATE`;
-        const dep = await tx.departure.findUnique({ where: { id: d.departureId } });
-        if (!dep || dep.packageSlug !== pkg.slug) userError("That departure doesn't belong to this package.");
-        if (dep.date < todayUtc()) userError("That departure date has passed.");
-        if (dep.seats !== null) {
-          const taken = await tx.booking.aggregate({
-            _sum: { adults: true, children: true },
-            where: { departureId: dep.id, deletedAt: null, status: { in: ["pending", "confirmed"] } },
-          });
-          const used = (taken._sum.adults ?? 0) + (taken._sum.children ?? 0);
-          if (used + pax > dep.seats) userError(`Only ${Math.max(0, dep.seats - used)} seat(s) left on that departure.`);
-        }
-        unit = dep.priceInr ?? unit;
-        travelDate = dep.date;
-        departureId = dep.id;
-      } else {
-        if (!d.travelDate || !isIsoDate(d.travelDate)) userError("Choose a departure or a travel date.");
-        travelDate = toDbDate(d.travelDate);
-        if (travelDate < todayUtc()) userError("Travel date can't be in the past.");
-      }
-
-      let totalInr = bookingPrice(unit, d.adults, d.children);
-      if (d.quotationId) {
-        const quote = await tx.quotation.findFirst({ where: { id: d.quotationId, deletedAt: null, customerId: customer.id } });
-        if (!quote) userError("Quotation not found for this customer.");
-        if (quote.status !== "accepted") userError("Only accepted quotations can be converted.");
-        const already = await tx.booking.count({ where: { quotationId: quote.id, status: { not: "cancelled" } } });
-        if (already > 0) userError("This quotation already has a booking.");
-        totalInr = quote.totalInr;
-        if (d.couponCode) userError("Coupons can't be combined with a quotation price.");
-      }
-
-      let discountInr = 0;
-      if (d.couponCode && !d.quotationId) {
-        const coupon = await tx.coupon.findUnique({ where: { code: d.couponCode } });
-        if (!coupon) userError("That coupon code doesn't exist.");
-        const res = couponDiscount(totalInr, coupon);
-        if (!res.ok) userError(res.error);
-        // Atomic redemption: the WHERE clause stops two bookings both taking the last use.
-        const used = await tx.$executeRaw`UPDATE "Coupon" SET "usedCount" = "usedCount" + 1 WHERE id = ${coupon.id} AND active = true AND ("usageLimit" IS NULL OR "usedCount" < "usageLimit")`;
-        if (used === 0) userError("This coupon has been fully used.");
-        discountInr = res.discount;
-        totalInr -= discountInr;
-      }
-
-      return tx.booking.create({
-        data: {
-          number: await nextNumber("TRV", tx),
-          customerId: customer.id,
-          quotationId: d.quotationId || null,
-          packageSlug: pkg.slug,
-          departureId,
-          travelDate,
-          adults: d.adults,
-          children: d.children,
-          totalInr,
-          couponCode: discountInr > 0 ? d.couponCode : null,
-          discountInr,
-          createdById: actor.id,
-        },
-      });
+      return createBookingRecord(tx, { ...d, packageSlug: pkg.slug, basePriceInr: pkg.priceFromInr }, customer.id, actor.id);
     });
 
     await audit(actor, "booking.create", "Booking", booking.id, { number: booking.number, total: booking.totalInr });
@@ -186,6 +118,7 @@ export async function setBookingStatus(_p: ActionResult | null, form: FormData):
       data: { status: to, ...(to === "cancelled" ? { cancelReason: reason, cancelledAt: new Date() } : {}) },
     });
     await audit(actor, `booking.${to}`, "Booking", id, { number: b.number, reason: reason ?? null });
+    if (to === "confirmed") await onBookingConfirmed(prisma, id).catch((e) => console.error("[referral] reward failed:", e));
     revalidatePath(`/admin/bookings/${id}`);
     revalidatePath("/admin/bookings");
     return ok(`Booking ${to}.`);

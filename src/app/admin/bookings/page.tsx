@@ -3,7 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireStaffPage } from "@/lib/admin-guard";
 import { can } from "@/lib/permissions";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { Badge, Card, ExportLink, Empty, PageHeader, Pagination, btnCls, btnGhostCls, fmtDate, inr, inputCls, parsePage } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "Bookings" };
@@ -11,6 +11,7 @@ const PAGE_SIZE = 20;
 const STATUSES = ["pending", "confirmed", "cancelled", "completed"] as const;
 
 export default async function BookingsPage({ searchParams }: { searchParams: Promise<{ q?: string; status?: string; page?: string }> }) {
+  const { getPackageBySlug } = await getCatalog();
   const staff = await requireStaffPage("bookings", "view");
   const sp = await searchParams;
   const q = sp.q?.trim().slice(0, 100);

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { requireStaffAction } from "@/lib/admin-guard";
 import { audit } from "@/lib/audit";
 import { fail, guarded, ok, type ActionResult } from "@/lib/action-result";
+import { computeSalary } from "@/lib/business";
 import { isIsoDate, toDbDate } from "@/lib/departures";
 import { prisma } from "@/lib/prisma";
 
@@ -63,5 +64,35 @@ export async function toggleEmployee(_p: ActionResult | null, form: FormData): P
     await audit(actor, e.active ? "employee.deactivate" : "employee.activate", "Employee", id);
     revalidatePath("/admin/employees");
     return ok(e.active ? "Marked inactive." : "Marked active.");
+  });
+}
+
+const monthSchema = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Choose a month.");
+
+/** Generate salary slips for all active employees for a finished month. Existing slips are never overwritten. */
+export async function generatePayroll(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  return guarded("employees.payroll", async () => {
+    const actor = await requireStaffAction("employees", "manage");
+    const parsed = monthSchema.safeParse(String(form.get("month") ?? ""));
+    if (!parsed.success) return fail("Choose a month.");
+    const month = parsed.data;
+    const thisMonth = new Date().toISOString().slice(0, 7);
+    if (month >= thisMonth) return fail("Payroll can only be generated for a month that has finished.");
+    const start = new Date(`${month}-01T00:00:00Z`);
+    const [y, m] = month.split("-").map(Number);
+    const end = new Date(Date.UTC(y, m, 1));
+
+    const employees = await prisma.employee.findMany({ where: { active: true, joiningDate: { lt: end } } });
+    let created = 0;
+    for (const e of employees) {
+      if (await prisma.salarySlip.findUnique({ where: { employeeId_month: { employeeId: e.id, month } } })) continue;
+      const absent = await prisma.attendance.count({ where: { employeeId: e.id, date: { gte: start, lt: end }, status: "absent" } });
+      const pay = computeSalary(e.salaryInr, month, absent);
+      await prisma.salarySlip.create({ data: { employeeId: e.id, month, grossInr: e.salaryInr, absentDays: pay.absentDays, workingDays: pay.workingDays, deductionInr: pay.deductionInr, netInr: pay.netInr } });
+      created++;
+    }
+    await audit(actor, "payroll.generate", "SalarySlip", null, { month, created });
+    revalidatePath("/admin/employees");
+    return ok(created ? `Generated ${created} salary slip(s) for ${month}.` : `Nothing to generate: all slips for ${month} already exist.`);
   });
 }

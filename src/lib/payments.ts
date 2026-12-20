@@ -1,3 +1,4 @@
+import { onBookingConfirmed } from "@/lib/booking-create";
 import { prisma } from "@/lib/prisma";
 import { advanceRequired, paymentSummary } from "@/lib/business";
 import { audit } from "@/lib/audit";
@@ -60,7 +61,10 @@ export async function afterPaymentVerified(paymentId: string): Promise<void> {
     const sum = await bookingPaymentSummary(b.id, b.totalInr);
     if (b.status === "pending" && sum.net >= advanceRequired(b.totalInr)) {
       const res = await prisma.booking.updateMany({ where: { id: b.id, status: "pending" }, data: { status: "confirmed" } });
-      if (res.count > 0) await audit({ id: null, email: "system" }, "booking.auto_confirm", "Booking", b.id, { number: b.number });
+      if (res.count > 0) {
+        await audit({ id: null, email: "system" }, "booking.auto_confirm", "Booking", b.id, { number: b.number });
+        await onBookingConfirmed(prisma, b.id).catch((e) => console.error("[referral] reward failed:", e));
+      }
     }
     if (b.customer.email) {
       await sendEmail({

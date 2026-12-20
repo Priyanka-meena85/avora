@@ -7,7 +7,7 @@ import { audit } from "@/lib/audit";
 import { fail, guarded, ok, type ActionResult } from "@/lib/action-result";
 import { computeQuote, type LineItem } from "@/lib/business";
 import { isIsoDate, toDbDate } from "@/lib/departures";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { sendEmail } from "@/lib/email";
 import { nextNumber } from "@/lib/numbering";
 import { QUOTE_LINES } from "@/lib/constants";
@@ -40,6 +40,7 @@ function readItems(form: FormData): LineItem[] {
 }
 
 export async function createQuotation(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  const { getPackageBySlug } = await getCatalog();
   return guarded("quotations.create", async () => {
     const actor = await requireStaffAction("quotations", "manage");
     const meta = metaSchema.safeParse(Object.fromEntries(form));

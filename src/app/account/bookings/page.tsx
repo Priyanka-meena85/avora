@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPortal } from "@/lib/customer-portal";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { prisma } from "@/lib/prisma";
 import { Badge, Card, Empty, fmtDate, inr } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "My bookings" };
 
 export default async function MyBookings() {
+  const { getPackageBySlug } = await getCatalog();
   const portal = await getPortal();
   if (portal.status !== "ok") return null;
   const bookings = await prisma.booking.findMany({ where: { customerId: portal.customer.id, deletedAt: null }, orderBy: { travelDate: "desc" }, take: 100 });

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireStaffPage } from "@/lib/admin-guard";
 import { can } from "@/lib/permissions";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import ActionForm from "@/components/admin/ActionForm";
 import { Badge, Card, PageHeader, btnGhostCls, fmtDate, inputCls, labelCls } from "@/components/admin/ui";
 import { addReservation, advanceTrip, assignTransport, removeTripItem, saveTrip, type TripDay } from "../actions";
@@ -12,6 +12,7 @@ import { addReservation, advanceTrip, assignTransport, removeTripItem, saveTrip,
 export const metadata: Metadata = { title: "Trip" };
 
 export default async function TripPage({ params }: { params: Promise<{ id: string }> }) {
+  const { getPackageBySlug } = await getCatalog();
   const staff = await requireStaffPage("trips", "view");
   const canManage = can(staff.role, "trips", "manage");
   const { id } = await params;

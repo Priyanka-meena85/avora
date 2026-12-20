@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { TourPackage } from "@/types";
 import AnimatedNumber from "@/components/motion/AnimatedNumber";
 import { useCurrency } from "@/lib/currency";
@@ -28,6 +29,31 @@ export default function BookingCard({
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const { convert, format, formatConverted } = useCurrency();
+  const router = useRouter();
+  const [coupon, setCoupon] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function bookNow() {
+    setError("");
+    if (!departure && !date) return setError("Choose a departure date first.");
+    setBusy(true);
+    try {
+      const res = await fetch("/api/v1/my/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ packageSlug: pkg.slug, departureId: departure?.id, travelDate: departure ? undefined : date, adults, children, couponCode: coupon || undefined, referralCode: localStorage.getItem("avora-ref") || undefined }),
+      });
+      const json = await res.json().catch(() => null);
+      if (res.status === 401 && json?.signIn) return router.push(`/login?callbackUrl=${encodeURIComponent(`/packages/${pkg.slug}`)}`);
+      if (res.ok && json?.redirectTo) return router.push(json.redirectTo);
+      setError(json?.error ?? "Could not create the booking.");
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   const total = unitPrice * adults + Math.round(unitPrice * 0.5) * children;
 
@@ -76,6 +102,10 @@ export default function BookingCard({
         <Field label="Children">
           <Stepper value={children} min={0} onChange={setChildren} />
         </Field>
+
+        <Field label="Coupon code (optional)">
+          <input value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} maxLength={20} autoComplete="off" className="w-full bg-transparent text-sm uppercase text-charcoal focus:outline-none" />
+        </Field>
       </div>
 
       <div className="mt-6 flex items-center justify-between border-t border-charcoal/10 pt-4 text-sm">
@@ -85,15 +115,20 @@ export default function BookingCard({
         </span>
       </div>
 
-      <Link
-        href={enquiryHref}
-        className="mt-5 flex w-full items-center justify-center rounded-sm bg-forest px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-all duration-200 hover:bg-forest-light active:scale-[0.98]"
+      <button
+        type="button"
+        onClick={bookNow}
+        disabled={busy}
+        className="mt-5 flex w-full items-center justify-center rounded-sm bg-forest px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-forest-light disabled:opacity-60"
       >
-        Request to Book
+        {busy ? "Booking…" : "Book now"}
+      </button>
+      {error && <p role="alert" className="mt-2 text-center text-xs text-red-600">{error}</p>}
+      <Link href={enquiryHref} className="mt-3 flex w-full items-center justify-center rounded-sm border border-forest/30 px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-forest hover:bg-forest hover:text-white">
+        Request a custom quote
       </Link>
       <p className="mt-3 text-center text-xs text-charcoal/50">
-        Submits an enquiry to our travel designers — secure online payment launches in a later
-        phase of this build.
+        Book online, then pay the 25% advance securely on the next page to confirm. Coupons apply to the total.
       </p>
     </div>
   );

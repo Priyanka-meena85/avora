@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPortal } from "@/lib/customer-portal";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { advanceRequired, daysUntil, refundPercentByPolicy } from "@/lib/business";
 import { bookingPaymentSummary } from "@/lib/payments";
 import { razorpayConfigured } from "@/lib/razorpay";
@@ -16,6 +16,7 @@ import { addMyPassenger, removeMyPassenger, requestCancellation, submitReview } 
 export const metadata: Metadata = { title: "Booking" };
 
 export default async function MyBookingPage({ params }: { params: Promise<{ id: string }> }) {
+  const { getPackageBySlug } = await getCatalog();
   const portal = await getPortal();
   if (portal.status !== "ok") return null;
   const { id } = await params;

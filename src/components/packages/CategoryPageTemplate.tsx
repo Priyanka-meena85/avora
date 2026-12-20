@@ -1,10 +1,10 @@
 import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import PackageGrid from "./PackageGrid";
-import { getPackagesByCategory } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { TourCategory } from "@/types";
 
-export default function CategoryPageTemplate({
+export default async function CategoryPageTemplate({
   category,
   eyebrow,
   title,
@@ -17,6 +17,7 @@ export default function CategoryPageTemplate({
   description: string;
   image: string;
 }) {
+  const { getPackagesByCategory } = await getCatalog();
   const pkgs = getPackagesByCategory(category);
 
   return (

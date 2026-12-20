@@ -6,7 +6,7 @@ import { getStaff, requireStaffAction } from "@/lib/admin-guard";
 import { audit } from "@/lib/audit";
 import { fail, guarded, ok, userError, type ActionResult } from "@/lib/action-result";
 import { INVOICE_TAX_PERCENT, invoiceBreakdown, maxRefundable } from "@/lib/business";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { nextNumber } from "@/lib/numbering";
 import { bookingPaymentSummary, isUniqueViolation } from "@/lib/payments";
 import { prisma } from "@/lib/prisma";
@@ -114,6 +114,7 @@ export async function decideRefund(_p: ActionResult | null, form: FormData): Pro
 }
 
 export async function generateInvoice(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  const { getPackageBySlug } = await getCatalog();
   return guarded("invoices.generate", async () => {
     const actor = await requireStaffAction("payments", "manage");
     const bookingId = String(form.get("bookingId") ?? "");

@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
-import { journalPosts, getJournalPostBySlug } from "@/lib/demo-data";
+import { getJournal } from "@/lib/catalog";
 
-export function generateStaticParams() {
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const journalPosts = await getJournal();
   return journalPosts.map((p) => ({ slug: p.slug }));
 }
 
@@ -14,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getJournalPostBySlug(slug);
+  const post = (await getJournal()).find((p) => p.slug === slug);
   if (!post) return {};
   return { title: post.title, description: post.excerpt };
 }
@@ -25,7 +28,7 @@ export default async function JournalPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getJournalPostBySlug(slug);
+  const post = (await getJournal()).find((p) => p.slug === slug);
   if (!post) notFound();
 
   return (
@@ -46,10 +49,11 @@ export default async function JournalPostPage({
       <section className="bg-ivory py-16">
         <Container className="max-w-2xl">
           <p className="mb-6 text-lg leading-relaxed text-charcoal/80">{post.excerpt}</p>
-          <div className="rounded-sm border border-gold/30 bg-gold/10 p-4 text-sm text-charcoal/70">
-            Full article content for this placeholder post will be added once the blog/CMS
-            backend (Section 13, Blog Management) is built.
-          </div>
+          {post.body ? (
+            post.body.split(/\n{2,}/).map((para, i) => <p key={i} className="mb-5 leading-relaxed text-charcoal/80">{para}</p>)
+          ) : (
+            <p className="text-sm text-charcoal/60">The full article is coming soon.</p>
+          )}
         </Container>
       </section>
     </article>

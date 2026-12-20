@@ -6,7 +6,7 @@ import Container from "@/components/ui/Container";
 import BookingCard from "@/components/packages/BookingCard";
 import SaveButton from "@/components/account/SaveButton";
 import Reveal, { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { packages, getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { getUpcomingDepartures } from "@/lib/departures";
 
 // Departure dates are managed in /admin; re-check periodically as a safety net.
@@ -27,7 +27,8 @@ const standardExclusions = [
   "Personal expenses and optional activities",
 ];
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { packages } = await getCatalog();
   return packages.map((p) => ({ slug: p.slug }));
 }
 
@@ -36,6 +37,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  const { getPackageBySlug } = await getCatalog();
   const { slug } = await params;
   const pkg = getPackageBySlug(slug);
   if (!pkg) return {};
@@ -50,9 +52,10 @@ export default async function PackageDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const { getPackageBySlug, packages } = await getCatalog();
   const { slug } = await params;
   const pkg = getPackageBySlug(slug);
-  if (!pkg) notFound();
+  if (!pkg || !packages.some((p) => p.slug === slug)) notFound();
   const departures = await getUpcomingDepartures(pkg.slug);
 
   return (

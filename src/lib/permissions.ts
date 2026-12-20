@@ -18,6 +18,7 @@ export type AdminModule =
   | "employees"
   | "marketing"
   | "cms"
+  | "packages"
   | "notifications"
   | "team"
   | "audit";
@@ -38,7 +39,7 @@ const MATRIX: Record<Exclude<Role, "customer">, Partial<Record<AdminModule, Leve
     dashboard: "manage", leads: "manage", customers: "manage", quotations: "manage", bookings: "manage",
     payments: "manage", expenses: "manage", vendors: "manage", trips: "manage", tasks: "manage",
     reports: "manage", departures: "manage", team: "manage", audit: "view",
-    resources: "manage", visa: "manage", employees: "manage", marketing: "manage", cms: "manage", notifications: "manage",
+    resources: "manage", visa: "manage", employees: "manage", marketing: "manage", cms: "manage", packages: "manage", notifications: "manage",
   },
   sales: {
     dashboard: "view", leads: "manage", customers: "manage", quotations: "manage", bookings: "manage",

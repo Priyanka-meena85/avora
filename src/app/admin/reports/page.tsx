@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { requireStaffPage } from "@/lib/admin-guard";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { financialSnapshot, monthlySeries } from "@/lib/reports";
 import { Card, ExportLink, PageHeader, inr } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "Reports" };
 
 export default async function ReportsPage() {
+  const { getPackageBySlug } = await getCatalog();
   await requireStaffPage("reports", "view");
   const [fin, series, byStatus, byPackage, leads, won] = await Promise.all([
     financialSnapshot(),

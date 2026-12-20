@@ -5,7 +5,7 @@ import { z } from "zod";
 import { audit } from "@/lib/audit";
 import { fail, guarded, ok, type ActionResult } from "@/lib/action-result";
 import { requireCustomer } from "@/lib/customer-portal";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { sendEmail } from "@/lib/email";
 import { siteConfig } from "@/config/site";
 import { prisma } from "@/lib/prisma";
@@ -144,6 +144,7 @@ export async function submitReview(_p: ActionResult | null, form: FormData): Pro
 export async function toggleSaved(slug: string): Promise<{ ok: boolean; saved?: boolean }> {
   try {
     const { customer } = await requireCustomer();
+    const { getPackageBySlug } = await getCatalog();
     if (!getPackageBySlug(slug)) return { ok: false };
     const existing = await prisma.savedPackage.findUnique({ where: { customerId_packageSlug: { customerId: customer.id, packageSlug: slug } } });
     if (existing) await prisma.savedPackage.delete({ where: { id: existing.id } });

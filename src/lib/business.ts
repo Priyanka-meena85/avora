@@ -100,3 +100,20 @@ export function couponDiscount(totalInr: number, c: CouponRule, today = new Date
 export function rangesOverlap(aStart: Date, aEnd: Date, bStart: Date, bEnd: Date): boolean {
   return aStart <= bEnd && bStart <= aEnd;
 }
+
+/** Working days (Mon–Sat) in a "YYYY-MM" month. */
+export function workingDaysInMonth(month: string): number {
+  const [y, m] = month.split("-").map(Number);
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let n = 0;
+  for (let d = 1; d <= days; d++) if (new Date(Date.UTC(y, m - 1, d)).getUTCDay() !== 0) n++;
+  return n;
+}
+
+/** Pay for a month: unpaid deduction per absent day (leave days are paid). Whole rupees, never negative. */
+export function computeSalary(grossInr: number, month: string, absentDays: number) {
+  const workingDays = workingDaysInMonth(month);
+  const absent = Math.max(0, Math.min(absentDays, workingDays));
+  const deductionInr = Math.min(grossInr, Math.floor((grossInr / workingDays) * absent));
+  return { workingDays, absentDays: absent, deductionInr, netInr: grossInr - deductionInr };
+}

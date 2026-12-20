@@ -17,3 +17,9 @@ Uploads are limited to PDF/JPG/PNG up to 4 MB (type checked by file signature) a
 
 ## Not covered by code
 Razorpay live keys, WhatsApp template approval, Cloudinary/Maps (the site uses static images and no maps), 2FA, and a full external penetration test.
+
+## Two-factor for staff
+Staff can turn on authenticator-app 2FA at Admin → Security. Set `REQUIRE_ADMIN_2FA=true` to force every staff account to enrol before using the admin panel. The TOTP secret is encrypted at rest with a key derived from `AUTH_SECRET`, so **rotating `AUTH_SECRET` disables everyone's 2FA** (they would need to be reset in the database).
+
+## Packages, journal and media
+Packages and journal posts are edited in the admin (Packages / Journal posts). Built-in packages in `src/lib/demo-data.ts` act as the default catalog and can be overridden or hidden; new packages are stored in the database. Uploaded images live in the `Media` table and are served publicly at `/api/media/:id`.

@@ -4,7 +4,8 @@ import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { getPackageBySlug, images } from "@/lib/demo-data";
+import { images } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { NotebookPen, Search, CalendarCheck } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -78,6 +79,7 @@ export default function CustomTripPlannerPage({
 }
 
 async function PrefilledForm({ searchParams }: { searchParams: SearchParams }) {
+  const { getPackageBySlug } = await getCatalog();
   const params = await searchParams;
   const pkg = params.package ? getPackageBySlug(params.package) : undefined;
 

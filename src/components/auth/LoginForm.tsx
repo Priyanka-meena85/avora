@@ -34,8 +34,11 @@ export default function LoginForm() {
       return;
     }
 
+    const next = new URLSearchParams(window.location.search).get("callbackUrl");
+    // Only same-site paths: never redirect to an attacker-supplied URL.
+    const safe = next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/";
     router.refresh();
-    router.push("/");
+    router.push(safe);
   }
 
   return (

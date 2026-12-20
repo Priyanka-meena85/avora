@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { isUniqueViolation } from "@/lib/payments";
+import { newReferralCode } from "@/lib/booking-create";
 
 export type Portal =
   | { status: "anon" }
@@ -34,6 +35,22 @@ export async function getPortal(): Promise<Portal> {
   }
   if (!customer) return { status: "anon" };
   return { status: "ok", user, customer };
+}
+
+/** The customer's shareable referral code, created on first use. */
+export async function ensureReferralCode(customerId: string): Promise<string> {
+  const c = await prisma.customer.findUnique({ where: { id: customerId }, select: { referralCode: true } });
+  if (c?.referralCode) return c.referralCode;
+  for (let i = 0; i < 5; i++) {
+    const code = newReferralCode();
+    try {
+      await prisma.customer.update({ where: { id: customerId }, data: { referralCode: code } });
+      return code;
+    } catch (error) {
+      if (!isUniqueViolation(error)) throw error;
+    }
+  }
+  throw new Error("Could not allocate a referral code.");
 }
 
 /** For server actions / API routes: throws "Not authorised." unless a verified customer is signed in. */

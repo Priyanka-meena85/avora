@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireStaffPage } from "@/lib/admin-guard";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { Badge, Card, Empty, PageHeader, Pagination, btnGhostCls, fmtDate, inputCls, parsePage } from "@/components/admin/ui";
 
 export const metadata: Metadata = { title: "Trips" };
@@ -10,6 +10,7 @@ const PAGE_SIZE = 25;
 const STATUSES = ["upcoming", "ongoing", "completed"] as const;
 
 export default async function TripsPage({ searchParams }: { searchParams: Promise<{ status?: string; page?: string }> }) {
+  const { getPackageBySlug } = await getCatalog();
   await requireStaffPage("trips", "view");
   const sp = await searchParams;
   const status = STATUSES.find((s) => s === sp.status);

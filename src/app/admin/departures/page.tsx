@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { requireStaffPage } from "@/lib/admin-guard";
 import { can } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
-import { packages, getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { toIsoDate } from "@/lib/departures";
 import DepartureForm from "@/components/admin/DepartureForm";
 import { deleteDeparture } from "./actions";
@@ -22,6 +22,7 @@ export default async function DeparturesAdminPage({
 }: {
   searchParams: Promise<{ package?: string }>;
 }) {
+  const { packages, getPackageBySlug } = await getCatalog();
   const staff = await requireStaffPage("departures", "view");
   const canManage = can(staff.role, "departures", "manage");
 

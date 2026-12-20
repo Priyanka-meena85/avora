@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { requireStaffPage } from "@/lib/admin-guard";
-import { getPackageBySlug, packages } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import ActionForm from "@/components/admin/ActionForm";
 import { Card, PageHeader, inputCls, labelCls } from "@/components/admin/ui";
 import { QUOTE_LINES } from "@/lib/constants";
@@ -10,6 +10,7 @@ import { createQuotation } from "../actions";
 export const metadata: Metadata = { title: "New quotation" };
 
 export default async function NewQuotationPage({ searchParams }: { searchParams: Promise<{ customer?: string; enquiry?: string; package?: string }> }) {
+  const { getPackageBySlug, packages } = await getCatalog();
   await requireStaffPage("quotations", "manage");
   const sp = await searchParams;
   const customers = await prisma.customer.findMany({ where: { deletedAt: null }, orderBy: { name: "asc" }, select: { id: true, name: true, email: true }, take: 500 });

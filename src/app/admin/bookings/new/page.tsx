@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { requireStaffPage } from "@/lib/admin-guard";
-import { getPackageBySlug, packages } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { toIsoDate } from "@/lib/departures";
 import ActionForm from "@/components/admin/ActionForm";
 import { Card, PageHeader, fmtDate, inputCls, labelCls } from "@/components/admin/ui";
@@ -10,6 +10,7 @@ import { createBooking } from "../actions";
 export const metadata: Metadata = { title: "New booking" };
 
 export default async function NewBookingPage({ searchParams }: { searchParams: Promise<{ quotation?: string; customer?: string; package?: string }> }) {
+  const { getPackageBySlug, packages } = await getCatalog();
   await requireStaffPage("bookings", "manage");
   const sp = await searchParams;
   const quote = sp.quotation ? await prisma.quotation.findFirst({ where: { id: sp.quotation, deletedAt: null, status: "accepted" } }) : null;

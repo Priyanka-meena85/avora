@@ -4,14 +4,18 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { journalPosts, images } from "@/lib/demo-data";
+import { images } from "@/lib/demo-data";
+import { getJournal } from "@/lib/catalog";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Travel Journal",
   description: "Stories and guides for the curious traveller.",
 };
 
-export default function TravelJournalPage() {
+export default async function TravelJournalPage() {
+  const journalPosts = await getJournal();
   return (
     <>
       <PageHero

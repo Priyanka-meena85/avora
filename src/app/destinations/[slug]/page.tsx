@@ -4,7 +4,8 @@ import Container from "@/components/ui/Container";
 import PackageGrid from "@/components/packages/PackageGrid";
 import ParallaxImage from "@/components/motion/ParallaxImage";
 import Reveal from "@/components/motion/Reveal";
-import { destinations, getDestinationBySlug, getPackagesByDestination } from "@/lib/demo-data";
+import { destinations, getDestinationBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 
 export function generateStaticParams() {
   return destinations.map((d) => ({ slug: d.slug }));
@@ -29,6 +30,7 @@ export default async function DestinationDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const { getPackagesByDestination } = await getCatalog();
   const { slug } = await params;
   const destination = getDestinationBySlug(slug);
   if (!destination) notFound();

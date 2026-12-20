@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 const ITEMS: (NavItem & { module: AdminModule })[] = [
   { href: "/admin", label: "Dashboard", icon: "dashboard", module: "dashboard" },
   { href: "/admin/notifications", label: "Notifications", icon: "notifications", module: "notifications" },
+  { href: "/admin/packages", label: "Packages", icon: "packages", module: "packages" },
+  { href: "/admin/posts", label: "Journal posts", icon: "posts", module: "cms" },
   { href: "/admin/leads", label: "Leads", icon: "leads", module: "leads" },
   { href: "/admin/customers", label: "Customers", icon: "customers", module: "customers" },
   { href: "/admin/reviews", label: "Reviews", icon: "reviews", module: "customers" },
@@ -34,6 +36,7 @@ const ITEMS: (NavItem & { module: AdminModule })[] = [
   { href: "/admin/settings", label: "Site settings", icon: "settings", module: "cms" },
   { href: "/admin/departures", label: "Departure dates", icon: "departures", module: "departures" },
   { href: "/admin/team", label: "Team & roles", icon: "team", module: "team" },
+  { href: "/admin/security", label: "Security (2FA)", icon: "security", module: "dashboard" },
   { href: "/admin/audit", label: "Audit log", icon: "audit", module: "audit" },
 ];
 

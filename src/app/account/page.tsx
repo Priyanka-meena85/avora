@@ -1,17 +1,20 @@
 import Link from "next/link";
-import { getPortal } from "@/lib/customer-portal";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { ensureReferralCode, getPortal } from "@/lib/customer-portal";
+import { getCatalog } from "@/lib/catalog";
 import { paymentSummary } from "@/lib/business";
 import { prisma } from "@/lib/prisma";
 import { Badge, Card, fmtDate, inr } from "@/components/admin/ui";
 
 export default async function AccountHome() {
+  const { getPackageBySlug } = await getCatalog();
   const portal = await getPortal();
   if (portal.status !== "ok") return null;
   const cid = portal.customer.id;
   const today = new Date();
   today.setUTCHours(0, 0, 0, 0);
 
+  const [referralCode, rewards] = await Promise.all([ensureReferralCode(portal.customer.id), prisma.referralReward.findMany({ where: { referrerId: portal.customer.id }, orderBy: { createdAt: "desc" }, take: 20 })]);
+  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
   const [bookings, quotes, saved] = await Promise.all([
     prisma.booking.findMany({
       where: { customerId: cid, deletedAt: null, status: { in: ["pending", "confirmed"] } },
@@ -41,6 +44,13 @@ export default async function AccountHome() {
       ) : (
         <Card title="No upcoming trips"><p className="text-sm text-charcoal/60">Ready for the next adventure? <Link href="/explore-tours" className="font-semibold text-forest hover:underline">Browse tours</Link> or <Link href="/custom-trip-planner" className="font-semibold text-forest hover:underline">plan a custom trip</Link>.</p></Card>
       )}
+      <Card title="Refer a friend">
+        <p className="text-sm text-charcoal/70">Share your link. When a friend books their first trip and it is confirmed, you get a ₹500 coupon.</p>
+        <p className="mt-2 break-all rounded-sm bg-ivory px-3 py-2 font-mono text-xs">{site}/explore-tours?ref={referralCode}</p>
+        {rewards.length > 0 && (
+          <ul className="mt-3 text-sm">{rewards.map((r) => <li key={r.id}>{r.status === "earned" ? <>Reward earned — coupon <strong className="font-mono">{r.couponCode}</strong> (₹{r.amountInr} off)</> : "Reward pending your friend's booking confirmation"}</li>)}</ul>
+        )}
+      </Card>
       <p className="text-sm text-charcoal/60">You have {saved} saved package{saved === 1 ? "" : "s"}. Questions? <Link href="/contact" className="font-semibold text-forest hover:underline">Contact our travel designers</Link>.</p>
     </div>
   );

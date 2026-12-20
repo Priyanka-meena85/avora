@@ -4,9 +4,10 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import Reveal, { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { journalPosts } from "@/lib/demo-data";
+import { getJournal } from "@/lib/catalog";
 
-export default function TravelJournal() {
+export default async function TravelJournal() {
+  const journalPosts = (await getJournal()).slice(0, 3);
   return (
     <section className="bg-ivory py-24">
       <Container>

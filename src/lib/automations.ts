@@ -2,7 +2,7 @@ import { sendEmail } from "@/lib/email";
 import { notifyRoles, notifyUsers } from "@/lib/notify";
 import { prisma } from "@/lib/prisma";
 import { sendTripReminderWhatsApp } from "@/lib/whatsapp";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 
 const DAY = 86400000;
 const esc = (s: string) => s.replace(/[<>&"]/g, "");
@@ -16,6 +16,7 @@ export interface AutomationReport {
 
 /** Everything the daily job does. Each step is isolated so one failure doesn't stop the rest. */
 export async function runDailyAutomations(now = new Date()): Promise<AutomationReport> {
+  const { getPackageBySlug } = await getCatalog();
   const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   const report: AutomationReport = { expiredQuotations: 0, tripReminders: 0, overdueFollowUps: 0, visaExpiries: 0 };
 

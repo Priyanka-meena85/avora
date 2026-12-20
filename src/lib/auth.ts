@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { audit } from "@/lib/audit";
 import { isStaff } from "@/lib/permissions";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -34,7 +35,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           if (!user) return null;
 
           const valid = await bcrypt.compare(password, user.passwordHash);
-          if (!valid) return null;
+          if (!valid) {
+            await audit({ id: user.id, email: user.email }, "auth.login_failed", "User", user.id, { ip });
+            return null;
+          }
 
           // Bootstrap: emails in ADMIN_EMAILS become super admins, but only once the
           // address is verified — otherwise anyone could pre-register an admin's email.
@@ -52,6 +56,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             await prisma.user.update({ where: { id: user.id }, data: { isAdmin, role } });
           }
 
+          if (isStaff(role)) await audit({ id: user.id, email: user.email }, "auth.login", "User", user.id, { ip });
           return { id: user.id, name: user.name, email: user.email, isAdmin };
         } catch (error) {
           console.error("[auth] authorize failed:", error);

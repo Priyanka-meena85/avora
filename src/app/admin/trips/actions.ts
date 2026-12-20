@@ -5,7 +5,7 @@ import { z } from "zod";
 import { requireStaffAction } from "@/lib/admin-guard";
 import { audit } from "@/lib/audit";
 import { fail, guarded, ok, type ActionResult } from "@/lib/action-result";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { isIsoDate, toDbDate } from "@/lib/departures";
 import { sendEmail } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
@@ -21,6 +21,7 @@ export interface TripDay {
 const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86400000);
 
 export async function createTrip(_p: ActionResult | null, form: FormData): Promise<ActionResult> {
+  const { getPackageBySlug } = await getCatalog();
   return guarded("trips.create", async () => {
     const actor = await requireStaffAction("trips", "manage");
     const bookingId = String(form.get("bookingId") ?? "");

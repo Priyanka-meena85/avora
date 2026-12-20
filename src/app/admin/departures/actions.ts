@@ -5,7 +5,7 @@ import { z } from "zod";
 import { requireStaffAction } from "@/lib/admin-guard";
 import { audit } from "@/lib/audit";
 import { prisma } from "@/lib/prisma";
-import { getPackageBySlug } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { datesForWeekdays, isIsoDate, toDbDate } from "@/lib/departures";
 
 export type ActionResult = { ok: true; message: string } | { ok: false; error: string };
@@ -17,7 +17,7 @@ const optionalInt = z
   .pipe(z.number().int().positive().nullable());
 
 const baseSchema = z.object({
-  packageSlug: z.string().refine((s) => !!getPackageBySlug(s), "Unknown package."),
+  packageSlug: z.string().min(1),
   seats: optionalInt,
   priceInr: optionalInt,
 });
@@ -63,6 +63,7 @@ export async function addDepartures(
     });
     if (!base.success) return { ok: false, error: base.error.issues[0]?.message ?? "Invalid input." };
     const { packageSlug, seats, priceInr } = base.data;
+    if (!(await getCatalog()).getPackageBySlug(packageSlug)) return { ok: false, error: "Unknown package." };
 
     const mode = form.get("mode");
     if (mode === "single") {

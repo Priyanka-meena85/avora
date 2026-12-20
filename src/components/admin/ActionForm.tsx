@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import type { ActionResult } from "@/lib/action-result";
 
@@ -23,6 +23,9 @@ export default function ActionForm({
 }) {
   const [state, formAction, pending] = useActionState(action, null);
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const confirmed = useRef(false);
   useEffect(() => {
     if (state?.ok && state.redirectTo) router.push(state.redirectTo);
     if (state?.ok) onSuccess?.();
@@ -30,12 +33,36 @@ export default function ActionForm({
   }, [state, router]);
   return (
     <form
+      ref={formRef}
       action={formAction}
       className={className}
       onSubmit={(e) => {
-        if (confirm && !window.confirm(confirm)) e.preventDefault();
+        if (confirm && !confirmed.current) {
+          e.preventDefault();
+          dialogRef.current?.showModal();
+        }
+        confirmed.current = false;
       }}
     >
+      {confirm && (
+        <dialog ref={dialogRef} className="m-auto max-w-sm rounded-sm p-6 shadow-xl backdrop:bg-charcoal/50">
+          <p className="text-sm text-charcoal">{confirm}</p>
+          <div className="mt-5 flex justify-end gap-3">
+            <button type="button" onClick={() => dialogRef.current?.close()} className="rounded-sm border border-charcoal/20 px-4 py-2 text-sm">Cancel</button>
+            <button
+              type="button"
+              onClick={() => {
+                dialogRef.current?.close();
+                confirmed.current = true;
+                formRef.current?.requestSubmit();
+              }}
+              className="rounded-sm bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
+            >
+              Confirm
+            </button>
+          </div>
+        </dialog>
+      )}
       {children}
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" disabled={pending} className={buttonClassName}>

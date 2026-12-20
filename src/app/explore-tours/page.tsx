@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import PackageGrid from "@/components/packages/PackageGrid";
-import { packages, images } from "@/lib/demo-data";
+import { images } from "@/lib/demo-data";
+import { getCatalog } from "@/lib/catalog";
 import { TourPackage } from "@/types";
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default function ExploreToursPage({ searchParams }: { searchParams: Searc
 }
 
 async function FilteredResults({ searchParams }: { searchParams: SearchParams }) {
+  const { packages } = await getCatalog();
   const params = await searchParams;
   const filtered = filterPackages(packages, params);
 

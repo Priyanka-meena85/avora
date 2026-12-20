@@ -115,3 +115,17 @@ describe("date ranges", () => {
     expect(rangesOverlap(d("2027-01-01"), d("2027-01-05"), d("2027-01-06"), d("2027-01-08"))).toBe(false);
   });
 });
+
+import { computeSalary, workingDaysInMonth } from "./business";
+
+describe("payroll", () => {
+  it("counts Mon–Sat working days", () => {
+    expect(workingDaysInMonth("2027-02")).toBe(24); // 28 days, 4 Sundays
+    expect(workingDaysInMonth("2027-03")).toBe(27); // 31 days, 4 Sundays
+  });
+  it("deducts per absent day and never goes below zero", () => {
+    expect(computeSalary(24000, "2027-02", 2)).toEqual({ workingDays: 24, absentDays: 2, deductionInr: 2000, netInr: 22000 });
+    expect(computeSalary(24000, "2027-02", 99).netInr).toBe(0);
+    expect(computeSalary(24000, "2027-02", 0).netInr).toBe(24000);
+  });
+});
