@@ -51,7 +51,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     where: { id: session.user.id },
     select: { name: true, role: true, emailVerified: true },
   });
-  if (!user || !user.emailVerified || !isStaff(user.role)) redirect("/");
+  // TEMP: the emailVerified requirement is relaxed below (in auth.ts too) so admin
+  // access works before RESEND_API_KEY is configured. Restore `!user.emailVerified`
+  // to the condition once real verification emails are going out.
+  if (!user || !isStaff(user.role)) redirect("/");
 
   const items = ITEMS.filter((i) => can(user.role, i.module));
 

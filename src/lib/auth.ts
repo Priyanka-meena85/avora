@@ -41,18 +41,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             return null;
           }
 
-          // Bootstrap: emails in ADMIN_EMAILS become super admins, but only once the
-          // address is verified — otherwise anyone could pre-register an admin's email.
-          // All other roles are managed in /admin/team and are never overwritten here.
+          // Bootstrap: emails in ADMIN_EMAILS become super admins. Normally this only
+          // happens once the address is verified — otherwise anyone could pre-register
+          // an admin's email — but that check is TEMPORARILY relaxed below (and in
+          // admin/layout.tsx) until RESEND_API_KEY is configured and verification
+          // emails actually go out. Restore `user.emailVerified &&` / `Boolean(user.emailVerified)`
+          // once they do. All other roles are managed in /admin/team and are never
+          // overwritten here.
           const adminEmails = (process.env.ADMIN_EMAILS ?? "")
             .split(",")
             .map((e) => e.trim().toLowerCase())
             .filter(Boolean);
           let role = user.role;
-          if (user.emailVerified && adminEmails.includes(user.email.toLowerCase()) && role !== "super_admin") {
+          if (adminEmails.includes(user.email.toLowerCase()) && role !== "super_admin") {
             role = "super_admin";
           }
-          const isAdmin = Boolean(user.emailVerified) && isStaff(role);
+          const isAdmin = isStaff(role);
           if (isAdmin !== user.isAdmin || role !== user.role) {
             await prisma.user.update({ where: { id: user.id }, data: { isAdmin, role } });
           }

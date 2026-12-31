@@ -26,7 +26,10 @@ async function resolve(module: AdminModule, need: Level, allowUnenrolled: boolea
     where: { id: session.user.id },
     select: { id: true, email: true, name: true, role: true, emailVerified: true, totpEnabled: true },
   });
-  if (!user || !user.emailVerified || !can(user.role, module, need)) return { staff: null, reason: "denied" };
+  // TEMP: the emailVerified requirement is relaxed (here, in auth.ts, and in
+  // admin/layout.tsx) so admin access works before RESEND_API_KEY is configured.
+  // Restore `!user.emailVerified ||` below once real verification emails go out.
+  if (!user || !can(user.role, module, need)) return { staff: null, reason: "denied" };
   if (user.totpEnabled) {
     const jar = await cookies();
     if (!checkStepCookie(jar.get(STEP_COOKIE)?.value, user.id)) return { staff: null, reason: "needs_code" };
