@@ -18,7 +18,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Our Story"
         title="About Us"
-        description={`The story below is illustrative placeholder copy — replace it with ${siteConfig.name}'s real company history, team and milestones before launch.`}
+        description={`We exist to make exceptional travel feel effortless, from the first enquiry to the moment you're home.`}
         image={images.forestRoad}
       />
 
@@ -38,13 +38,13 @@ export default function AboutPage() {
               Journeys Designed Around You
             </h2>
             <p className="leading-relaxed text-charcoal/75">
-              [Placeholder] We believe travel should feel considered, not generic. Every itinerary
-              we curate is shaped by real destination knowledge, honest pricing and a small team
-              of travel designers who stay reachable throughout your trip.
+              We believe travel should feel considered, not generic. Every itinerary we curate is
+              shaped by real destination knowledge, honest pricing and a small team of travel
+              designers who stay reachable throughout your trip.
             </p>
             <p className="leading-relaxed text-charcoal/75">
-              Replace this section with your company&rsquo;s real founding story, mission and team
-              once available.
+              We work with a deliberately focused set of destinations and stays, so that what we
+              recommend is something our team can genuinely stand behind, not just a listing.
             </p>
           </Reveal>
         </Container>

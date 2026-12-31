@@ -13,12 +13,6 @@ const SLIDES = [
   { src: images.rajasthan, alt: "A palace in Rajasthan", caption: "Rajasthan, India" },
 ];
 
-const STATS = [
-  { value: "15,000+", label: "Travellers served" },
-  { value: "40+", label: "Countries curated" },
-  { value: "4.9/5", label: "Average rating" },
-];
-
 export default function AuthCard({
   title,
   subtitle,
@@ -42,13 +36,10 @@ export default function AuthCard({
           <blockquote className="max-w-sm font-display text-2xl font-medium leading-snug text-white xl:text-3xl">
             &ldquo;Every detail considered, every moment effortless.&rdquo;
           </blockquote>
-          <div className="flex gap-8 border-t border-white/15 pt-8">
-            {STATS.map((stat) => (
-              <div key={stat.label}>
-                <div className="font-display text-xl font-medium text-gold-light">{stat.value}</div>
-                <div className="mt-1 text-xs text-white/70">{stat.label}</div>
-              </div>
-            ))}
+          <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-8 text-xs text-white/70">
+            <span>Handpicked itineraries</span>
+            <span>Concierge support</span>
+            <span>Secure booking</span>
           </div>
         </div>
       </div>

@@ -5,12 +5,6 @@ import ParallaxImage from "@/components/motion/ParallaxImage";
 import Reveal, { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { images } from "@/lib/demo-data";
 
-const STATS = [
-  { value: "15,000+", label: "Travellers served" },
-  { value: "40+", label: "Countries curated" },
-  { value: "4.9/5", label: "Average rating" },
-];
-
 export default function BookCta() {
   return (
     <section className="relative overflow-hidden py-28 text-white">
@@ -31,7 +25,7 @@ export default function BookCta() {
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-5">
             <ButtonLink href="/custom-trip-planner" variant="secondary" showArrow>
-              Book Your Trip
+              Plan a Custom Trip
             </ButtonLink>
             <Link
               href="/contact"
@@ -42,13 +36,14 @@ export default function BookCta() {
           </div>
         </Reveal>
 
-        <RevealGroup className="mt-16 grid grid-cols-1 gap-8 border-t border-white/15 pt-10 sm:grid-cols-3">
-          {STATS.map((s) => (
-            <RevealItem key={s.label} className="flex flex-col items-center gap-1 text-center">
-              <span className="font-display text-3xl font-medium text-gold">{s.value}</span>
-              <span className="text-xs uppercase tracking-[0.15em] text-white/60">{s.label}</span>
-            </RevealItem>
-          ))}
+        <RevealGroup className="mt-16 grid grid-cols-1 gap-6 border-t border-white/15 pt-10 sm:grid-cols-3">
+          {["Handpicked itineraries", "Concierge support throughout your trip", "Secure online booking"].map(
+            (label) => (
+              <RevealItem key={label} className="text-center text-xs uppercase tracking-[0.15em] text-white/60">
+                {label}
+              </RevealItem>
+            )
+          )}
         </RevealGroup>
       </Container>
     </section>

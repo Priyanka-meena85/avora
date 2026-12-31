@@ -6,6 +6,7 @@ import EnquiryForm from "@/components/forms/EnquiryForm";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { images } from "@/lib/demo-data";
 import { getCatalog } from "@/lib/catalog";
+import { formatLocation } from "@/lib/format";
 import { NotebookPen, Search, CalendarCheck } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -88,7 +89,7 @@ async function PrefilledForm({ searchParams }: { searchParams: SearchParams }) {
       source="custom_trip_planner"
       packageSlug={pkg?.slug}
       initial={{
-        destination: pkg ? `${pkg.destinationName}, ${pkg.country}` : undefined,
+        destination: pkg ? formatLocation(pkg.destinationName, pkg.country) : undefined,
         travellers:
           params.adults || params.children
             ? `${params.adults ?? "2"} Adults${params.children && params.children !== "0" ? `, ${params.children} Children` : ""}`

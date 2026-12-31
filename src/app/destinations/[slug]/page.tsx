@@ -6,6 +6,7 @@ import ParallaxImage from "@/components/motion/ParallaxImage";
 import Reveal from "@/components/motion/Reveal";
 import { getCatalog } from "@/lib/catalog";
 import MapEmbed from "@/components/ui/MapEmbed";
+import { formatLocation } from "@/lib/format";
 
 export const revalidate = 300;
 
@@ -24,7 +25,7 @@ export async function generateMetadata({
   if (!destination) return {};
   return {
     title: destination.name,
-    description: `${destination.tagline} — curated tour packages for ${destination.name}, ${destination.country}.`,
+    description: `${destination.tagline} — curated tour packages for ${formatLocation(destination.name, destination.country)}.`,
     alternates: { canonical: `/destinations/${destination.slug}` },
     openGraph: { title: destination.name, description: destination.tagline, images: [{ url: destination.image }] },
   };
@@ -49,9 +50,11 @@ export default async function DestinationDetailPage({
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
         <Container className="relative z-10 pb-14 text-white">
           <Reveal>
-            <span className="text-[12px] font-semibold uppercase tracking-[0.25em] text-gold">
-              {destination.country}
-            </span>
+            {destination.country !== destination.name && (
+              <span className="text-[12px] font-semibold uppercase tracking-[0.25em] text-gold">
+                {destination.country}
+              </span>
+            )}
             <h1 className="font-display mt-3 text-5xl font-medium md:text-6xl">
               {destination.name}
             </h1>
@@ -68,7 +71,7 @@ export default async function DestinationDetailPage({
             </h2>
           </Reveal>
           <PackageGrid pkgs={pkgs} />
-          <div className="mt-12"><h2 className="font-display mb-4 text-2xl font-semibold text-forest">Where it is</h2><MapEmbed query={`${destination.name}, ${destination.country}`} title={`Map of ${destination.name}`} /></div>
+          <div className="mt-12"><h2 className="font-display mb-4 text-2xl font-semibold text-forest">Where it is</h2><MapEmbed query={formatLocation(destination.name, destination.country)} title={`Map of ${destination.name}`} /></div>
         </Container>
       </section>
     </>

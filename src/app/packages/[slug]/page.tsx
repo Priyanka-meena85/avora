@@ -10,6 +10,7 @@ import SaveButton from "@/components/account/SaveButton";
 import Reveal, { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { getCatalog } from "@/lib/catalog";
 import { getUpcomingDepartures } from "@/lib/departures";
+import { articleFor, formatLocation } from "@/lib/format";
 
 // Departure dates are managed in /admin; re-check periodically as a safety net.
 export const revalidate = 300;
@@ -45,9 +46,9 @@ export async function generateMetadata({
   if (!pkg) return {};
   return {
     title: `${pkg.title} — ${pkg.durationDays}D/${pkg.durationNights}N ${pkg.destinationName} tour package`,
-    description: `${pkg.durationDays} days / ${pkg.durationNights} nights in ${pkg.destinationName}, ${pkg.country}. ${pkg.highlights[0]}. ${pkg.category} tour package from INR ${pkg.priceFromInr.toLocaleString("en-IN")}.`,
+    description: `${pkg.durationDays} days / ${pkg.durationNights} nights in ${formatLocation(pkg.destinationName, pkg.country)}. ${pkg.highlights[0]}. ${pkg.category} tour package from INR ${pkg.priceFromInr.toLocaleString("en-IN")}.`,
     alternates: { canonical: `/packages/${pkg.slug}` },
-    openGraph: { type: "website", title: pkg.title, description: `${pkg.durationDays} days in ${pkg.destinationName}, ${pkg.country} — from INR ${pkg.priceFromInr.toLocaleString("en-IN")} per adult.`, images: [{ url: pkg.image }] },
+    openGraph: { type: "website", title: pkg.title, description: `${pkg.durationDays} days in ${formatLocation(pkg.destinationName, pkg.country)} — from INR ${pkg.priceFromInr.toLocaleString("en-IN")} per adult.`, images: [{ url: pkg.image }] },
     twitter: { card: "summary_large_image", images: [pkg.image] },
   };
 }
@@ -79,7 +80,7 @@ export default async function PackageDetailPage({
         <Container className="absolute inset-x-0 bottom-0 z-10 pb-10 text-white">
           <Reveal>
             <span className="text-[12px] font-semibold uppercase tracking-[0.25em] text-gold">
-              {pkg.destinationName}, {pkg.country}
+              {formatLocation(pkg.destinationName, pkg.country)}
             </span>
             <h1 className="font-display mt-3 max-w-2xl text-4xl font-medium md:text-5xl">
               {pkg.title}
@@ -104,7 +105,7 @@ export default async function PackageDetailPage({
               <Reveal>
                 <h2 className="font-display mb-4 text-2xl font-semibold text-forest">Overview</h2>
                 <p className="leading-relaxed text-charcoal/75">
-                  {pkg.overview ?? `A ${pkg.durationDays}-day journey through ${pkg.destinationName}, ${pkg.country}, blending signature experiences with time to travel at your own pace. Itinerary pacing, stays and inclusions below reflect this package as currently configured.`}
+                  {pkg.overview ?? `${articleFor(pkg.durationDays)} ${pkg.durationDays}-day journey through ${formatLocation(pkg.destinationName, pkg.country)}, blending signature experiences with time to travel at your own pace. Itinerary pacing, stays and inclusions below reflect this package as currently configured.`}
                 </p>
               </Reveal>
 
@@ -195,7 +196,7 @@ export default async function PackageDetailPage({
 
               <div>
                 <h2 className="font-display mb-4 text-2xl font-semibold text-forest">Location</h2>
-                <MapEmbed query={`${pkg.destinationName}, ${pkg.country}`} title={`Map of ${pkg.destinationName}`} />
+                <MapEmbed query={formatLocation(pkg.destinationName, pkg.country)} title={`Map of ${pkg.destinationName}`} />
               </div>
 
               <Reveal className="rounded-sm bg-sage/40 p-6 text-sm text-charcoal/75">
