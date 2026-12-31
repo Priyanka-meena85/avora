@@ -15,7 +15,11 @@ import { ease } from "@/lib/motion";
 export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
+  // Default to the always-legible "scrolled" treatment. A page can load
+  // already scrolled (reload, back/forward nav), and the real scroll
+  // position isn't known until the effect below runs — defaulting to
+  // "transparent" would flash unreadable white text over a light background.
+  const [scrolled, setScrolled] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
   const reduced = useReducedMotion();
@@ -59,7 +63,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-8 xl:flex">
           {mainNav.map((item) => (
             <NavLink key={item.href} href={item.href} transparent={transparent}>
               {item.label}
@@ -67,7 +71,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-6 xl:flex">
           <CurrencySelector dark={transparent} />
           <AccountMenu transparent={transparent} />
           <Link
@@ -90,7 +94,7 @@ export default function Header() {
         <button
           type="button"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className={`lg:hidden transition-colors ${transparent ? "text-white" : "text-forest"}`}
+          className={`xl:hidden transition-colors ${transparent ? "text-white" : "text-forest"}`}
           onClick={() => setMobileOpen((v) => !v)}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -128,7 +132,7 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={reduced ? undefined : { height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: ease.inOut }}
-            className="overflow-hidden border-t border-charcoal/10 bg-ivory lg:hidden"
+            className="overflow-hidden border-t border-charcoal/10 bg-ivory xl:hidden"
           >
             <div className="px-6 py-6">
               <nav className="flex flex-col gap-5">

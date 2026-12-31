@@ -2,24 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-
-const categories = [
-  { value: "", label: "Any Category" },
-  { value: "domestic", label: "Domestic" },
-  { value: "international", label: "International" },
-  { value: "luxury", label: "Luxury Holidays" },
-  { value: "honeymoon", label: "Honeymoon" },
-  { value: "family", label: "Family" },
-  { value: "adventure", label: "Adventure" },
-  { value: "group", label: "Group Tours" },
-];
-
-const budgets = [
-  { value: "", label: "Any Budget" },
-  { value: "0-100000", label: "Under ₹1,00,000" },
-  { value: "100000-200000", label: "₹1,00,000 – ₹2,00,000" },
-  { value: "200000-999999999", label: "₹2,00,000+" },
-];
+import { categories, budgets } from "@/lib/search-options";
 
 export default function SearchBar() {
   const router = useRouter();
@@ -54,7 +37,7 @@ export default function SearchBar() {
             type="text"
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
-            placeholder="Where to? e.g. Bali, Switzerland"
+            placeholder="Where to?"
             className="bg-transparent text-sm text-charcoal placeholder:text-charcoal/70 focus:outline-none"
           />
         </label>

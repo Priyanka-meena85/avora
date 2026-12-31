@@ -35,7 +35,7 @@ export default function Hero() {
         className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/25 to-charcoal/70"
       />
 
-      <div className="relative z-10 flex w-full flex-col items-center gap-10 px-6 pt-20 text-center">
+      <div className="relative z-10 flex w-full flex-col items-center gap-10 px-6 pt-20 pb-28 text-center sm:pb-0">
         <div className="flex flex-col items-center gap-5">
           <motion.span
             initial={{ opacity: 0, y: 12 }}
