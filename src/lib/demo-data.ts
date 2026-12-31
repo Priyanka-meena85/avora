@@ -176,6 +176,47 @@ export const packages: TourPackage[] = [
     highlights: ["Glacier Express", "Zermatt & the Matterhorn", "Lake Lucerne cruise"],
     featured: true,
     bestseller: true,
+    itinerary: [
+      {
+        title: "Arrive in Zurich",
+        description:
+          "Private transfer to a 5-star hotel on the Bahnhofstrasse. Evening at leisure, or join an optional welcome dinner overlooking Lake Zurich.",
+      },
+      {
+        title: "Zurich city tour, then onward to Lucerne",
+        description:
+          "Morning walking tour of Zurich's Old Town and Grossmünster, followed by a scenic train to Lucerne and check-in at a lakeside hotel.",
+      },
+      {
+        title: "Chapel Bridge and a Lake Lucerne cruise",
+        description:
+          "Explore Lucerne's medieval Chapel Bridge and Lion Monument, then an afternoon cruise on Lake Lucerne with Alpine views. Optional cable car up Mt. Pilatus.",
+      },
+      {
+        title: "Scenic rail to Interlaken",
+        description:
+          "Travel by panoramic train to Interlaken, set between Lake Thun and Lake Brienz. Afternoon free to explore the town or ride the Harder Kulm funicular for a valley view.",
+      },
+      {
+        title: "Jungfraujoch — Top of Europe",
+        description:
+          "Full-day excursion by cogwheel railway to the Jungfraujoch observatory at 3,454m, with glacier views, an ice palace and (snow permitting) alpine sledding.",
+      },
+      {
+        title: "Glacier Express to Zermatt",
+        description:
+          "Board the Glacier Express for a signature scenic rail journey through the Alps, arriving in car-free Zermatt beneath the Matterhorn.",
+      },
+      {
+        title: "Zermatt and the Matterhorn",
+        description:
+          "Ride the Matterhorn Glacier Paradise cable car or Gornergrat railway for close-up Matterhorn views, then an afternoon at leisure in the alpine village.",
+      },
+      {
+        title: "Departure",
+        description: "Transfer back to Zurich for your onward flight home.",
+      },
+    ],
   },
   {
     slug: "santorini-honeymoon-escape",
@@ -520,10 +561,10 @@ export const packages: TourPackage[] = [
 export const seasonalOffer = {
   title: "Early Bird: Winter Alps & Island Escapes",
   description:
-    "Book select luxury departures before January 31 and save on per-person pricing, with complimentary room upgrades where available.",
+    "Save 15% on the Switzerland Alpine Luxury Tour, Dolomites Adventure Expedition and Maldives Overwater Retreat when you book by 31 January 2027, with complimentary room upgrades where available.",
   image: images.dolomites,
   ctaLabel: "View Offers",
-  ctaHref: "/luxury-holidays",
+  ctaHref: "/explore-tours",
 };
 
 export const howItWorksSteps = [
@@ -565,32 +606,6 @@ export const whyChooseUs = [
   {
     title: "Secure Booking",
     description: "Server-verified payments and protected traveller data at every step.",
-  },
-];
-
-// Review content below is placeholder editorial copy for design/demo purposes
-// only — replace with real, verified customer reviews before production launch.
-export const testimonials = [
-  {
-    name: "Demo Traveller A.",
-    location: "Mumbai, India",
-    quote:
-      "Placeholder testimonial copy illustrating tone and layout — replace with a verified customer review before launch.",
-    packageTitle: "Switzerland Alpine Luxury Tour",
-  },
-  {
-    name: "Demo Traveller B.",
-    location: "London, UK",
-    quote:
-      "Placeholder testimonial copy illustrating tone and layout — replace with a verified customer review before launch.",
-    packageTitle: "Maldives Overwater Retreat",
-  },
-  {
-    name: "Demo Traveller C.",
-    location: "Dubai, UAE",
-    quote:
-      "Placeholder testimonial copy illustrating tone and layout — replace with a verified customer review before launch.",
-    packageTitle: "Bali Honeymoon Package",
   },
 ];
 

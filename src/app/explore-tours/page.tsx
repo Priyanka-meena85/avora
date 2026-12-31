@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import PackageGrid from "@/components/packages/PackageGrid";
+import TourFilters from "@/components/packages/TourFilters";
+import SeasonalOffer from "@/components/sections/SeasonalOffer";
 import { images } from "@/lib/demo-data";
 import { getCatalog } from "@/lib/catalog";
 import { TourPackage } from "@/types";
@@ -16,6 +18,7 @@ type SearchParams = Promise<{
   q?: string;
   category?: string;
   budget?: string;
+  duration?: string;
 }>;
 
 export default function ExploreToursPage({ searchParams }: { searchParams: SearchParams }) {
@@ -24,9 +27,10 @@ export default function ExploreToursPage({ searchParams }: { searchParams: Searc
       <PageHero
         eyebrow="Explore"
         title="All Tours"
-        description="Browse every curated journey, or refine using the search bar on the homepage."
+        description="Browse every curated journey, or use the filters below to narrow it down."
         image={images.switzerland}
       />
+      <SeasonalOffer />
       <section className="bg-ivory py-16">
         <Container>
           <Suspense fallback={<GridFallback />}>
@@ -45,6 +49,7 @@ async function FilteredResults({ searchParams }: { searchParams: SearchParams })
 
   return (
     <>
+      <TourFilters defaults={params} />
       <p className="mb-8 text-sm text-charcoal/70">
         Showing {filtered.length} {filtered.length === 1 ? "journey" : "journeys"}
         {params.q ? ` for "${params.q}"` : ""}
@@ -56,7 +61,7 @@ async function FilteredResults({ searchParams }: { searchParams: SearchParams })
 
 function filterPackages(
   pkgs: TourPackage[],
-  params: { q?: string; category?: string; budget?: string }
+  params: { q?: string; category?: string; budget?: string; duration?: string }
 ) {
   let result = pkgs;
 
@@ -78,6 +83,13 @@ function filterPackages(
     const [min, max] = params.budget.split("-").map(Number);
     if (!Number.isNaN(min) && !Number.isNaN(max)) {
       result = result.filter((p) => p.priceFromInr >= min && p.priceFromInr <= max);
+    }
+  }
+
+  if (params.duration) {
+    const [min, max] = params.duration.split("-").map(Number);
+    if (!Number.isNaN(min) && !Number.isNaN(max)) {
+      result = result.filter((p) => p.durationDays >= min && p.durationDays <= max);
     }
   }
 
