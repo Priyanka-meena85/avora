@@ -32,6 +32,7 @@ export default function BookingCard({
   const { convert, format, formatConverted } = useCurrency();
   const router = useRouter();
   const [coupon, setCoupon] = useState("");
+  const [showCoupon, setShowCoupon] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -72,6 +73,7 @@ export default function BookingCard({
       <div className="font-display mt-1 text-3xl font-semibold text-forest">
         {format(unitPrice)}
       </div>
+      <p className="mt-1 text-xs text-charcoal/50">Flights not included</p>
 
       <div className="mt-6 flex flex-col gap-4">
         <Field label="Departure Date">
@@ -103,13 +105,23 @@ export default function BookingCard({
           <Stepper value={adults} min={1} onChange={setAdults} />
         </Field>
 
-        <Field label="Children">
+        <Field label="Children (50% of adult fare)">
           <Stepper value={children} min={0} onChange={setChildren} />
         </Field>
 
-        <Field label="Coupon code (optional)">
-          <input value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} maxLength={20} autoComplete="off" className="w-full bg-transparent text-sm uppercase text-charcoal focus:outline-none" />
-        </Field>
+        {showCoupon ? (
+          <Field label="Coupon code">
+            <input value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} maxLength={20} autoComplete="off" autoFocus className="w-full bg-transparent text-sm uppercase text-charcoal focus:outline-none" />
+          </Field>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setShowCoupon(true)}
+            className="self-start text-xs font-semibold text-forest underline underline-offset-4"
+          >
+            Have a coupon?
+          </button>
+        )}
       </div>
 
       <div className="mt-6 flex items-center justify-between border-t border-charcoal/10 pt-4 text-sm">

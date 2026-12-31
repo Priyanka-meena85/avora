@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SessionProvider from "@/components/auth/SessionProvider";
 import CookieConsent from "@/components/layout/CookieConsent";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import SiteBanner from "@/components/layout/SiteBanner";
 import RefCapture from "@/components/layout/RefCapture";
 import Clarity from "@/components/layout/Clarity";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main className="flex-1">{children}</main>
             <Footer />
             <CookieConsent />
+            <WhatsAppButton />
             <SiteBanner />
             <RefCapture />
           </CurrencyProvider>

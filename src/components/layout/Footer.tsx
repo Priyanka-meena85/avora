@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, Briefcase, Compass, Headset, Phone, Plane, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import NewsletterForm from "./NewsletterForm";
-import SocialIcons from "./SocialIcons";
 import Container from "@/components/ui/Container";
 
 const columns = [
@@ -72,7 +71,6 @@ export default function Footer() {
             <p className="max-w-xs text-sm leading-relaxed text-white/70">
               {siteConfig.description}
             </p>
-            <SocialIcons />
           </div>
 
           {columns.map((col) => (

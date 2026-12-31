@@ -19,14 +19,6 @@ export const siteConfig = {
     jurisdictionCity: "[City]",
     reviewed: false,
   },
-  socials: {
-    facebook: "#",
-    instagram: "#",
-    youtube: "#",
-    linkedin: "#",
-    twitter: "#",
-    pinterest: "#",
-  },
 } as const;
 
 export const currencies = [

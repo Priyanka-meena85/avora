@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Star, ArrowRight } from "lucide-react";
 import { TourPackage } from "@/types";
 import { useCurrency } from "@/lib/currency";
+import { formatLocation } from "@/lib/format";
 
 export default function PackageCard({ pkg }: { pkg: TourPackage }) {
   const { format } = useCurrency();
@@ -30,9 +31,7 @@ export default function PackageCard({ pkg }: { pkg: TourPackage }) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center justify-between text-xs text-charcoal/70">
-          <span>
-            {pkg.destinationName}, {pkg.country}
-          </span>
+          <span>{formatLocation(pkg.destinationName, pkg.country)}</span>
           <span className="flex items-center gap-1">
             <Star size={13} className="fill-gold text-gold" />
             {pkg.rating} ({pkg.reviewCount})
@@ -52,6 +51,7 @@ export default function PackageCard({ pkg }: { pkg: TourPackage }) {
             <span className="font-display text-lg font-semibold text-charcoal">
               {format(pkg.priceFromInr)}
             </span>
+            <span className="block text-[10px] text-charcoal/50">Flights not included</span>
           </div>
           <span className="flex items-center gap-1 text-[13px] font-semibold uppercase tracking-wide text-forest">
             View Details
